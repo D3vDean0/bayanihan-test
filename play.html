@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bayanihan puzzle prototype</title>
-<meta name="claude:search" content="Bayanihan is a cozy 3D chibi puzzle game played in the browser. Tap neighbors in a sunset plaza to send them to bamboo poles of their own color, use five waiting stools, then watch everyone lift a bahay kubo and carry it down the road. Twenty levels add siblings who move together and sleeping neighbors who must be woken, and every house carried joins a barrio that hearts fill with a store, chapel, court, mango tree and fiesta. Undo, restart, music and sounds, in Taglish or English. A color-sorting, traffic-jam style puzzle.">
+<meta name="claude:search" content="Bayanihan is a cozy 3D chibi puzzle game played in the browser. Tap neighbors in a sunset plaza to send them to bamboo poles of their own color, use five waiting stools, then watch everyone carry a bahay kubo down the road. Sixty levels add siblings, sleepers, umbrellas that hide colors, carabaos and a restless kid. Hearts fill a barrio with a store, chapel, school, market and more, and a daily puzzle adds star lanterns. Free hints and undo, in Taglish or English. A color-sorting, traffic-jam style puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFD9A0">
 <style>
@@ -35,13 +35,14 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #town header{display:flex;align-items:flex-start;gap:10px;padding:var(--st) max(12px,env(safe-area-inset-left,0px)) 0}#town header>*{pointer-events:auto}#town header .btn{margin-left:auto}
 .hp{display:inline-flex;align-items:center;gap:6px;font-size:22px;font-weight:800;padding:8px 15px 6px}
 #tray{pointer-events:auto;background:#FFF3DCf2;border-radius:28px 28px 0 0;padding:12px 10px calc(var(--sb) + 4px);box-shadow:0 -4px 0 #D9B27A}
-.bs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.bs{position:relative;display:flex;gap:7px;margin:0 -10px 12px;padding:6px 10px 5px;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none}.bs::-webkit-scrollbar{display:none}.bs>*{flex:0 0 min(21%,92px)}
 .bs button{display:flex;flex-direction:column;align-items:center;min-height:96px;background:#fff;border-radius:18px;padding:5px 2px 3px;box-shadow:0 4px 0 #E3C08C;font-size:14px;line-height:1.2}
 .bs button:active{transform:translateY(3px);box-shadow:0 1px 0 #E3C08C}
 .bs img{width:100%;max-width:62px;display:block;border-radius:12px}.bs em{font-style:normal;font-weight:800;font-size:16px;display:flex;align-items:center;gap:3px}.bs svg{width:16px;height:16px}
 .bs .can{background:var(--mango);box-shadow:0 4px 0 #D08405;animation:nudge 1.6s infinite}.bs .has{background:#D5EDDA;box-shadow:0 4px 0 #8FC19D}
 @keyframes nudge{0%,70%,to{transform:none}80%{transform:translateY(-5px)}90%{transform:translateY(1px)}}
-#tPlay{width:100%;min-height:60px;font-size:23px}
+#tPlay{min-height:60px;font-size:23px}#tDay{min-height:60px}.day{padding-inline:10px}.day svg{width:28px;height:28px}.day.done::after{content:'✓';position:absolute;right:-4px;top:-8px;width:26px;height:26px;line-height:28px;border-radius:50%;background:var(--leaf);color:#fff;font-size:17px;box-shadow:0 2px 0 #3F7F53}
+.ht svg+svg{margin-left:8px}
 /* chunky buttons: capiz-window lattice on top, banig weave on the big one */
 .btn{position:relative;min-height:54px;min-width:54px;border-radius:20px;padding:6px 20px 4px;font-weight:800;font-size:19px;color:#fff;background-color:var(--c,var(--leaf));box-shadow:0 5px 0 var(--d,#3F7F53),0 9px 14px #7a452033;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,box-shadow .08s;
  background-image:linear-gradient(#ffffff40,#ffffff00 45%),repeating-linear-gradient(45deg,#ffffff1f 0 2px,transparent 2px 11px),repeating-linear-gradient(-45deg,#ffffff1f 0 2px,transparent 2px 11px);text-shadow:0 1px 2px #0000002e}
@@ -51,7 +52,9 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .clay{--c:var(--clay);--d:#A9472C}.sky{--c:#4FA9CB;--d:#2F7F9F}
 .mango{--c:var(--mango);--d:#D08405;color:var(--ink);text-shadow:none;background-image:linear-gradient(#ffffff55,#ffffff00 45%),conic-gradient(#ffffff2e 25%,transparent 0 50%,#ffffff2e 0 75%,transparent 0);background-size:auto,18px 18px}
 .round{padding:0;width:54px;border-radius:50%}
-#bot{bottom:var(--sb);display:flex;justify-content:center;gap:12px}#bot .btn{flex:1;max-width:220px}
+#bot{bottom:var(--sb);display:flex;justify-content:center;gap:12px}#bot{gap:9px}#bot .btn{flex:1 1 auto;max-width:200px;padding-inline:8px;gap:6px}
+@media(max-width:379px){#bot .btn{font-size:17px;gap:4px;padding-inline:6px}#bot svg{width:21px;height:21px}}
+#hintB.glow{animation:nudge 1.6s infinite}#hintB.glow::after{content:'';position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 4px #FFF3DC,0 0 20px 9px #FFD34D;animation:glow 1.6s infinite}@keyframes glow{0%,to{opacity:.55}50%{opacity:1}}#hintB.busy svg{animation:nudge .5s infinite}
 #tip{bottom:calc(var(--sb) + 70px);text-align:center;pointer-events:none}#tip span{display:inline-block;background:var(--cream);border-radius:18px;padding:7px 16px 5px;font-size:16px;box-shadow:0 3px 0 #D9B27A;text-wrap:balance}
 #say{position:fixed;left:0;top:0;z-index:3;pointer-events:none;background:#fff;border-radius:16px;padding:4px 12px 2px;font-weight:800;opacity:0;white-space:nowrap;box-shadow:0 3px 0 #d9b27a99}
 #say::after{content:'';position:absolute;left:50%;top:97%;border:7px solid transparent;border-top-color:#fff;margin-left:-7px}
@@ -64,7 +67,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .card h2{font-size:30px;line-height:1.05;font-weight:800;margin-bottom:4px}.card p{color:#7A4E36;margin-bottom:14px;text-wrap:balance}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.row .btn{flex:1 1 120px}
 .card{touch-action:pan-y}
-.lv{display:grid;grid-template-columns:repeat(5,52px);justify-content:center;gap:10px 11px;margin:2px 0 14px}
+.lv{display:grid;grid-template-columns:repeat(5,52px);justify-content:center;gap:10px 11px;margin:2px -6px 14px;padding:2px 0 6px;max-height:min(264px,30vh);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#D9B27A transparent}
 .lv button{width:52px;height:52px;border-radius:50%;background:#fff;font-weight:800;font-size:21px;box-shadow:0 4px 0 #E3C08C;padding-top:3px}
 .lv button.done{background:#BFE3C8;box-shadow:0 4px 0 #8FC19D}.lv button.on{background:var(--mango);box-shadow:0 4px 0 #D08405}
 .sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:4px 6px;font-size:18px;text-align:left}
@@ -76,7 +79,7 @@ h1{font-size:min(17.5vw,84px);line-height:.9;font-weight:800;color:var(--cream);
 h1+p{background:var(--cream);border-radius:16px;padding:5px 16px 3px;margin:12px auto 0;width:max-content;max-width:100%;text-align:center}
 #home .card{text-align:center}#play{width:100%;min-height:66px;font-size:26px}
 @media(max-height:560px){.card h2{font-size:24px}.lv{margin-bottom:10px}}
-@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}#hintB.glow,#hintB.glow::after{animation:none}}
 </style>
 </head>
 <body>
@@ -86,15 +89,16 @@ h1+p{background:var(--cream);border-radius:16px;padding:5px 16px 3px;margin:12px
 <div class="ui off" id="tip"><span></span></div>
 <div class="ui off" id="bot">
  <button class="btn" id="undoB"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.500 8.500 8 13"/><path d="M4 8.500h10a5.500 5.500 0 0 1 0 11H8"/></svg><span data-t="undo"></span></button>
+ <button class="btn mango" id="hintB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 16.500c-.3-1.800-3-3.300-3-7a6.500 6.500 0 0 1 13 0c0 3.700-2.700 5.200-3 7z" fill="#FFF3DC"/><path d="M9.500 20.500h5"/></svg><span data-t="hint"></span></button>
  <button class="btn clay" id="againB"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900"/><path d="M20.500 2.500v5h-5"/></svg><span data-t="restart"></span></button>
 </div>
 <div id="say" aria-live="polite"></div><div id="shout"></div><svg id="hand" viewBox="0 0 48 60" aria-hidden="true"><path d="M14 4c4 0 5 3 5 6v15c0-4 8-4 8 0v2c0-4 8-4 8 0v3c0-4 8-3 8 1v11c0 9-6 15-15 15-8 0-12-4-15-10L5 35c-2-4 3-7 6-4V10c0-3 0-6 3-6z" fill="#fff" stroke="#4A2C20" stroke-width="3.400" stroke-linejoin="round"/></svg>
-<div class="sheet" id="home"><div><header><h1>Bayanihan</h1><p data-t="sub"></p></header><div class="card"><button class="btn mango" id="play" data-t="play"></button><button class="btn sky" id="hTown" data-t="barrio" style="width:100%;margin-top:14px"></button></div></div></div>
-<div class="off" id="town"><header><div class="pill hp"><span data-t="barrio" style="font-size:20px;color:inherit"></span></div><div class="pill hp"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg><b id="hearts" style="font-size:22px"></b></div><button class="btn round sky" id="tMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></header><div id="tray"><div class="bs"></div><button class="btn mango" id="tPlay" data-t="play"></button></div></div>
+<div class="sheet" id="home"><div><header><h1>Bayanihan</h1><p data-t="sub"></p></header><div class="card"><button class="btn mango" id="play" data-t="play"></button><div class="row" style="margin-top:14px"><button class="btn sky" id="hTown" data-t="barrio"></button><button class="btn clay day" id="hDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div></div>
+<div class="off" id="town"><header><div class="pill hp"><span data-t="barrio" style="font-size:20px;color:inherit"></span></div><div class="pill hp"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg><b id="hearts" style="font-size:22px"></b></div><div class="pill hp" id="parolP"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><b id="parols" style="font-size:22px"></b></div><button class="btn round sky" id="tMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></header><div id="tray"><div class="bs"></div><div class="row" style="flex-wrap:nowrap"><button class="btn mango" id="tPlay" data-t="play"></button><button class="btn clay day" id="tDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div>
 <div id="flash"></div>
 <div class="sheet off" id="meet"><div class="card"><small data-t="newF"></small><h2 id="meetH"></h2><img id="meetPic" alt=""><p id="meetP"></p><button class="btn mango" id="meetX" data-t="ok" style="width:100%"></button></div></div>
 <div class="sheet off" id="stuck"><div class="card"><h2 data-t="stuckH"></h2><p data-t="stuckP"></p><div class="row"><button class="btn" id="sUndo" data-t="undo"></button><button class="btn clay" id="sAgain" data-t="restart"></button></div></div></div>
-<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><div class="ht" id="wonH3">+3 <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
+<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><div class="ht" id="wonH3"><span id="wonN">+3</span> <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
 <div class="sheet off" id="menu"><div class="card"><h2 data-t="menu"></h2><p data-t="pick"></p><div class="lv"></div>
  <button class="sw" role="switch" id="swMusic"><span data-t="music"></span><i></i></button><button class="sw" role="switch" id="swSfx"><span data-t="sfx"></span><i></i></button><button class="sw" role="switch" id="swLang"><span>English</span><i></i></button>
  <div class="row" style="margin-top:14px"><button class="btn sky" id="mTown" data-t="barrio"></button><button class="btn mango" id="menuX" data-t="back"></button></div></div></div>
@@ -4481,30 +4485,36 @@ three/build/three.module.js:
 </script>
 <script>
 // ===== RULES (shared by the game and the level checker) =====
-// Grid letters: y r g b p = neighbor colors, . = empty tile, # = something in the way.
+// Grid letters: y r g b p = neighbor colors, . = empty tile, # = something in the way, = = the back half of a kalabaw.
+// `kalabaw` = [front tile, back tile]: one neighbor riding a carabao. It fills 2 tiles, walks out head first and takes one place.
 // `pairs` = Magkapatid: tiles of two kids holding hands. `sleep` = Tulog: tiles of sleeping neighbors.
+// `hide` = Nakapayong: tiles of neighbors whose color is under an umbrella. This only changes what the player sees, never who may leave.
 // `gate` is the column of the one plaza exit, just above row 0.
+// `makulit` = tiles of restless kids. After every tap that sends someone out, each kid runs one tile, always to the tile the footprints showed.
+// A neighbor's id is the tile they start on. Only a kid can stand somewhere else, so taps name tiles and events name ids.
 const BENCH = 5, SLOTS = 3;
 
 function newState(level) {
   const cells = level.grid.join('').split('');
-  return {
+  const s = {
     w: level.grid[0].length, h: level.grid.length, gate: level.gate,
     cells, // letter, '.' or '#'
     queue: level.poles.split('').map((c, i) => ({ id: i, c, who: [] })),
     open: [0, 1], next: 2, // pole ids in the two open places (-1 = none left)
     bench: Array(BENCH).fill(null), // {id, c}
     done: 0,
-    asleep: (level.sleep || []).slice(), mate: Object.fromEntries((level.pairs || []).flatMap(([a, b]) => [[a, b], [b, a]])),
+    asleep: (level.sleep || []).slice(), hidden: (level.hide || []).slice(), body: Object.fromEntries(level.kalabaw || []), mate: Object.fromEntries((level.pairs || []).flatMap(([a, b]) => [[a, b], [b, a]])),
+    kids: (level.makulit || []).map(t => ({ id: t, at: t, dir: 0, to: -1 })), born: level.makulit || [],
   };
+  aimKids(s); return s;
 }
 
 // Which empty tiles join up with the gate, and how to walk there.
 function reach(s) {
   const from = new Map(), q = [], start = s.gate;
   if (s.cells[start] === '.') { from.set(start, -1); q.push(start); }
-  while (q.length) {
-    const i = q.shift();
+  for (let k = 0; k < q.length; k++) {
+    const i = q[k];
     for (const n of around(s, i)) if (s.cells[n] === '.' && !from.has(n)) { from.set(n, i); q.push(n); }
   }
   return from;
@@ -4517,7 +4527,28 @@ function around(s, i) {
   if (y < s.h - 1) out.push(i + s.w);
   return out;
 }
-const isNeighbor = c => c !== '.' && c !== '#';
+// ---------- Makulit ----------
+const kidAt = (s, i) => s.kids.length ? s.kids.find(k => k.at === i) : undefined;
+const idAt = (s, i) => kidAt(s, i)?.id ?? i; // who stands on tile i
+function tileOf(s, id) { // where someone stands, or -1 once they have left the plaza
+  if (s.born.includes(id)) return s.kids.find(k => k.id === id)?.at ?? -1;
+  return isNeighbor(s.cells[id]) && !kidAt(s, id) ? id : -1;
+}
+const mateOf = (s, i) => kidAt(s, i) ? undefined : s.mate[i], bodyOf = (s, i) => kidAt(s, i) ? undefined : s.body[i];
+function ahead(s, i, d) { // the tile next to i: 0 up, 1 right, 2 down, 3 left
+  const x = i % s.w, y = (i / s.w) | 0; return d === 0 ? (y > 0 ? i - s.w : -1) : d === 1 ? (x < s.w - 1 ? i + 1 : -1) : d === 2 ? (y < s.h - 1 ? i + s.w : -1) : x > 0 ? i - 1 : -1;
+}
+// Choose each kid's next tile now, so it can be shown before the player taps. Straight on if possible, then right, left, back. Never into the doorway.
+function aimKids(s) {
+  const taken = []; for (const k of s.kids) { k.to = -1; for (const turn of [0, 1, 3, 2]) { const d = (k.dir + turn) % 4, n = ahead(s, k.at, d); if (n >= 0 && n !== s.gate && s.cells[n] === '.' && !taken.includes(n)) { k.to = n; k.dir = d; taken.push(n); break; } } }
+}
+function runKids(s) {
+  const steps = []; for (const k of s.kids) if (k.to >= 0) { steps.push({ id: k.id, from: k.at, to: k.to }); s.cells[k.to] = s.cells[k.at]; s.cells[k.at] = '.'; k.at = k.to; }
+  aimKids(s); return steps;
+}
+
+const isNeighbor = c => c !== '.' && c !== '#' && c !== '=';
+const tilesOf = (s, at) => at.flatMap(i => bodyOf(s, i) === undefined ? [i] : [i, bodyOf(s, i)]);
 
 // Tiles from neighbor i to the gate, or null when boxed in.
 function pathOut(s, i, r = reach(s)) {
@@ -4533,16 +4564,17 @@ const openPoleFor = (s, c) => s.open.findIndex(id => id >= 0 && s.queue[id].c ==
 
 // Who goes when neighbor i is tapped: siblings leave together, the one nearer the exit first.
 function party(s, i, r = reach(s)) {
-  const m = s.mate[i], p = pathOut(s, i, r); if (m === undefined) return p && { ids: [i], path: p };
+  const m = mateOf(s, i), p = pathOut(s, i, r); if (m === undefined) return p && { ids: [i], path: p };
   const q = pathOut(s, m, r); if (!p && !q) return null;
   return p && (!q || p.length < q.length || (p.length === q.length && i < m)) ? { ids: [i, m], path: p } : { ids: [m, i], path: q };
 }
-const copy = s => ({ ...s, cells: s.cells.slice(), queue: s.queue.map(p => ({ ...p, who: p.who.slice() })), open: s.open.slice(), bench: s.bench.slice(), asleep: s.asleep.slice() });
+const copy = s => ({ ...s, cells: s.cells.slice(), queue: s.queue.map(p => ({ ...p, who: p.who.slice() })), open: s.open.slice(), bench: s.bench.slice(), kids: s.kids.map(k => ({ ...k })), asleep: s.asleep.slice(), hidden: s.hidden.slice() });
 // Give one neighbor a pole slot or a seat. False when there is no room.
-function settle(s, id, ev) {
-  const c = s.cells[id], place = openPoleFor(s, c), seat = s.bench.indexOf(null);
+function settle(s, at, ev) {
+  const c = s.cells[at], id = idAt(s, at), place = openPoleFor(s, c), seat = s.bench.indexOf(null);
   if (place < 0 && seat < 0) return false;
-  s.cells[id] = '.';
+  for (const t of tilesOf(s, [at])) s.cells[t] = '.';
+  if (s.kids.length) s.kids = s.kids.filter(k => k.at !== at);
   if (place >= 0) board(s, { id, c }, place, ev, -1);
   else { s.bench[seat] = { id, c }; ev.push({ t: 'bench', id, seat }); }
   return true;
@@ -4556,11 +4588,13 @@ function tap(s, i) {
   const go = party(s, i);
   if (!go) return { ok: false, why: 'blocked' };
   if (!roomFor(s, go.ids)) return { ok: false, why: go.ids.length > 1 && s.bench.includes(null) ? 'two' : 'full' };
-  const ev = [];
+  const ev = [], gone = tilesOf(s, go.ids), who = go.ids.map(t => idAt(s, t));
   for (const id of go.ids) settle(s, id, ev);
-  const woke = s.asleep.filter(z => around(s, z).some(n => go.ids.includes(n)));
+  const woke = s.asleep.filter(z => around(s, z).some(n => gone.includes(n)));
   s.asleep = s.asleep.filter(z => !woke.includes(z));
-  return { ok: true, ids: go.ids, path: go.path, ev, woke };
+  const shown = s.hidden.filter(z => gone.includes(z) || around(s, z).some(n => gone.includes(n)));
+  s.hidden = s.hidden.filter(z => !shown.includes(z));
+  return { ok: true, ids: who, path: go.path, ev, woke, shown, steps: won(s) ? [] : runKids(s) };
 }
 function board(s, n, place, ev, seat) {
   const pole = s.queue[s.open[place]];
@@ -4579,66 +4613,192 @@ function board(s, n, place, ev, seat) {
 }
 const won = s => s.done === s.queue.length;
 function moves(s) {
-  const r = reach(s), out = [];
-  s.cells.forEach((c, i) => { if (!isNeighbor(c) || s.asleep.includes(i)) return; const go = party(s, i, r); if (go && roomFor(s, go.ids)) out.push(i); });
+  const r = reach(s), out = [], seat = s.bench.includes(null);
+  s.cells.forEach((c, i) => {
+    if (!isNeighbor(c) || s.asleep.includes(i)) return;
+    if (mateOf(s, i) !== undefined) { const go = party(s, i, r); if (go && roomFor(s, go.ids)) out.push(i); return; }
+    if ((seat || openPoleFor(s, c) >= 0) && (i === s.gate || beside(s, i, r))) out.push(i);
+  });
   return out;
 }
+const beside = (s, i, r) => { const x = i % s.w; return r.has(i - s.w) || r.has(i + s.w) || (x > 0 && r.has(i - 1)) || (x < s.w - 1 && r.has(i + 1)); };
 const stuck = s => !won(s) && moves(s).length === 0;
+
+// ===== PLANNING (the hint button and the level checker) =====
+// What a tap costs: seats it would use, and how soon those colors' poles open.
+function tapCost(s, i) {
+  const m = mateOf(s, i); let seats = 0, wait = 0;
+  for (const k of m === undefined ? [i] : [i, m]) if (openPoleFor(s, s.cells[k]) < 0) { seats++; const q = s.queue.slice(s.next).findIndex(p => p.c === s.cells[k]); wait += q < 0 ? 99 : q + 1; }
+  return seats ? seats * .01 + wait : 0;
+}
+const oneEach = (s, m) => m.filter(i => !(mateOf(s, i) < i)); // tapping either sibling is the same move
+const stateKey = s => s.cells.join('') + s.open.map(i => i < 0 ? '-' : i + ':' + s.queue[i].who.length) + s.bench.map(b => b ? b.c : '').sort().join('') + 'z' + s.asleep + s.kids.map(k => 'k' + k.at + '.' + k.dir + '.' + k.to);
+// Looks for taps that finish the level from s. Pauses every `slice` positions so the game can keep drawing.
+// The final value is the list of taps, null when the level can't be finished from here, or undefined when it gave up after `cap`.
+function* planFrom(s, cap = 60000, slice = 60) {
+  const seen = new Set([stateKey(s)]), sorted = q => oneEach(q, moves(q)).map(i => [tapCost(q, i), i]).sort((a, b) => a[0] - b[0]).map(m => m[1]);
+  if (won(s)) return [];
+  const trail = [{ s, m: sorted(s), k: 0 }]; let n = 0;
+  while (trail.length) {
+    const t = trail[trail.length - 1]; if (t.k >= t.m.length) { trail.pop(); continue; }
+    const q = copy(t.s); tap(q, t.m[t.k++]); if (won(q)) return trail.map(x => x.m[x.k - 1]);
+    const key = stateKey(q); if (seen.has(key)) continue; seen.add(key);
+    if (++n >= cap) return undefined; if (n % slice === 0) yield;
+    trail.push({ s: q, m: sorted(q), k: 0 });
+  }
+  return null;
+}
 
 // ===== LEVELS (every one is checked by tools/check.js) =====
 // poles = the order the bamboo poles open, two at a time.
 const LEVELS = [
-  { owner: 'Lola Ising',  roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'yr',
+  { owner: 'Lola Ising', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'yr',
     grid: ['...', 'rry', 'yyr'],
     tip: { tl: 'I-tap ang kapitbahay para tumulong!', en: 'Tap a neighbor to call them over!' } },
-  { owner: 'Mang Tonyo',  roof: '#C98F52', trim: '#8ED1E8', gate: 1, poles: 'bgryy',
-    grid: ['y.ry', 'rbyy', 'gbyg', 'rygb'],
+  { owner: 'Mang Tonyo', roof: '#C98F52', trim: '#8ED1E8', gate: 1, poles: 'gbryy',
+    grid: ['b..b', 'gryy', 'y#gy', 'rryy', 'bg..'],
     tip: { tl: 'Walang kapareha? Uupo muna sila. 5 lang ang upuan!', en: 'No matching pole? They sit and wait. Only 5 seats!' } },
-  { owner: 'Aling Nena',  roof: '#D3A765', trim: '#D9694A', gate: 2, poles: 'bgryyr',
-    grid: ['yr.gy', 'byyby', 'gyr#b', 'rrrgr'],
+  { owner: 'Aling Nena', roof: '#D3A765', trim: '#D9694A', gate: 1, poles: 'bgryy',
+    grid: ['y..r', 'ybgy', 'y#ry', 'bgyb', 'rg..'],
     tip: { tl: 'Silipin ang “Susunod” para alam mo ang plano.', en: 'Peek at “Next” to plan ahead.' } },
-  { owner: 'Kuya Jun',    roof: '#BC8550', trim: '#5DA271', gate: 2, poles: 'rbrygyg',
-    grid: ['ry.yg', 'gyggb', 'g#b#y', 'rbyry', 'rgrr.'],
+  { owner: 'Kuya Jun', roof: '#BC8550', trim: '#5DA271', gate: 2, poles: 'ybgyrr',
+    grid: ['gb.yg', 'rryrr', 'yr#yy', 'ybgrb'],
     tip: { tl: 'Dahan-dahan lang. Libre ang undo!', en: 'Take your time. Undo is free!' } },
-  { owner: 'Ate Marisol', roof: '#D9A257', trim: '#9A74C9', gate: 2, poles: 'rpgbrbygy',
-    grid: ['gg.ybg', 'bbbbpy', 'y#yr#r', 'pyggry', 'gpbrrr'],
+  { owner: 'Ate Marisol', roof: '#D9A257', trim: '#9A74C9', gate: 2, poles: 'brrggyy',
+    grid: ['gb.gg', 'g#ryr', 'yggyr', 'rrb#y', '.byry'],
     tip: { tl: 'Buong barrio na ang tutulong!', en: 'The whole barrio is helping!' } },
-  { owner: 'Aling Baby', roof: '#C98F52', trim: '#F28FA0', gate: 1, poles: 'bgyry', twist: 'kapatid',
-    grid: ['y..b', 'yyyr', 'b#yg', 'ygrg', 'br..'], pairs: [[3,7]],
+  { owner: 'Aling Baby', roof: '#C98F52', trim: '#F28FA0', gate: 1, poles: 'gbryy',
+    grid: ['b..r', 'grbr', 'y#yy', 'ggyy', 'yb..'], pairs: [[0,4]],
     tip: { tl: 'Magkahawak-kamay sila. Sabay silang aalis!', en: 'They hold hands. They leave together!' } },
-  { owner: 'Mang Isko', roof: '#D3A765', trim: '#8ED1E8', gate: 2, poles: 'bgyryr',
-    grid: ['ry.rb', 'ygyyb', 'yr#rg', 'bgrry'], pairs: [[3,4],[8,13]],
+  { owner: 'Mang Isko', roof: '#D3A765', trim: '#8ED1E8', gate: 2, poles: 'gyybrr',
+    grid: ['br.gb', 'yryry', 'by#gg', 'yryrr'], pairs: [[0,5],[3,8]],
     tip: { tl: 'Dalawang puwesto ang kailangan ng magkapatid.', en: 'Siblings need two places.' } },
-  { owner: 'Ate Luz', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'ybyggrr',
-    grid: ['by.gy', 'r#rgy', 'grygr', 'ybg#b', '.rgyr'], pairs: [[3,8],[11,12],[19,24]], },
-  { owner: 'Kuya Dodong', roof: '#D9A257', trim: '#5DA271', gate: 1, poles: 'gbbgyyrr',
-    grid: ['g..yb', 'yrrby', 'y#g#b', 'brybr', 'bggyg', '.grr.'], pairs: [[3,4],[7,8],[26,27]],
+  { owner: 'Ate Luz', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'gyybrr',
+    grid: ['rb.rb', 'rgrgb', 'gy#ry', 'yyryy'], pairs: [[6,7],[16,17]], },
+  { owner: 'Kuya Dodong', roof: '#D9A257', trim: '#5DA271', gate: 2, poles: 'gyygrbr',
+    grid: ['gb.yr', 'b#rgr', 'ygryg', 'gbg#y', '.yrry'], pairs: [[3,4],[21,22]],
     tip: { tl: 'Magtira ng upuan para sa magkapatid.', en: 'Save some seats for the siblings.' } },
-  { owner: 'Lolo Ambo', roof: '#C98F52', trim: '#D9694A', gate: 2, poles: 'ypyrrggb',
-    grid: ['yr.ryp', 'b#gbgg', 'yyrp#g', 'bggrpy', '.rr.y.'], pairs: [[0,6],[3,4],[14,20],[18,19]], },
-  { owner: 'Nanay Cora', roof: '#D3A765', trim: '#9A74C9', gate: 1, poles: 'brygy', twist: 'tulog',
-    grid: ['y..y', 'ygry', 'y#gb', 'grry', 'bb..'], sleep: [6,14],
+  { owner: 'Lolo Ambo', roof: '#C98F52', trim: '#D9694A', gate: 2, poles: 'ypgryrb',
+    grid: ['gp.ry', 'r#gyb', 'prrrr', 'byg#y', '.pyyb'], pairs: [[0,1],[10,11],[21,22]], },
+  { owner: 'Nanay Cora', roof: '#D3A765', trim: '#9A74C9', gate: 1, poles: 'gbyyr',
+    grid: ['y..y', 'ybry', 'g#yr', 'rgyg', 'bb..'], sleep: [3,13],
     tip: { tl: 'Tulog siya. Paalisin ang katabi para magising!', en: 'Fast asleep. Send someone beside them to wake them!' } },
-  { owner: 'Mang Kardo', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'bryyrg',
-    grid: ['rg.yy', 'ryyyb', 'rb#gr', 'rbgyr'], sleep: [1,7,9],
+  { owner: 'Mang Kardo', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'ygyrrb',
+    grid: ['yr.rr', 'yryyb', 'rb#ry', 'gybgg'], sleep: [7,16,18],
     tip: { tl: 'Hindi makadaan sa natutulog. Humanap ng ibang daan.', en: 'Nobody can pass a sleeper. Find another way.' } },
-  { owner: 'Aling Mila', roof: '#D9A257', trim: '#8ED1E8', gate: 2, poles: 'brgpryy',
-    grid: ['pg.bg', 'r#rbr', 'yygyp', 'ryp#b', '.yryr'], sleep: [1,5,12,19], },
-  { owner: 'Kuya Boyet', roof: '#C98F52', trim: '#5DA271', gate: 1, poles: 'ybygprgr',
-    grid: ['y..ry', 'bgrpb', 'g#g#p', 'yrrgb', 'pyryg', '.yrg.'], sleep: [0,8,17,28], },
-  { owner: 'Lola Charing', roof: '#D3A765', trim: '#F28FA0', gate: 2, poles: 'byybrggpr',
-    grid: ['rg.pyr', 'rpgygb', 'yp#grb', 'bbyr#y', 'gybbgr'], sleep: [3,7,17,19,27], },
-  { owner: 'Tatay Ben', roof: '#BC8550', trim: '#D9694A', gate: 2, poles: 'ryyrggb',
-    grid: ['gr.by', 'g#brg', 'ybgrg', 'yrr#r', '.yygy'], pairs: [[5,10],[7,8]], sleep: [3,21],
+  { owner: 'Aling Mila', roof: '#D9A257', trim: '#8ED1E8', gate: 2, poles: 'ybyrggr',
+    grid: ['gg.rb', 'b#ygr', 'ybgyr', 'rrg#g', '.yyry'], sleep: [3,14,16], },
+  { owner: 'Kuya Boyet', roof: '#C98F52', trim: '#5DA271', gate: 2, poles: 'ryybpgr',
+    grid: ['yr.rg', 'b#bpp', 'yrrgr', 'ypb#r', '.ygyy'], sleep: [4,7,21,24], },
+  { owner: 'Lola Charing', roof: '#D3A765', trim: '#F28FA0', gate: 1, poles: 'bprggyyr',
+    grid: ['y..yg', 'rpyry', 'g#b#g', 'pygrp', 'rbbrg', '.ygr.'], sleep: [3,6,10,26], },
+  { owner: 'Tatay Ben', roof: '#BC8550', trim: '#D9694A', gate: 2, poles: 'brggryy',
+    grid: ['rg.gr', 'y#rgg', 'ybrgr', 'ybb#y', '.gyyr'], pairs: [[4,9],[7,8]], sleep: [1,12],
     tip: { tl: 'Magkapatid at tulog, sabay na!', en: 'Siblings and sleepers together!' } },
-  { owner: 'Ate Joy', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'ybyrggpr',
-    grid: ['y..gy', 'gryyp', 'b#g#p', 'gyrgr', 'rrryb', '.bgp.'], pairs: [[3,4],[23,28]], sleep: [6,16,22], },
-  { owner: 'Mang Tino', roof: '#C98F52', trim: '#9A74C9', gate: 2, poles: 'rgrbybyp',
-    grid: ['rp.byp', 'g#ybry', 'ypgg#b', 'rrbybr', '.ry.b.'], pairs: [[8,14],[9,15],[25,26]], sleep: [1,5,17], },
-  { owner: 'Aling Rosa', roof: '#D3A765', trim: '#5DA271', gate: 2, poles: 'prpryybgg',
-    grid: ['rb.pgp', 'gybgrr', 'rp#ygy', 'pyry#g', 'gpbypr'], pairs: [[0,6],[7,8],[12,13]], sleep: [1,4,15,24], },
-  { owner: 'Kapitan Lito', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'yppygbgrbr',
-    grid: ['py.prr', 'brrrry', 'y#bb#g', 'ygbpgy', 'gg.ybb', '.gppp.'], pairs: [[3,9],[18,24],[28,34],[31,32]], sleep: [0,5,8,10,25],
+  { owner: 'Ate Joy', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'yrypgrbg',
+    grid: ['g..yg', 'rgypr', 'r#g#g', 'bygby', 'rbyry', '.ppr.'], pairs: [[7,8],[21,26]], sleep: [6,12,15], },
+  { owner: 'Mang Tino', roof: '#C98F52', trim: '#9A74C9', gate: 2, poles: 'bgrbyyrp',
+    grid: ['yb.rpb', 'r#pbgy', 'grrr#r', 'pbgbyb', '.yy.y.'], pairs: [[0,6],[3,9],[19,20]], sleep: [1,11,23], },
+  { owner: 'Aling Rosa', roof: '#D3A765', trim: '#5DA271', gate: 1, poles: 'rgpgrbyy',
+    grid: ['b..yp', 'ypprg', 'y#g#r', 'rgyry', 'rggby', '.grb.'], pairs: [[3,4],[16,17]], sleep: [7,9,10], },
+  { owner: 'Kapitan Lito', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'rpgbgypyr',
+    grid: ['yp.gpg', 'yrrrpy', 'by#yrp', 'yrgg#b', 'gpbrgp'], pairs: [[0,1],[11,17],[23,29]], sleep: [3,12,25], },
+  { owner: 'Nanay Belen', roof: '#D9A257', trim: '#8ED1E8', gate: 1, poles: 'gbyry',
+    grid: ['y..y', 'gbyr', 'y#yr', 'ygrb', 'bg..'], hide: [4,7],
+    tip: { tl: 'Sino ang nasa payong? Paalisin ang katabi!', en: 'Who’s under the umbrella? Send someone beside them!' } },
+  { owner: 'Mang Ruben', roof: '#BC8550', trim: '#5DA271', gate: 2, poles: 'bgryry',
+    grid: ['yr.yr', 'rgryg', 'gy#br', 'yrbyb'], hide: [4,5,11],
+    tip: { tl: 'Silipin muna ang kulay bago punuin ang upuan.', en: 'Peek at the colors before you fill the seats.' } },
+  { owner: 'Aling Tess', roof: '#D3A765', trim: '#F28FA0', gate: 2, poles: 'bgrryyg',
+    grid: ['yg.rb', 'g#ryr', 'yybry', 'ggy#r', '.gbgr'], hide: [0,8,10,24],
+    tip: { tl: 'Kapag nalito, pindutin ang Hint. Libre!', en: 'Not sure? Tap Hint. It’s free!' } },
+  { owner: 'Kuya Paeng', roof: '#C98F52', trim: '#FFB627', gate: 1, poles: 'bgbgrryy',
+    grid: ['y..ry', 'gbrry', 'b#g#r', 'ygygb', 'bbbyg', '.rrg.'], hide: [12,19,21,23], },
+  { owner: 'Lola Remy', roof: '#D9A257', trim: '#9A74C9', gate: 2, poles: 'pbyrgryg',
+    grid: ['py.gbr', 'g#grpb', 'rryy#g', 'rgyprb', '.yy.g.'], hide: [6,13,14,17,19], },
+  { owner: 'Ate Grace', roof: '#BC8550', trim: '#8ED1E8', gate: 2, poles: 'pgryyrb',
+    grid: ['gy.gb', 'p#ryp', 'ryrbr', 'brg#y', '.yyrp'], pairs: [[3,8],[9,14]], hide: [11,13,19],
+    tip: { tl: 'Magkapatid at nakapayong, sabay na!', en: 'Siblings and umbrellas together!' } },
+  { owner: 'Mang Ernie', roof: '#D3A765', trim: '#D9694A', gate: 1, poles: 'rpbgrygy',
+    grid: ['y..yr', 'gbbry', 'g#p#r', 'grgyr', 'rpyby', '.ggp.'], pairs: [[3,4],[18,19]], hide: [9,12,21,23], },
+  { owner: 'Tita Cel', roof: '#C98F52', trim: '#5DA271', gate: 2, poles: 'pgyrybrb',
+    grid: ['gp.rgr', 'y#ybpy', 'rbbb#b', 'yprryg', '.yr.b.'], sleep: [8,19,26], hide: [0,10,12,15],
+    tip: { tl: 'May tulog din! Dahan-dahan lang.', en: 'Sleepers too! Take your time.' } },
+  { owner: 'Lolo Igme', roof: '#D9A257', trim: '#F28FA0', gate: 2, poles: 'gbgybrpry',
+    grid: ['bg.ygr', 'byyryy', 'rr#pgp', 'rbby#p', 'bgbgrg'], sleep: [3,11,25], hide: [4,7,12,13,17], },
+  { owner: 'Ate Dalisay', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'pygypbrgr',
+    grid: ['gg.ppy', 'rgyrbg', 'rg#gbp', 'yprb#p', 'yrpryy'], pairs: [[5,11],[8,9],[17,23]], hide: [0,13,15,25,28], },
+  { owner: 'Mang Kiko', roof: '#D9A257', trim: '#5DA271', gate: 1, poles: 'gbyry',
+    grid: ['y..y', 'yyry', 'b#rg', 'y=bg', 'gr.b'], kalabaw: [[17,13]],
+    tip: { tl: 'Ulo ang nauuna kay Kalabaw!', en: 'The carabao walks out head first!' } },
+  { owner: 'Aling Pacing', roof: '#BC8550', trim: '#8ED1E8', gate: 2, poles: 'bgyyrr',
+    grid: ['br.rg', 'ygryy', 'grryy', '=byrb'], kalabaw: [[16,15]], },
+  { owner: 'Kuya Bong', roof: '#D3A765', trim: '#D9694A', gate: 2, poles: 'rbryggy',
+    grid: ['yb.yb', 'r#yrr', 'gr=gg', 'gbygr', 'yrg=y'], kalabaw: [[18,23],[11,12]],
+    tip: { tl: 'Malaki si Kalabaw. Kapag umalis, luluwag ang daan!', en: 'Carabaos are big. When one leaves, the way opens up!' } },
+  { owner: 'Lola Sela', roof: '#C98F52', trim: '#9A74C9', gate: 2, poles: 'brrgyy',
+    grid: ['gy.br', '=#ygr', 'yb=g=', 'rry#y', '.rybr'], kalabaw: [[10,5],[7,12],[9,14]], },
+  { owner: 'Mang Domeng', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'rygyrbgb',
+    grid: ['g..gg', 'bgyyb', 'b#=#y', 'rbrrr', 'ggyy=', 'yrbbr'], kalabaw: [[29,24],[17,12]], },
+  { owner: 'Ate Lorna', roof: '#BC8550', trim: '#F28FA0', gate: 2, poles: 'bryygpr',
+    grid: ['yg.yy', 'y#gyb', 'prppr', 'bryrg', '=b=rr'], pairs: [[3,4],[8,9]], kalabaw: [[17,22],[21,20]],
+    tip: { tl: 'Kalabaw at magkapatid, sabay na!', en: 'Carabaos and siblings together!' } },
+  { owner: 'Tatay Nestor', roof: '#D3A765', trim: '#5DA271', gate: 1, poles: 'rbyggpyr',
+    grid: ['g..py', 'ybryr', 'g#p#g', 'gryyr', 'rgr==', 'ybpgb'], pairs: [[6,7],[15,16]], kalabaw: [[29,24],[22,23]], },
+  { owner: 'Aling Cion', roof: '#C98F52', trim: '#8ED1E8', gate: 2, poles: 'rpgbryby',
+    grid: ['yb.prb', 'b#pyyy', 'rygb#p', '=rgbry', '.b=rgr'], kalabaw: [[20,26],[19,18]], sleep: [5,8,27],
+    tip: { tl: 'Tulog ang iba. Paalisin ang katabi para magising!', en: 'Some are asleep. Send someone beside them!' } },
+  { owner: 'Kuya Jepoy', roof: '#D9A257', trim: '#D9694A', gate: 2, poles: 'gyybprgrb',
+    grid: ['rr.ryy', 'gggbbg', 'rppbry', 'gbr=bp', 'y=byyg'], kalabaw: [[19,25],[20,21]], hide: [5,9,14,18],
+    tip: { tl: 'May nakapayong din! Silipin muna ang kulay.', en: 'Umbrellas too! Peek at the colors first.' } },
+  { owner: 'Lolo Tasyo', roof: '#BC8550', trim: '#9A74C9', gate: 2, poles: 'brpbyyprgg',
+    grid: ['=p.pyr', 'gpp=gy', 'r#rr#r', 'bpbgyb', 'pg=gbg', 'yybybr'], kalabaw: [[8,9],[27,26],[1,0]], hide: [4,11,18,20],
+    tip: { tl: 'Huling bahay! Kaya natin ’to!', en: 'The last house! We can do this!' } },
+  { owner: 'Nanay Ising', roof: '#D3A765', trim: '#FFB627', gate: 1, poles: 'grbyy',
+    grid: ['y..b', 'bbyy', 'r#gg', 'yryy', 'rg..'], makulit: [3],
+    tip: { tl: 'Sundan ang bakas ng paa niya!', en: 'Footprints show the next step!' } },
+  { owner: 'Mang Pepe', roof: '#C98F52', trim: '#F28FA0', gate: 2, poles: 'gbrryy',
+    grid: ['bg.by', 'r...y', 'ryryr', 'gr#gy', '.ybr.'], makulit: [3], },
+  { owner: 'Ate Tala', roof: '#D9A257', trim: '#5DA271', gate: 2, poles: 'yggbryr',
+    grid: ['gy.yr', 'gr..r', 'rbbyb', 'r#ryy', 'ggg#y', '..g..'], makulit: [9,24],
+    tip: { tl: 'Harang si Makulit? Iba muna ang paalisin.', en: 'Makulit in the way? Send someone else first.' } },
+  { owner: 'Kuya Arnel', roof: '#BC8550', trim: '#8ED1E8', gate: 2, poles: 'gbyyrr',
+    grid: ['rr.yb', 'y...r', 'bryrg', 'yr#by', '.gyg.'], makulit: [0,21], },
+  { owner: 'Aling Puring', roof: '#D3A765', trim: '#D9694A', gate: 1, poles: 'pgbgyrry',
+    grid: ['r..gy', 'ybrry', 'b#y#p', 'gbyrg', 'gyprg', '.pgr.'], makulit: [7,18], },
+  { owner: 'Lola Basyang', roof: '#C98F52', trim: '#9A74C9', gate: 2, poles: 'bryygpr',
+    grid: ['pr.ry', 'rg..r', 'pbyyr', 'g#pyg', 'byr#b', '..y..'], pairs: [[13,14],[22,27]], makulit: [6],
+    tip: { tl: 'Makulit at magkapatid, sabay na!', en: 'A restless kid and siblings together!' } },
+  { owner: 'Mang Celso', roof: '#D9A257', trim: '#FFB627', gate: 2, poles: 'ybggyrrp',
+    grid: ['pr.rgb', 'y...rg', 'ryrgyp', 'g#gg#b', 'bypyr.', '.y....'], pairs: [[4,10],[15,16]], makulit: [25,27], },
+  { owner: 'Ate Nene', roof: '#BC8550', trim: '#F28FA0', gate: 2, poles: 'gbrrgyy',
+    grid: ['ry.yr', 'yr..y', 'b=bry', '=#gbr', 'ggy#r', '..ggg'], kalabaw: [[20,15],[10,11]], makulit: [9],
+    tip: { tl: 'Makulit at kalabaw! Dahan-dahan lang.', en: 'A restless kid and a carabao! Take your time.' } },
+  { owner: 'Tito Boy', roof: '#D3A765', trim: '#5DA271', gate: 2, poles: 'gprbgbyry',
+    grid: ['ry.brb', 'yb..yg', 'gpbrry', 'y#pb#g', 'bprrgg', '.yg...'], makulit: [7,27], sleep: [1,5,32], },
+  { owner: 'Aling Siony', roof: '#C98F52', trim: '#8ED1E8', gate: 2, poles: 'rpgbrgyyb',
+    grid: ['bb.ygy', 'by..bp', 'ggrbgp', 'r#yr#y', 'gpryrb', '.gr...'], makulit: [10,31], hide: [11,18,20,25], },
+  { owner: 'Kuya Migs', roof: '#D9A257', trim: '#D9694A', gate: 2, poles: 'rgrbypy',
+    grid: ['ry.yb', 'b#yyr', 'prpgp', '=g=rr', 'yrbgy'], pairs: [[0,1],[22,23]], kalabaw: [[20,15],[16,17]],
+    tip: { tl: 'Halo-halo na! Kaya mo ’to!', en: 'A bit of everything now! You can do this!' } },
+  { owner: 'Lolo Andoy', roof: '#BC8550', trim: '#9A74C9', gate: 1, poles: 'yrbrgpyg',
+    grid: ['r..bg', 'yyggr', 'p#y#g', 'yggrp', 'rbybr', '.rpy.'], sleep: [7,14,16], hide: [5,8,15,22], },
+  { owner: 'Ate Mayumi', roof: '#D3A765', trim: '#FFB627', gate: 2, poles: 'grrpybyb',
+    grid: ['=p.pbr', 'r...bb', 'ygb=gp', 'g#yy#y', 'rrrbb.', '.y..yr'], kalabaw: [[6,0],[21,15]], makulit: [14,34], },
+  { owner: 'Mang Oscar', roof: '#C98F52', trim: '#F28FA0', gate: 2, poles: 'byyrrgg',
+    grid: ['by.rr', 'gg..g', 'yrrbb', 'r#ryg', 'gyg#y', '..y..'], makulit: [6], sleep: [13,21], },
+  { owner: 'Tita Baby', roof: '#D9A257', trim: '#5DA271', gate: 2, poles: 'pgbrgrbyy',
+    grid: ['py.ryg', 'ygbyyb', 'gb#rrr', 'yggb#p', 'rpgrbb'], pairs: [[1,7],[12,18],[23,29]], hide: [4,16,17,21,26], },
+  { owner: 'Kuya Totoy', roof: '#BC8550', trim: '#8ED1E8', gate: 2, poles: 'bprggyry',
+    grid: ['pg.rbg', 'r#y=b=', 'pgyy#r', 'ggyyrp', '.yrbgr'], kalabaw: [[8,9],[10,11]], hide: [14,17,27], },
+  { owner: 'Aling Marites', roof: '#D3A765', trim: '#D9694A', gate: 2, poles: 'ybygrgbpr',
+    grid: ['rg.byy', 'yr..br', 'rgggyr', 'y#pp#g', 'rgbybb', '.pb...'], pairs: [[1,7],[20,21],[31,32]], makulit: [11,29], },
+  { owner: 'Lola Nena', roof: '#C98F52', trim: '#9A74C9', gate: 2, poles: 'yrrpgygbb',
+    grid: ['=y.yyb', 'rp..gg', 'ybrpry', 'r#bg#b', 'bbgy=p', '.g=grr'], kalabaw: [[33,32],[1,0],[34,28]], sleep: [3,6,29], },
+  { owner: 'Mang Berto', roof: '#D9A257', trim: '#FFB627', gate: 2, poles: 'brrgygyp',
+    grid: ['rr.pgr', 'g...yg', 'yrrbyy', 'b#yg#g', 'prpyb.', '.g....'], makulit: [23,27], hide: [0,5,21], },
+  { owner: 'Kapitana Luz', roof: '#BC8550', trim: '#F28FA0', gate: 2, poles: 'rbprbgyypg',
+    grid: ['gy.bgp', 'yryypr', 'y#ry#b', 'rgb=bb', 'b=gpgg', 'rp=ppr'], pairs: [[1,7],[28,34],[30,31]], kalabaw: [[19,25],[26,32],[15,21]],
     tip: { tl: 'Huling bahay! Kaya natin ’to!', en: 'The last house! We can do this!' } },
 ];
 
@@ -4739,6 +4899,8 @@ const Sound = (() => {
       o.connect(f).connect(a).connect(sfxBus); o.start(t); o.stop(t + .35); },
     thud: () => { const t = ac.currentTime; tone('sine', 130, 48, t, .28, .55); noise(t, .2, 220, .8, .35); },
     snore: () => { const t = ac.currentTime; noise(t, .4, 190, 3, .5); tone('triangle', 95, 135, t, .38, .22); tone('sine', 900, 520, t + .42, .3, .07); },
+    moo: () => { const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), a = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(125, t); o.frequency.linearRampToValueAtTime(165, t + .18); o.frequency.linearRampToValueAtTime(105, t + .6);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(260, t); f.frequency.linearRampToValueAtTime(720, t + .2); f.frequency.linearRampToValueAtTime(240, t + .6); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(.3, t + .1); a.gain.linearRampToValueAtTime(0, t + .62); o.connect(f).connect(a).connect(sfxBus); o.start(t); o.stop(t + .65); },
     wake: () => { const t = ac.currentTime; tone('sine', 380, 760, t, .16, .16); tone('sine', 760, 1140, t + .15, .16, .16); },
     cluck: () => { const t = ac.currentTime; for (let i = 0; i < 3; i++) tone('square', 620 + Math.random() * 200, 900 + Math.random() * 300, t + i * .09, .06, .035); },
     win: () => [67, 71, 74, 79, 83, 86].forEach((m, i) => pluckFx(m, ac.currentTime + i * .1)),
@@ -4758,7 +4920,7 @@ const COLORS = {
   y: { hex: '#FFB627', dark: '#E08F0B' }, r: { hex: '#D9694A', dark: '#B24A2F' }, g: { hex: '#5DA271', dark: '#3F7F53' },
   b: { hex: '#6FC3EA', dark: '#3F97C4' }, p: { hex: '#A77BD6', dark: '#7F55B0' },
 };
-const BAMBOO = '#D9B45F', BAMBOO2 = '#B98F3E', DARK = '#3A2620', CREAM = '#FFF3DC';
+const PLAIN = '#E9DFD0', BAMBOO = '#D9B45F', BAMBOO2 = '#B98F3E', DARK = '#3A2620', CREAM = '#FFF3DC';
 
 const toyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0 });
 toyMat.onBeforeCompile = s => { // soft sunset rim so the toys glow at their edges
@@ -4811,9 +4973,9 @@ function CIR(r) { return CY(r, r, .03, 16); }
 // ---------- Chibi neighbors ----------
 const SKIN = ['#F2C195', '#D99A6C', '#B97A50'], HAIR = ['#2E1E1A', '#3D261C', '#1F1A22'], SHORTS = ['#6B5A8E', '#4F6D8C', '#8A5A44', '#5B6B57'];
 const chibiCache = {};
-function chibiGeo(c, v, lola, nap) {
-  const key = c + v + !!lola + !!nap; if (chibiCache[key]) return chibiCache[key];
-  const skin = SKIN[v % 3], hair = lola ? '#E9E3DC' : HAIR[v % 3], shirt = lola ? '#F28FA0' : COLORS[c].hex, sh = lola ? '#FFF3DC' : SHORTS[v % 4], girl = lola || v % 2;
+function chibiGeo(c, v, lola, nap, cover) { // cover = Nakapayong: plain shirt and no hat, so nothing gives the color away
+  const key = c + v + !!lola + !!nap + !!cover; if (chibiCache[key]) return chibiCache[key];
+  const skin = SKIN[v % 3], hair = lola ? '#E9E3DC' : HAIR[v % 3], shirt = lola ? '#F28FA0' : cover ? PLAIN : COLORS[c].hex, sh = lola ? '#FFF3DC' : SHORTS[v % 4], girl = lola || v % 2;
   const head = [
     part(S(.33, 24, 16), skin, 0, 0, 0, 0, 0, 0, 1.06, .96, 1), part(S(.07), skin, .35, -.03, 0), part(S(.07), skin, -.35, -.03, 0),
     part(HALF(.35, 1.75), hair, 0, .02, -.035, -.42, 0, 0, 1.07, 1, 1),
@@ -4823,7 +4985,7 @@ function chibiGeo(c, v, lola, nap) {
     nap ? part(S(.035, 10, 8), '#8A4A3C', 0, -.13, .315, 0, 0, 0, 1, 1.2, .5) : part(new THREE.TorusGeometry(.055, .014, 6, 12, Math.PI), DARK, 0, -.09, .318, .15, 0, Math.PI)];
   if (girl) head.push([-1, 1].map(s => part(S(.13), hair, s * .33, lola ? .1 : -.16, -.1, 0, 0, 0, .8, 1.15, .8)));
   if (lola) head.push(part(S(.15), hair, 0, .36, -.1));
-  else head.push(move(hat(c), new Matrix4().compose(new Vector3(0, .24, -.03), new Quaternion().setFromEuler(new Euler(-.12, 0, 0)), new Vector3(1, 1, 1))));
+  else if (!cover) head.push(move(hat(c), new Matrix4().compose(new Vector3(0, .24, -.03), new Quaternion().setFromEuler(new Euler(-.12, 0, 0)), new Vector3(1, 1, 1))));
   const body = [
     part(S(.2), shirt, 0, .33, 0, 0, 0, 0, 1, 1.05, .86), part(S(.185), sh, 0, .23, 0, 0, 0, 0, 1.06, girl ? .8 : .62, .95),
     move(head, new Matrix4().compose(new Vector3(0, .76, .02), new Quaternion().setFromEuler(new Euler(-.2, 0, 0)), new Vector3(1, 1, 1)))];
@@ -4833,12 +4995,12 @@ function chibiGeo(c, v, lola, nap) {
 }
 function makeChibi(c, v, lola) {
   const geo = chibiGeo(c, v, lola), g = new THREE.Group(), rig = new THREE.Group(), M = q => { const m = new THREE.Mesh(q, toyMat); m.castShadow = true; m.receiveShadow = true; rig.add(m); return m; };
-  const ch = { g, rig, body: M(geo.body), aL: M(geo.arm), aR: M(geo.arm), lL: M(geo.leg), lR: M(geo.leg), pose: 'idle', ph: rnd() * 9, sq: 0, shake: 0, hop: 0, face: 0, c, nap: v => { ch.body.geometry = v ? chibiGeo(c, ch.v, lola, true).body : geo.body; }, v };
+  const ch = { g, rig, body: M(geo.body), aL: M(geo.arm), aR: M(geo.arm), lL: M(geo.leg), lR: M(geo.leg), pose: 'idle', ph: rnd() * 9, sq: 0, shake: 0, hop: 0, face: 0, c, cover: v => { const q = v ? chibiGeo(PLAIN, ch.v, lola, false, true) : geo; ch.body.geometry = q.body; ch.aL.geometry = ch.aR.geometry = q.arm; }, nap: v => { ch.body.geometry = v ? chibiGeo(c, ch.v, lola, true).body : geo.body; }, v };
   ch.aL.position.set(.2, .43, 0); ch.aR.position.set(-.2, .43, 0); ch.lL.position.set(.095, .2, 0); ch.lR.position.set(-.095, .2, 0);
   g.add(rig); return ch;
 }
 // Blend every limb toward its pose. `ch.sq` squash, `ch.shake` head shake, `ch.hop` height.
-const POSES = { idle: [0, .22, 0], run: [0, .5, 0], sit: [-.5, .15, -1.45], grip: [-1.15, -.05, 0], cheer: [-2.9, .35, 0], carry: [-1.9, -.1, 0], walk: [0, .2, 0], sleep: [-.35, .12, -1.45] };
+const POSES = { idle: [0, .22, 0], run: [0, .5, 0], sit: [-.5, .15, -1.45], grip: [-1.15, -.05, 0], cheer: [-2.9, .35, 0], carry: [-1.9, -.1, 0], walk: [0, .2, 0], sleep: [-.35, .12, -1.45], payong: [-1.25, -.15, 0], ride: [-.6, .25, -1.2], kid: [-.2, .35, 0] };
 function poseChibi(ch, t, dt) {
   const P = POSES[ch.pose], k = 1 - Math.exp(-dt * 16), w = t * 15 + ch.ph; let ax = P[0], bx = P[0], az = P[1], lx = P[2], mx = P[2], bob = 0, roll = 0, lean = 0;
   if (ch.pose === 'run') { ax = Math.sin(w) * 1.1; bx = -ax; lx = -Math.sin(w) * .95; mx = -lx; bob = Math.abs(Math.cos(w)) * .07; roll = Math.sin(w) * .05; }
@@ -4846,6 +5008,7 @@ function poseChibi(ch, t, dt) {
   else if (ch.pose === 'sleep') { const s = Math.sin(t * 1.7 + ch.ph); bob = -.1 + s * .012; roll = .2 + s * .035; lean = .2; }
   else if (ch.pose === 'carry') { const s = t * 8 + ch.ph; if (ch.marching) { lx = Math.sin(s) * .7; mx = -lx; bob = Math.abs(Math.cos(s)) * .05; roll = Math.sin(s) * .05; } }
   else if (ch.pose === 'cheer') { bob = Math.abs(Math.sin(t * 7 + ch.ph)) * .3; az += Math.sin(t * 14 + ch.ph) * .2; }
+  else if (ch.pose === 'kid') { const s = t * 7 + ch.ph; bob = Math.abs(Math.sin(s)) * .1; roll = Math.sin(s) * .07; bx = -2.5; ax = Math.sin(s * 2) * .5; lx = Math.max(0, Math.sin(s)) * -.5; mx = Math.max(0, -Math.sin(s)) * -.5; }
   else if (ch.pose === 'idle') { bob = Math.sin(t * 2.4 + ch.ph) * .008; if (ch.free) roll = Math.sin(t * 2.6 + ch.ph) * .05; }
   const L = (o, p, v) => o[p] += (v - o[p]) * k;
   L(ch.aL.rotation, 'x', ax); L(ch.aR.rotation, 'x', bx); L(ch.aL.rotation, 'z', az); L(ch.aR.rotation, 'z', -az); L(ch.lL.rotation, 'x', lx); L(ch.lR.rotation, 'x', mx);
@@ -4864,6 +5027,31 @@ function makeLink() {
 const zzz = (() => { let tex; return () => { if (!tex) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.lineJoin = 'round'; g.strokeStyle = '#4F6D8C'; g.fillStyle = '#FFFFFF'; for (const [s, x, y] of [[42, 6, 118], [54, 38, 84], [68, 74, 54]]) { g.font = `800 ${s}px "Baloo 2",sans-serif`; g.lineWidth = 11; g.strokeText('Z', x, y); g.fillText('Z', x, y); } tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; }
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, fog: false })); s.renderOrder = 5; return s; }; })();
 const napMat = () => mesh([part(BOX(.86, .05, .86, .02), '#7C93B8', 0, .055, 0), part(BOX(.7, .06, .7, .02), '#DCE6F2', 0, .057, 0)], false);
+
+// Nakapayong: a paper umbrella in colors no team wears, with a question mark. Origin = the hands.
+const payongParts = () => { const o = [part(CY(.022, .022, .95, 8), '#7A5A48', 0, .36, 0), part(S(.05, 8, 6), '#7A5A48', 0, .98, 0)], n = 8;
+  const canopy = new THREE.ConeGeometry(.6, .34, n, 1, true), under = canopy.clone(), ix = under.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; under.computeVertexNormals();
+  o.push(part(canopy, '#FFFFFF', 0, .78, 0), part(under, '#CDBFAE', 0, .77, 0)); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; o.push(move([part(CAP(.018, .6), '#7A5A48', 0, .785, .3, Math.PI / 2 + .515)], at(0, 0, 0, a)), part(S(.04, 8, 6), '#7A5A48', Math.sin(a) * .6, .61, Math.cos(a) * .6)); } return o; };
+const sign = (text, size, ink) => { let tex; return () => { if (!tex) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.font = `800 ${size}px "Baloo 2",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#FFFFFF'; g.strokeText(text, 64, 70); g.fillStyle = ink; g.fillText(text, 64, 70); tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; }
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, fog: false })); s.renderOrder = 5; return s; }; };
+const askMark = sign('?', 112, '#4A2C20');
+function makePayong() { const g = new THREE.Group(), m = mesh(payongParts()); m.position.set(.1, .5, .06); m.rotation.set(-.3, 0, .06); g.add(m); const mark = askMark(); mark.scale.set(.62, .62, 1); return { g, mark }; }
+
+// Makulit: a kid with a pinwheel who can't stand still, and the footprints that show the next tile
+function makePinwheel() { const g = new THREE.Group(), top = mesh([0, 1, 2, 3].map(i => move([part(new THREE.ConeGeometry(.17, .3, 3), ['#FFB627', '#F0637C', '#5DA271', '#8ED1E8'][i], .07, .17, 0, 0, 0, .35, 1, 1, .22)], new Matrix4().makeRotationZ(i * Math.PI / 2))).concat([[part(S(.05, 8, 6), '#FFFFFF', 0, 0, .04)]]));
+  g.add(mesh([part(CY(.016, .016, .62, 6), '#7A5A48', 0, -.31, -.02)]), top); g.rotation.set(-.45, 0, .22); return { g, top }; }
+const footprints = () => mesh([[-.13, -.2], [.13, .12]].map(([x, z]) => [part(S(.1, 12, 6), '#9A5A2C', x, .085, z, 0, 0, 0, .8, .12, 1.25), part(S(.07, 10, 6), '#9A5A2C', x, .085, z - .13, 0, 0, 0, .9, .15, .8), [-1, 0, 1].map(i => part(S(.03, 8, 5), '#9A5A2C', x + i * .05, .085, z + .16 - Math.abs(i) * .02, 0, 0, 0, 1, .3, 1))]), false); // toes point to +z
+
+// Kalabaw: a carabao with a woven blanket. Centered between its 2 tiles, facing +z.
+const kalabawParts = () => { const C = '#6E6673', D = '#544D5A', H = '#EADFC8', o = [
+  part(S(.4, 18, 12), C, 0, .5, -.18, 0, 0, 0, .92, .82, 1.5), part(S(.34, 16, 12), C, 0, .55, .22, 0, 0, 0, .9, .85, 1), part(S(.27, 16, 12), C, 0, .62, .66, .25, 0, 0, .95, .9, 1.15), part(S(.19, 14, 10), '#8F8793', 0, .52, .88, 0, 0, 0, 1.05, .75, .8),
+  [-1, 1].map(s => [part(S(.045, 10, 8), DARK, s * .15, .7, .87), part(S(.014, 6, 5), '#FFFFFF', s * .15 + .015, .73, .912), part(S(.025, 8, 6), D, s * .07, .54, 1.02), part(S(.11, 10, 8), D, s * .33, .64, .56, 0, 0, s * -.3, 1.25, .5, .7),
+    part(CAP(.055, .2), H, s * .27, .83, .56, 0, 0, s * -1.05), part(CAP(.045, .2), H, s * .45, .98, .5, -.2, 0, s * -.25), part(new THREE.ConeGeometry(.045, .16, 8), H, s * .47, 1.16, .46, -.3, 0, s * .25),
+    [-.52, .3].map(z => [part(CY(.095, .085, .3, 10), D, s * .2, .17, z), part(CY(.095, .1, .07, 10), DARK, s * .2, .04, z)])]),
+  part(CAP(.025, .3), D, 0, .48, -.8, .25), part(S(.06, 8, 6), DARK, 0, .3, -.86),
+  part(HALF(.4), '#F28FA0', 0, .53, -.16, 0, 0, 0, .98, .86, .95), part(HALF(.4), '#FFF3DC', 0, .56, -.16, 0, 0, 0, .9, .84, .72), part(new THREE.TorusGeometry(.26, .022, 6, 20), '#D9694A', 0, .58, .47, .25)]; return o; };
+const kalabawMat = () => mesh([part(BOX(.88, .05, 1.88, .02), '#C98F52', 0, .055, 0), part(BOX(.74, .06, 1.74, .02), '#F6E2B8', 0, .057, 0), [-1, 1].map(s => [-.62, -.2, .22, .64].map(z => part(new THREE.ConeGeometry(.1, .2, 3), '#D9694A', s * .33, .088, z, Math.PI / 2, 0, 0, 1, 1, .12)))], false); // the arrows show which way it walks
+const RIDE = .8; // how high the rider sits
 
 // ---------- Bahay kubo ----------
 const STILT = 1.45;
@@ -4944,21 +5132,412 @@ function fenceParts(x0, x1, z, alongZ) { const o = [], n = Math.max(1, Math.roun
   const L = Math.abs(x1 - x0), m = (x0 + x1) / 2; for (const y of [.18, .36]) o.push(part(CY(.03, .03, L + .1, 6), BAMBOO2, alongZ ? z : m, y, alongZ ? m : z + .05, alongZ ? Math.PI / 2 : 0, 0, alongZ ? 0 : Math.PI / 2)); return o; }
 function banderitas(x0, x1, y, z, n, sag = .5) { const o = [], c = ['#FFB627', '#D9694A', '#8ED1E8', '#F28FA0', '#5DA271', '#FFF3DC']; for (let i = 0; i <= n; i++) { const k = i / n, yy = y - Math.sin(k * Math.PI) * sag; o.push(part(new THREE.ConeGeometry(.17, .36, 3), c[i % 6], x0 + (x1 - x0) * k, yy - .18, z, Math.PI, 0, 0, 1, 1, .2)); if (i < n) { const k2 = (i + 1) / n, dx = (x1 - x0) / n, dy = -(Math.sin(k2 * Math.PI) - Math.sin(k * Math.PI)) * sag; o.push(part(CY(.012, .012, Math.hypot(dx, dy), 4), DARK, x0 + (x1 - x0) * (k + .5 / n), yy + dy / 2, z, 0, 0, Math.PI / 2 + Math.atan2(dy, dx))); } } return o; }
 
+// Made by tools/gendaily.js and checked by tools/check.js. One puzzle per line: exit|poles|rows|twists
+const DAILY_POOL = `
+1|bprry|r..r/brpb/r#yr/rbyy/pp..|h7,8
+2|gygpbr|yp.=g/g#b=p/gbprg/ryb#r/.g=gy|k4-3,17-22,7-8
+2|pbrggyb|gb.rp/gr..g/pbgyb/g#yby/gpb#b/..r..|m6,27
+2|rbryggy|rg.bg/b#gyy/ygggy/rb=rr/r=yry|h4,11,13|k16-21,22-17
+1|gyrpb|g..b/rprp/g#ry/bgpb/yy..
+1|bygrp|g..y/gypp/p#bg/ybrr/br..|p3-7
+2|ybyrrg|yr.ry/bgyrg/rb#yr/bgyry|s1,11,18
+1|pbyrr|r..b/ryyr/p#rb/pryp/br..|h4,7
+2|yrpbgg|=b.g=/g#ggp/g=ypb/rbg#r/.yryp|k10-11,3-4,5-0
+1|brygy|y..y/bygg/g#by/rryr/by..|m6
+2|ybyrrgp|ry.pr/gy..y/rrrbg/r#gpy/yyb#=/..b.p|k29-24|m9
+1|pyrrb|p..y/rybr/r#rp/ybrr/pb..
+2|ypbgrg|br.rr/pbggg/yg#pg/pbygy|p3-4,7-8
+2|pygbgrb|yb.rb/y#pyr/pbgbg/pbr#g/.bggg|s1,14,16
+2|pyrbgg|yp.gb/rrygb/rg#pg/gpygb|h8,11,14
+2|prygbg|bp.rb/r#y=y/gggpy/=bg#g/.=pgr|k22-21,10-15,7-8
+2|bpyggr|bg.gp/y...y/ggrby/rb#rp/.pgg.|m9
+2|gbyyprr|yb.rg/g#yrr/bypyr/yby#g/.rprp|p3-8,7-12|s1,15
+1|pgryb|g..r/bybg/p#yr/gbpr/py..
+2|gbyyrr|gr.yg/brryy/yy#rb/ryrgb|p6-7,8-13
+2|ryggbp|bg.gb/bgpgr/pr#gy/gypyr|s1,11,14
+1|yprbg|r..b/gyrr/b#pg/bygp/yp..|h7,13
+2|grryybg|bg.gy/r#rgy/=y=gy/rybgr/brrgy|k13-12,11-10
+1|rpgby|b..g/bbgy/r#yp/rgpr/py..|m17
+2|prgbbyg|bg.bg/b#rbr/pypgy/bgg#r/.bgpy|p0-1,8-9|h4,12,16
+1|ypgbr|b..r/ggpy/g#pb/rpbr/yy..
+2|ygprbb|py.bg/gbrbr/br#py/bpgby|p0-1,9-14
+2|grrybgy|rg.yy/r#gyy/ygygr/rbg#b/.gbrr|s1,4,22
+1|ygpbr|g..b/pbgy/r#yp/gprr/yb..|h4,7
+1|gbyry|r..g/b=rr/g#by/ygyy/by.y|k4-5
+2|gpybbr|pb.bb/y...g/rpgry/bb#ry/.gpb.|m13
+1|rbgbrygy|b..gg/yryyy/g#b#g/rbgry/byrgb/.brr.|s0,22,24|h8,15,23
+2|gyprbb|rr.bb/brbgy/py#gb/gppyb
+2|bpygyrr|yb.yb/r#ypr/yygrg/rrp#b/.rypg|p3-8,23-24
+1|rypgb|b..r/gpby/p#py/rggb/ry..|s3,4
+1|brygy|y..r/gyyy/g#by/rrgy/bb..|h10,12
+2|prgbyb|rb.yp/bpybg/bbgbr/p=ygr|k11-16
+2|ybpgrg|gg.rr/b...p/ggbyy/rg#pp/.byg.|m11
+2|rpybbgg|bp.yg/g#grr/bpbgg/bbb#p/.ygyr|p0-1,11-16|s7,24
+1|ybrrp|p..r/pyry/b#rr/yprb/rb..
+1|pgybr|b..p/rgrb/g#pb/rgyy/py..|p5-6
+2|pbyrgb|br.rg/pbybb/gb#gy/yprbp|s7,10,19
+1|ybrrp|y..b/rrrr/p#by/pypr/br..|h4,7
+1|ybrrp|y..b/prrb/y#rr/r=pp/yb.r|k17-13
+1|pgyrb|g..y/bgpr/p#yy/rgbb/pr..|m15
+2|rybgbpg|gp.gb/b#ggg/pgrry/ybb#b/.rpby|p3-4,5-10|s0,7
+1|bpyrr|b..y/rppr/y#rr/yprb/br..
+1|rbgpy|y..p/bygr/y#gp/bbpr/rg..|p3-7
+2|ryyrgb|yy.rg/ybryr/yb#rg/ygrbr|s1,7,19
+1|brgyy|r..g/ygyr/b#yy/yrgy/bb..|h7,10
+1|pbryg|r..p/bybg/g#ry/ryg=/bp.p|k14-15
+2|rbpgryy|gr.bb/gy..y/ypygr/r#ypr/rpr#y/..b..|m12,19
+2|rbpgyyr|yg.yg/g#rrr/brypp/yry#b/.bpyr|p7-8,23-24|h9,11,19
+1|bgryy|y..g/rrbg/y#ry/bgyy/yb..
+2|prbygg|gy.yb/ggprg/bg#yr/prgbp|p3-4,13-14
+1|ybgpr|p..r/gpgy/p#gb/yryb/br..|s0,15
+1|brgyy|y..y/rbyb/y#gg/bryg/ry..|h4,13
+2|rybgbp|bg.rp/bgbrg/pbp=y/ybyrb|k12-13
+1|brpyg|p..y/bryp/g#bp/ryrg/bg..|m6
+2|rbrggyy|yg.rb/gr..r/yggrg/b#yyb/yrg#r/..y..|p0-1,21-22|m12
+1|bgyry|y..b/bygy/y#gy/rryr/bg..
+1|rgypb|b..y/gbrp/g#yb/pryg/rp..|p5-6
+1|ygbrp|p..y/pbrr/y#gb/pgyb/gr..|s3,4
+2|brypgg|yr.gp/bgppb/gy#gr/rygbg|h4,8,16
+2|rpbygb|yr.gb/b#=bp/pbyb=/g=p#b/.rgyr|k19-14,21-16,12-7
+2|yggrpb|ry.gg/g...p/bbrpr/yb#gy/.gpg.|m1
+2|gpryyrb|=g.yp/p#ryy/ryrgp/gyby=/rrbrb|h8,15,24|k5-0,14-19
+1|bryyg|y..r/yygg/b#br/yygb/ry..
+2|pgrryby|gp.br/r#ryb/yyyrp/prb#g/.yrgy|p0-1,4-9
+2|brypgg|yg.gb/prgrg/yp#gg/rbbyp|s3,9,19
+1|rgbyp|g..y/yryb/b#bp/ggpp/rr..|h10,13
+2|gpbybr|pb.rb/=#r=g/ybgpr/pyb#y/.g=bb|k3-8,23-22,10-5
+1|pyrrb|b..r/brrr/y#yr/prpy/bp..|m3
+2|bprrygy|yr.yb/p#yrg/yrryp/rgg#r/.ybpb|p5-10,7-12|h0,9,16
+1|pyrbr|y..r/bbpr/p#rr/yryp/br..
+2|prybbg|bp.gy/yygpb/gr#rb/rbpbb|p0-1,6-7
+1|gybrp|y..r/gppr/b#rp/bygg/by..|s0,15
+1|gbryy|y..r/ybry/b#yb/ygrg/gy..|h4,13
+2|pgygbbr|pb.gg/r#bb=/=gyyr/gggbp/prbyb|k14-9,5-10
+2|rybggp|yg.yb/r...p/gpbgg/pb#rg/.rgy.|m9
+1|rgrbybgy|g..bg/ybgby/r#b#b/ryyrg/brgrg/.ryy.|s0,12,26|h8,17,23
+1|rpgyb|y..p/bgyg/p#gr/pbyb/rr..
+2|bgpyrry|rp.gr/p#bbr/yyyrg/gpy#b/.rryy|p3-4,11-16
+2|bybpgr|pp.br/ybpbg/rr#gy/ybbgb|s3,14,16
+2|rpygbg|bg.by/yyrgp/gg#gr/prpgb|h6,13,16
+1|gbryy|r..b/ybry/g#yy/yby=/gg.r|k19-15
+2|yrbggp|gb.yy/g...g/rbggb/pr#rp/.pyg.|m5
+2|grypbbg|bg.bg/g#ypg/brbbp/rgy#r/.ybpg|p0-1,17-22|s7,23
+1|brgyy|y..r/bybg/r#gr/ygyb/yy..
+1|bryyg|y..y/rbyy/r#yb/ybgg/rg..|p0-4
+2|prgybg|bg.pr/rygpg/yb#yg/gpgbr|s4,7,17
+1|ypbrr|b..y/rpyb/b#rr/rprr/py..|h4,13
+2|rbgyyr|ry.rr/g#yby/=y=rg/byr#=/.gybr|k15-10,14-19,11-12
+2|ygpbrb|rp.bb/p...y/ybpgb/rb#rg/.ygb.|m11
+1|pgrygryb|p..br/yrgry/g#r#g/ryrbb/pyygy/.gpg.|s0,19,28|h4,5,17
+2|rpybgg|bg.gp/rbrpg/yb#yy/grgpg
+2|gyyrrbp|bb.yp/r#bgy/yrrrp/grr#y/.ygpy|p3-4,10-15
+2|pgrrbyy|gr.yp/p#bbr/yryry/rrg#y/.ygbp|s7,11,17
+1|rpgby|p..r/bbyb/p#gy/ypgg/rr..|h7,10
+1|grpby|p..b/rgyy/y#pb/grbr/g=.p|k13-17
+1|pbgry|g..r/bggy/r#rb/pbyy/pp..|m3
+2|ybprgyr|pb.yp/rg..y/rrgrb/y#yyg/rby#r/..p.=|k24-29|m9
+2|gpbrgy|bg.gy/ggrrg/py#br/pbypg
+2|rggbyry|gr.bg/y#ryy/gybgr/rgy#r/.rybg|p3-4,16-21
+2|ybrpgbg|bb.yb/b#pgg/brggy/ypp#g/.grrb|s7,11,23
+2|bgyrry|br.rg/rgrry/rb#yy/yyybg|h4,5,16
+2|pgybrb|gp.bb/y#rpr/=ybbg/gr=#b/.=byp|k12-17,16-21,11-10
+1|pybrr|p..r/rprb/r#br/ypry/yb..|m3
+2|ybyrggr|rg.gg/r#ggy/yryrr/rybgb/b=y=y|h5,12,20|k24-23,22-21
+1|byprr|b..b/rrrp/b#yy/yrrp/rp..
+2|gyybrr|by.gr/yrbby/rg#yr/yrgry|p1-6,10-15
+2|bggryyr|gy.gy/r#rgr/ryggb/bry#r/.gyyb|s3,10,22
+1|rbypg|y..p/ygpp/b#gb/gbry/rr..|h7,12
+2|bgryry|y=.yr/rrgyy/grbyr/rbybg|k6-1
+1|rgyby|b..g/bryy/g#yy/ryyg/br..|m3
+2|gbryyrp|ry.bp/r#ryy/rprrg/bpy#y/.gbgy|p7-8,10-11|s1,16
+1|ybprr|r..r/rpry/b#bp/byrp/yr..
+1|bgyyr|y..r/ybyy/g#yy/brgg/rb..|p0-4
+2|rbygpg|yg.gg/bgygb/br#pr/yprpg|s1,11,18
+2|prgybb|gy.gb/bybrr/yb#pb/pprbg|h5,8,18
+2|rypbbg|bg.pb/rypgy/bgbr=/yrbpb|k19-14
+1|gyprb|b..b/bppr/y#py/gryg/rg..|m3
+2|pyygbrr|pr.by/b#yyy/ygrrg/rbr#p/.yrpg|p3-8,15-16|h9,12,23
+2|byygrr|rg.gg/brbrr/yr#yy/yyrby
+1|gpybr|y..r/ybpg/g#br/bygp/pr..|p3-7
+1|yrbgp|r..b/ggpb/p#yb/rrgp/yy..|s3,16
+1|bpyrr|p..y/byyp/r#rr/prrb/br..|h4,16
+2|yggryrb|ry.yr/r#gyg/g=rbr/y=ryg/ggybb|k15-16,10-11
+2|grbbyp|pb.gb/g...r/pbpbb/yr#by/.yrg.|m1
+2|rgrpyby|br.yp/r#ygg/rypyr/pby#b/.yrrg|p0-1,12-13|h4,10,24
+1|byprr|r..y/rrpp/b#rr/yrby/bp..
+1|pbryg|g..y/pgrr/p#yr/gbpb/by..|p0-4
+2|gpgbrby|pg.by/y#brb/ypggr/brb#g/.gbgp|s4,7,24
+2|rgrbyy|gb.by/yrrby/gy#yr/rryrg|h0,6,8
+2|prbygg|yg.p=/pgbyb/rgryg/gbgpr|k9-4
+1|bpgyr|g..g/rgyy/p#bp/rbyb/pr..|m3
+2|gygbrbp|py.gy/g#rpg/bgrbg/brb#p/.ygbb|p3-8,12-13|h9,11,19
+1|rgbyy|y..y/byyr/b#gr/bryy/gg..
+1|rygbp|b..r/gypy/p#bg/yprg/rb..|p5-6
+2|bgyryrp|rp.ry/r#gpy/yybgp/rrb#b/.gryy|s7,11,14
+2|ybyprgr|pg.yy/b#ryr/rpypr/gyr#y/.bgbr|h0,13,17,23
+2|pgyryrb|br.py/=#ryr/grb=p/rybrg/ypgyy|k0-5,12-13
+2|rpbgygb|bg.gr/pp..r/byygb/b#gbg/pyr#g/..b..|m6,13
+2|yrbrgyg|bg.gg/r#bgg/yryry/=yyyg/br=rr|h0,8,12|k20-15,21-22
+1|pgbry|g..b/bbry/p#pg/gryy/pr..
+1|bgryy|y..g/rbbr/y#yg/byry/gy..|p5-6
+1|pygbr|b..r/gypb/b#rg/gyyr/pp..|s5,8
+1|yprbg|r..b/grbp/p#gr/ygpy/by..|h7,8
+2|rygbbp|yb.br/ypgbp/brpgy/=bbrg|k16-15
+2|prgbyb|by.by/g...p/pbgyb/br#pr/.rbg.|m1
+2|ybgrgry|y=.gb/gg..r/rygrr/y#rbg/yyg#y/..b.r|k0-1|m3
+1|ybprr|r..r/pbrr/r#yy/rypb/bp..
+1|rbyyg|b..y/yybg/y#yg/gryb/rr..|p6-7
+1|bgyyr|y..y/yyyb/g#rr/bygg/rb..|s5,7
+1|brgyy|b..g/ygyy/g#ry/ybyb/rr..|h4,12
+2|yrbpgb|gr.bb/ybbbp/bgpr=/rpygy|k9-14
+2|rygbbgp|yy.rb/gb..p/brggb/r#bbg/pgg#y/..p..|m17,20
+1|rgrygypb|p..pg/gyyby/y#g#p/bybrr/gyrgr/.grr.|s3,18,21|h12,19,27
+1|pygrb|g..r/byyp/p#rg/pbbr/yg..
+2|grybbp|pb.bb/bbpbr/gr#yp/gyygr|p0-1,10-11
+2|yrybggr|gr.by/g#grg/grygb/yrr#r/.ybyy|s3,17,21
+2|brggyp|gy.gy/ybbgg/bp#rp/rrgpg|h4,10,16
+1|bgrpy|y..g/rgbb/=#pp/brpy/gy.r|k12-8
+2|bygyrrp|ry.rp/yg..y/yrryy/p#bgb/rbp#r/..g..|m3,4
+2|bggyrry|yy.gr/gy..r/bygby/r#rbr/ggr#y/..g..|p0-5,4-9|m13
+2|rpbbyg|bg.yr/rypgb/bg#yp/bbrpb
+2|ybyrggr|gy.rr/y#gyy/bybgr/grr#g/.gbyr|p0-1,22-23
+2|rygbpb|pb.gr/bpgry/bg#by/brbpy|s3,7,14
+2|bgyprb|bp.by/rrprp/yb#bg/gbgby|h0,8,19
+1|ypbrr|b..r/=ppb/r#rb/pyry/yr.r|k8-4
+2|bgyrry|ry.gr/b...y/rrygr/by#ry/.bgy.|m9
+2|rbrggyy|gr.yb/y#yyy/grggr/brg#r/.gbry|p4-9,7-12|s1,10
+1|brypg|p..g/rpgy/p#ry/gbyb/rb..
+2|pyyrbrg|ry.gr/y#gpy/ybprr/byb#r/.rpyg|p7-8,19-24
+2|rpgbgyb|bp.bg/g#gpg/yygrb/ybr#p/.gbrb|s3,9,12
+2|rgpybgb|gb.br/g#brb/gpbby/gpp#g/.ygry|h0,9,10,22
+2|gpbryry|yg.gp/y#rry/yb=bb/rrrpy/g=pyr|k16-21,13-12
+2|bgyryr|gy.yr/r...r/byrry/yg#gy/.rbb.|m1
+2|yrrbggy|bg.y=/r#ry=/gyggr/bybgg/ryyrr|h0,11,15|k3-4,14-9
+2|bgbpry|yr.pg/bpbby/rb#yg/grpbb
+2|rgypbb|bb.bp/gbprr/br#yy/yggbp|p3-8,17-18
+1|pybrr|y..r/ybpb/r#rb/yprr/pr..|s0,12
+1|rgyby|b..y/gygy/y#yr/grby/rb..|h10,12
+2|gbrryy|yy.yb/bryrr/rgyrb/gygr=|k14-19
+1|gbryy|y..g/yrrr/g#yb/bygy/by..|m15
+2|rggypbb|yr.bg/p#gbp/gbpbb/gry#g/.byrg|p0-5,3-8|s1,4
+1|rgbyy|b..y/yryy/y#rb/ggby/gr..
+1|rbgyy|y..g/byrr/y#yb/yrgg/by..|p5-6
+2|rbpygg|yg.gb/yggpy/rp#br/ggrbp|s0,3,14
+2|bgrryy|gy.rr/ryyyr/rb#gy/grbby|h4,14,17
+2|gbryyr|yy.rr/=byyy/ryrbr/gbrgg|k0-5
+2|pbrggy|yr.gg/y...p/pgrrb/gy#gb/.pbg.|m1
+2|bybpggr|br.yg/b#pbg/y=bg=/gbpgg/rrpyb|h8,18,22|k10-11,19-14
+1|gbryp|y..g/pbyy/b#gp/gprr/br..
+2|pbgyrry|rg.py/r#yry/prbby/pby#r/.gygr|p3-4,10-11
+1|bypgr|r..g/yrpg/b#rg/pbby/yp..|s5,10
+2|brrygy|by.yy/gybyr/ry#rr/bgrgr|h4,10,13
+2|gpbbyr|by.bg/pgrr=/pybbr/bygbp|k4-9
+1|bgryy|b..r/gyrr/y#gy/ybyy/gb..|m6
+2|byyrggr|yg.yb/y#grg/r==gr/ggyry/byrrb|h0,9,13|k17-12,16-11
+1|grbyy|r..g/ybyg/r#yb/gybr/yy..
+2|bgryyr|yy.yr/rgybr/gr#gr/bryyb|p5-10,6-7
+1|rgbyy|b..y/yryg/y#rb/rbyy/gg..|s3,17
+2|gyypbrr|br.gg/y#ygb/pprrr/yby#y/.yrpr|h4,8,22,24
+1|bpyrr|y..y/rrrr/p#bp/bry=/pr.b|k19-15
+1|brgyp|y..y/ggbb/p#gr/rryp/bp..|m3
+2|bpyygrr|rr.pr/p#ygy/ybryg/gyr#y/.bprb|p7-8,12-13|h0,10,24
+1|ybrrp|b..r/bprr/r#yy/pyrr/bp..
+2|pyrbbg|gb.rb/gypgb/pr#pb/rbbyy|p7-8,11-16
+2|rbrygyg|bg.gr/y#ybr/ybgyr/ryg#y/.rggr|s1,5,23
+2|rgbryy|rr.rr/rrbyy/yy#yg/gbgyb|h4,6,13
+2|rbryyg|bb.yy/r#g=g/rgyry/=by#y/.rr=r|k22-23,16-15,7-8
+2|yrgpbb|rb.bp/p...p/gbbbg/gy#ry/.byr.|m11
+2|pygbryr|gb.pr/yr..y/rbprg/p#ry=/byy#g/..r.y|k24-19|m12
+2|gbpryb|bb.pr/rrybb/pg#bg/yygpb
+2|ybyrrg|yg.ry/ygbgb/rr#ry/rbyry|p0-1,8-9
+1|ygbrp|b..r/prbb/r#pg/ygyp/gy..|s0,12
+1|byprg|b..r/rprp/b#gy/ygbg/py..|h8,10
+2|ybprrgy|gr.rb/r#rpp/ygyyg/byr=p/=yybr|k19-18,15-20
+2|brpggy|gg.gp/b...b/ggryg/yb#pr/.ryp.|m3
+2|bpbrgyg|gr.bb/pr..b/ybggr/b#gpg/gyp#y/..b..|p5-6,15-20|m13
+2|grbyry|gr.yr/ryyby/by#rb/rgyrg
+2|bgryry|rg.rb/yyryr/gb#yy/rbyrg|p3-4,14-19
+2|gypbrb|yp.rb/pgbgp/rb#by/grbyb|s1,10,16
+2|gyyrrb|gr.ry/ybygr/ry#rr/ybybg|h4,11,18
+1|pybrr|r..b/yryr/r#bp/=yrb/pr.p|k8-12
+1|rbygy|b..g/yyyr/g#by/rgry/by..|m15
+2|rybgbpg|pg.bp/yg..y/b=gbb/b#grr/pbg#g/..r.y|k10-11|m3
+1|brygy|y..g/gyyr/r#ry/bbyy/bg..
+1|rbyyg|y..y/byrg/b#ry/gygy/rb..|p6-7
+2|yrrpbgy|yb.yg/r#bpp/yyryr/rbr#g/.gypr|s0,7,11
+2|grgybbp|gp.bg/b#gyy/gppbr/gyb#r/.rbbg|h0,12,16,19
+1|gpyrb|y..g/bpgb/p#rr/ypr=/gb.y|k11-15
+1|ypbgr|g..g/yrgr/p#bb/ryby/pp..|m6
+2|gbrgryy|br.yg/rr..y/yry=r/g#yyg/grg#b/..g.b|k14-13|m6
+1|bpryr|r..y/pryb/r#rp/brpy/rb..
+1|yprrb|r..r/rbby/y#pp/rybr/rp..|p6-7
+1|brgyy|y..y/yybg/r#gg/rybr/by..|s6,12
+2|rpgbybg|bp.rg/g#bbb/ggpyb/ygr#r/.bgpy|h0,11,13,19
+1|pyrgb|y..p/yprg/g#gr/pbbr/y=.b|k16-17
+2|ybpgryr|pr.gb/yr..y/ygrrr/r#pyb/gpy#b/..y..|m6,10
+2|ygyrprb|gp.rr/bp..p/=yyyb/y#gry/ryr#r/..g.b|k15-10|m9
+1|pbyrr|y..p/yrrb/r#pr/rbrp/yb..
+1|pbryr|y..y/prpb/b#ry/rprr/br..|p0-4
+1|gryyb|y..r/bygy/y#gy/yrbb/rg..|s3,8
+1|yrpbg|b..g/bygr/r#py/bppg/yr..|h8,10
+2|yprgbg|p=.gg/bypbp/ggbry/rggyr|k0-1
+1|pyrbr|r..p/rrry/p#ry/rbbb/yp..|m6
+2|prgbyry|ry.bp/py..g/yrgby/r#ybr/ryp#r/..g..|p3-4,20-21|m6
+2|yggbpr|bp.by/yrrgg/gg#pp/grbyg
+1|rbgyy|g..b/rggr/y#yb/ybyy/ry..|p3-7
+2|pggybr|gy.pb/byrbg/pp#yr/ggrgg|s3,5,13
+2|rygpbb|gr.gb/ypbbp/yb#pb/brgry|h8,14,18
+2|pryggb|bg.gy/p#g=r/gygbg/prr#y/.p=b=|k23-24,17-22,7-8
+2|rbpgyg|gy.gb/g...p/byprr/gy#pg/.rbg.|m5
+2|byyrggr|gg.rb/=#yyr/gbrg=/bgyry/yrryg|h12,15,22|k13-14,0-5
+2|brgryy|ry.yb/gybyg/yr#ry/rrrgb
+1|pyrbr|r..r/rbry/p#yp/ybrr/bp..|p6-10
+2|yrgbpg|py.gp/gbygg/gg#rr/yrbbp|s3,13,19
+1|rpygb|r..g/ygry/p#by/gpbp/rb..|h7,8
+1|grbyy|g..g/ybbr/r#yb/ygy=/ry.y|k14-15
+1|rbygy|y..y/byyr/g#yg/bryg/br..|m14
+2|gbgrryy|yg.yg/r#bgr/rbyyg/gyr#g/.rbry|p0-1,8-9|s7,17
+1|pgyrb|r..r/pygb/b#yy/grgp/pb..
+1|bgryy|b..r/yggy/b#ry/ybyr/gy..|p4-5
+2|gpbbry|gb.rb/yrpyb/rg#bb/gpybp|s1,5,14
+1|rgyyb|g..g/bbyy/r#yr/bryy/gy..|h4,7
+2|bgrryy|rr.gy/g#y=y/yyrrg/b=r#=/.yrbb|k14-19,13-8,11-16
+2|grpbyb|ry.pb/r...b/gypbb/bp#br/.gyg.|m13
+2|gbygryr|=y.yy/r#brr/gyrbr/yg=rg/gygbg|h8,10,20|k1-0,22-17
+1|ybrpr|r..y/pbyr/y#br/rrpr/bp..
+2|bgprryy|py.rr/y#grb/bpbrr/gyp#g/.ryyy|p4-9,7-12
+1|pgybr|r..b/rybp/g#yy/prpg/gb..|s6,14
+2|pgrryyb|yb.yr/r#ygr/grryy/bpg#p/.yrpb|h8,10,14,24
+2|gygbpr|bg.pg/g#r=y/=brpg/byg#p/.r=yg|k23-22,9-8,5-10
+2|rybgpg|gg.pb/g...g/rggbr/pr#yb/.ypy.|m12
+2|ypgrbyr|pr.yy/by..y/bprry/r#ygg/=rp#r/..g.b|k21-20|m9
+2|ybgyrr|yr.rg/rrbgr/yy#yb/yybrg
+1|rypbg|y..g/grpy/r#pb/grbp/yb..|p5-6
+1|pybrr|b..r/ryrp/p#yb/ryrr/pb..|s3,10
+2|pggyrb|py.br/gygrg/bb#pg/gpyrg|h8,10,14
+2|rybpgb|rp.by/gpbbb/=brpb/rgygy|k15-10
+1|rbgpy|p..p/rgpg/y#rb/bybg/ry..|m17
+2|yrbgpbg|yp.br/p#bb=/gbgpy/=bygr/grgbg|h12,14,16|k20-15,4-9
+1|bygpr|g..y/rbyp/g#gp/bprr/by..
+2|rpybgg|bg.gy/pbyrg/gg#gy/pbprr|p3-4,10-15
+2|gbyrry|yy.br/yrygr/gy#yb/rbgrr|s1,5,13
+2|pbrygg|yg.yb/bpgpr/gg#gr/prygb|h0,11,14
+1|ygrpb|y..b/grpp/b#rr/yyb=/gp.g|k11-15
+2|yprbgb|yp.yb/p...b/bgrbb/yg#rr/.gpb.|m13
+2|gyyrgrb|gy.rr/g#rrg/ybybb/ygr#g/.yryg|p7-12,10-11|s1,17
+1|ygrbp|g..r/ybyb/p#rp/grpb/yg..
+2|gybyrr|yr.yb/ryrbg/yy#yr/grbrg|p1-6,9-14
+2|gbrryy|ry.by/yrryr/bg#rg/yybrg|s7,14,18
+2|gbrygyr|rr.rg/g#yyy/rybrb/ygy#r/.gbgg|h0,4,8,11
+2|rgbpyyr|pr.rg/y#r=y/ryrbp/bybrp/g=ygy|k7-8,22-21
+2|pbrrygy|yr.gr/ry..y/yyypr/p#pbb/gbg#r/..r..|m9,20
+2|yggrbpb|bp.by/g#gbr/rgbbb/pyr#y/.gpgg|p0-1,23-24|s3,13
+1|rybgp|y..y/prrg/y#gb/bbpp/rg..
+2|grrybgy|gg.ry/y#ybr/rybyg/ggy#r/.grbr|p0-1,5-10
+2|bgyrry|yr.yb/ybgry/gr#ry/yrgbr|s3,14,17
+1|bpyrr|y..r/ryrb/r#pp/yprr/bb..|h10,13
+1|rbgyy|g..=/yrbg/g#yy/byyr/ry.b|k7-3
+1|prbgy|y..g/pgyr/b#pb/ypbg/rr..|m15
+2|rpbgyry|yg.yp/b#pby/bgryy/rry#p/.grrr|p7-8,16-17|s3,23
+1|rbgyy|g..b/rygr/y#bg/yryy/by..
+1|gryby|y..y/yyyb/b#rr/gryb/gg..|p6-10
+2|gprybry|rb.pr/g#ryb/rpyyg/pgr#y/.ryby|s3,15,17
+2|rpygbbg|yr.bg/b#gby/pybgg/brg#g/.rpbp|h4,5,13,24
+2|prggby|br.br/pygyb/ggggp/g=ypr|k11-16
+2|rpbgyb|bg.gb/b...g/rbybb/pr#yp/.yrp.|m12
+2|gyygbrr|yg.gr/yb..g/rg=rb/y#rbg/gyy#y/..r.r|k17-12|m6
+2|rgpygb|yp.by/ybrgg/gp#gg/rbrpg
+1|bpyrr|r..y/ypyr/r#pb/rbrb/pr..|p5-6
+2|bpgyrb|bb.gb/grgry/pb#yb/pbryp|s1,4,7
+2|brypgg|yg.yp/grybg/rg#pr/bgpgb|h8,10,18
+1|rbgyy|b..r/=yyb/b#ry/gygy/ry.g|k8-4
+2|bgbpyr|bp.yp/g...b/ybprb/bg#ry/.rbg.|m3
+2|brpbygg|rp.gb/b#ygp/gggyp/rrg#y/.bbbb|p0-1,3-4|h8,14,22
+1|rbpyg|r..y/bryp/b#py/gggp/br..
+2|prybggb|bg.gy/r#pby/pgryr/bbg#g/.pbbg|p0-1,3-4
+2|ybgyrr|by.yr/ggrry/rr#yy/brygb|s3,6,18
+2|yrbgbp|rp.pg/ygbbp/bb#yb/rybgr|h8,10,16
+2|grbbpy|ry.br/p#bp=/g=gyb/byp#b/.brg=|k19-24,10-11,14-9
+2|gyyrgbr|ry.rg/gb..g/bybrg/y#rrr/ygy#y/..g..|m24,27
+2|ypgbgrb|bg.yb/gr..g/rybbg/b#rpg/ypb#p/..g..|p3-4,9-14|m13
+1|byrpg|g..p/bgpb/y#py/ryrg/br..
+2|grpybb|yr.pb/gygyb/bp#bg/rbrpb|p0-1,10-11
+1|byprr|y..b/prry/r#bp/yrrr/bp..|s3,8
+2|bggyryr|ry.rb/b#ygy/ggyyy/grr#b/.rrgg|h0,13,19,23
+2|grryby|yr.br/ryg=g/rbyby/ryygr|k9-8
+1|brgyy|b..y/ybyr/g#gg/ybyr/ry..|m3
+1|brgygypr|g..yg/ypryg/g#r#g/yrpbg/brryp/.rby.|s3,5,23|h8,16,22
+1|ybrrp|r..r/yrbb/r#ry/pbpr/py..
+2|gpryryb|rb.pr/r#yyg/yrgby/ypr#p/.bygr|p3-8,17-22
+2|ybyrgr|yr.gr/ryygr/yb#rr/bygyb|s5,7,14
+1|bgryy|b..y/brgr/r#yy/ygyy/gb..|h7,13
+1|byprr|r..p/rpyr/b#rp/rry=/by.b|k14-15
+2|ryyrggb|rb.gr/rr..y/gggyy/b#gry/yyg#b/..r..|m5,13
+2|bggyrry|=g.gb/yr..y/rgbgy/g#yry/grr#r/..y.b|k5-0|m13
+1|rpybg|p..y/bgpy/r#rb/gryb/pg..
+1|rgpyb|g..g/yryp/b#bp/rrpy/gb..|p3-7
+1|bpygr|r..p/bgpr/r#yy/ybgb/pg..|s3,11
+2|ryggbp|gg.gr/yypbg/br#gb/ypgrp|h0,9,15
+1|ybprr|p..b/yrbr/r#rr/brpy/y=.p|k13-17
+1|bryyg|y..b/rryy/g#gg/byby/ry..|m6
+2|yrrygbg|rb.ry/gg..b/byrgr/y#gyy/yr=#r/..g.g|k27-22|m9
+1|brgyy|g..r/ybry/r#yy/bybg/gy..
+1|bgypr|p..y/pybr/r#rp/bbgy/gg..|p5-6
+2|rygpbb|gr.bg/ygbbp/rp#yr/bbypb|s3,10,19
+2|grrbyy|by.rb/ryggy/yr#rb/gyryr|h4,10,16
+2|gyybrr|=r.ry/r#yyr/yg=y=/gby#g/.brrb|k19-14,1-0,7-12
+1|rpbyg|g..b/pgry/r#bp/bpyy/gr..|m15
+2|grryygb|yr.yg/b#yyb/yrgrg/ggr#g/.ybrr|p7-12,22-23|s1,16
+1|rgbyp|p..y/gpby/r#rb/bygr/gp..
+2|rggyryb|yr.by/g#yrr/rgbyy/gry#g/.grgb|p0-1,11-16
+2|gbryry|rb.br/rryyg/ry#gr/gbyyy|s0,7,15
+1|rgyby|y..b/yrby/b#gy/gryy/gr..|h10,12
+2|rygpbg|yb.rg/g#=p=/bgrpp/g=b#y/.gryg|k4-9,8-7,21-16
+1|gpbry|p..b/bpyy/b#rg/rgry/gp..|m6
+2|rbyygrg|yy.yb/r#bgy/gygyg/brg#g/.rrrr|p0-1,12-13|h8,11,22
+1|bgryy|r..y/ybyb/y#yg/rgby/rg..
+1|byprg|g..b/rygp/r#yg/yppb/br..|p5-6
+2|rpbgygb|yb.gr/g#bgg/pbbbg/ypr#g/.rbpy|s3,10,16
+`.trim().split('\n');
+
+// ===== DAILY PUZZLE: one for every day, chosen by the phone's own date, so it works offline =====
+const DAY = -1; // the daily puzzle's place in `save.lv`, where houses are 0 and up
+const TWISTS = { p: 'pairs', s: 'sleep', h: 'hide', k: 'kalabaw', m: 'makulit' }, TWIST_CARD = { pairs: 'kapatid', sleep: 'tulog', hide: 'payong', kalabaw: 'kalabaw', makulit: 'makulit' };
+const dayNow = () => { const d = window.__day ? new Date(window.__day) : new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+function dailyLevel(n) { // the pool holds 52 weeks, so a weekday always keeps its own flavor
+  const [gate, poles, rows, ...twists] = DAILY_POOL[n % DAILY_POOL.length].split('|'), l = { gate: +gate, poles, grid: rows.split('/'), roof: ['#D9A257', '#C98F52', '#D3A765', '#BC8550'][n % 4], trim: ['#FFB627', '#8ED1E8', '#D9694A', '#5DA271', '#9A74C9', '#F28FA0'][n % 6], day: n };
+  for (const t of twists) l[TWISTS[t[0]]] = t.slice(1).split(',').map(v => t[0] === 'p' || t[0] === 'k' ? v.split('-').map(Number) : +v);
+  return l;
+}
+const levelAt = i => i === DAY ? dailyLevel(save.dayNo) : LEVELS[i];
+const dailyDone = () => save.daily.last === dayNow();
+const dayName = n => new Date(n * 864e5).toLocaleDateString(save.lang === 'tl' ? 'fil-PH' : 'en-PH', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
 // ===== THE BARRIO: every house carried lives here, and hearts build the shared places =====
 const HEARTS = 3; // for the first time each house is carried
-const BUILDS = [ // 60 hearts in all, the same as 20 houses give
+const BUILDS = [ // every 20 houses give 60 hearts, and every 5 buildings cost 60
   { id: 'store', cost: 6, tl: 'Sari-sari', en: 'Store', parts: storeParts, icon: [4.6, 1.2] },
   { id: 'mango', cost: 9, tl: 'Mangga', en: 'Mango', parts: () => [part(CIR(1), '#C9B07C', 0, .01, 0, 0, 0, 0, 1.7, 1, 1.5), move(mangoParts(), at(0, 0, 0, 0, 1.05)), move(benchParts(), at(0, 0, 1.5))], icon: [6.2, 1.8] },
   { id: 'court', cost: 12, tl: 'Court', en: 'Court', parts: courtParts, icon: [6.6, .6] },
   { id: 'kapilya', cost: 15, tl: 'Kapilya', en: 'Chapel', parts: kapilyaParts, icon: [6.6, 1.7] },
   { id: 'fiesta', cost: 18, tl: 'Fiesta', en: 'Fiesta', parts: fiestaParts, icon: [5.6, 1.2] },
+  { id: 'balon', cost: 6, tl: 'Balon', en: 'Well', parts: balonParts, icon: [4.4, 1.1] },
+  { id: 'palaruan', cost: 9, tl: 'Palaruan', en: 'Park', parts: palaruanParts, icon: [6, .9] },
+  { id: 'jeep', cost: 12, tl: 'Jeepney', en: 'Jeepney', parts: jeepParts, icon: [5, .8] },
+  { id: 'palengke', cost: 15, tl: 'Palengke', en: 'Market', parts: palengkeParts, icon: [6, 1] },
+  { id: 'eskwela', cost: 18, tl: 'Eskwela', en: 'School', parts: eskwelaParts, icon: [6.4, 1.4] },
+  { id: 'panaderya', cost: 6, tl: 'Panaderya', en: 'Bakery', parts: panaderyaParts, icon: [5.6, 1.2] },
+  { id: 'palaisdaan', cost: 9, tl: 'Palaisdaan', en: 'Fishpond', parts: palaisdaanParts, icon: [6, .5] },
+  { id: 'klinika', cost: 12, tl: 'Klinika', en: 'Clinic', parts: klinikaParts, icon: [5.8, 1.2] },
+  { id: 'entablado', cost: 15, tl: 'Entablado', en: 'Stage', parts: entabladoParts, icon: [6.2, 1.2] },
+  { id: 'munisipyo', cost: 18, tl: 'Munisipyo', en: 'Town hall', parts: munisipyoParts, icon: [7, 1.7] },
 ];
-const PUROK = 6.3, blockZ = k => -k * PUROK;
+const BLOCKS = Math.ceil(LEVELS.length / 4), PUROK = 6.3, blockZ = k => -k * PUROK;
 const lotAt = i => { const k = i >> 2, q = i & 3; return [q & 1 ? 3.75 : -3.75, blockZ(k) + (q < 2 ? 1.55 : -1.5), q & 1 ? -.3 : .3]; };
-const hearts = () => save.done.length * HEARTS - BUILDS.reduce((a, b) => a + (save.built.includes(b.id) ? b.cost : 0), 0);
+const hearts = () => save.done.length * HEARTS + save.daily.n - BUILDS.reduce((a, b) => a + (save.built.includes(b.id) ? b.cost : 0), 0);
 
 // ---------- Models ----------
-function miniHouse(o) { // a light version of the bahay kubo, so 20 of them stay smooth
+function miniHouse(o) { // a light version of the bahay kubo, so all of them stay smooth
   const p = [], F = .8; for (const x of [-1.2, 1.2]) for (const z of [-.85, .85]) p.push(part(CY(.09, .1, F, 6), BAMBOO2, x, F / 2, z));
   p.push(part(BOX(2.9, .14, 2.3, .05), BAMBOO, 0, F, 0), part(BOX(2.5, 1.15, 1.85, .05), '#EFCB88', 0, F + .6, 0));
   for (const y of [.15, .6, 1.08]) p.push(part(BOX(2.54, .06, 1.89, .02), '#D9A95F', 0, F + y, 0));
@@ -4995,45 +5574,106 @@ function fiestaParts() {
   p.push(part(BOX(2.4, .1, .95, .04), '#C98F52', 0, .62, .6), part(BOX(2.2, .04, .75), '#5DA271', 0, .69, .6)); for (const x of [-1, 1]) p.push(part(BOX(.12, .6, .7, .03), BAMBOO2, x, .3, .6));
   p.push(part(S(.26, 12, 8), '#B5532C', 0, .86, .6, 0, 0, 0, 1.9, .8, .9), part(S(.15, 10, 8), '#B5532C', .55, .92, .6), part(S(.06, 6, 5), '#D9483A', .7, .9, .6)); for (const [x, c] of [[-.85, '#FFFFFF'], [.95, '#FFD35C']]) p.push(part(CY(.2, .14, .14, 12), '#8ED1E8', x, .76, .6), part(S(.17, 10, 6), c, x, .84, .6, 0, 0, 0, 1, .6, 1)); return p;
 }
+const cone = (r, h, c, x, y, z, n = 14) => part(new THREE.ConeGeometry(r, h, n), c, x, y, z);
+function balonParts() { // stone well under a little nipa roof
+  const p = [part(CIR(1), '#D9C19A', 0, .02, 0, 0, 0, 0, 1.6, 1, 1.5), part(CY(.72, .78, .7, 18), '#B9AFA3', 0, .36, 0), part(CY(.56, .56, .04, 18), '#4FA9CB', 0, .71, 0), part(new THREE.TorusGeometry(.68, .1, 8, 20), '#D8CFC2', 0, .72, 0, Math.PI / 2)];
+  for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; p.push(part(BOX(.3, .2, .1, .03), i % 2 ? '#CFC5B7' : '#A59A8D', Math.sin(a) * .74, .24 + (i % 2) * .22, Math.cos(a) * .74, 0, a)); }
+  for (const s of [-1, 1]) p.push(part(CY(.07, .08, 2, 8), BAMBOO2, s * .8, 1, 0)); p.push(part(CY(.05, .05, 1.7, 8), BAMBOO, 0, 1.55, 0, 0, 0, Math.PI / 2), part(CY(.015, .015, .6, 5), CREAM, .1, 1.25, 0), part(CY(.17, .13, .25, 10), '#D9694A', .1, .95, 0), thatch(2.4, 1.7, .9, .12, 1.95, 2.65, '#C98F52', 26), move(potParts(), at(1.1, 0, .9, 0, .7))); return p;
+}
+function palaruanParts() { // slide, swing and a seesaw
+  const p = [part(CIR(1), '#EFD9A8', 0, .015, 0, 0, 0, 0, 1.9, 1, 2.1)];
+  for (const x of [-1.25, -.65]) for (const z of [-1.3, -.8]) p.push(part(CY(.05, .05, 1.4, 8), '#5DA271', x, .7, z)); p.push(part(BOX(.7, .08, .62, .02), '#FFB627', -.95, 1.1, -1.05), part(BOX(.5, .07, 1.7, .03), '#8ED1E8', -.95, .62, -.05, .62), [-1, 1].map(s => part(BOX(.06, .16, 1.7, .02), '#4FA9CB', -.95 + s * .26, .68, -.05, .62)), cone(.62, .5, '#D9694A', -.95, 1.72, -1.05, 4));
+  for (const x of [.2, 1.6]) for (const s of [-1, 1]) p.push(part(CY(.05, .05, 1.75, 8), '#D9694A', x, .84, -.8 + s * .3, s * -.34)); p.push(part(CY(.05, .05, 1.5, 8), '#D9694A', .9, 1.68, -.8, 0, 0, Math.PI / 2)); for (const x of [.6, 1.2]) p.push([-.14, .14].map(d => part(CY(.012, .012, 1.2, 5), DARK, x + d, 1.08, -.8)), part(BOX(.38, .06, .24, .02), '#FFB627', x, .47, -.8));
+  p.push(part(cylY(), '#5DA271', .75, .2, .95), part(BOX(1.9, .08, .3, .03), '#F28FA0', .75, .42, .95, 0, 0, .16), [-1, 1].map(s => part(CY(.03, .03, .24, 6), DARK, .75 + s * .7, .56 + s * .11, .95))); return p;
+}
+const cylY = () => new THREE.ConeGeometry(.24, .42, 10);
+function jeepParts() {
+  const p = [part(CIR(1), '#C9B07C', 0, .01, 0, 0, 0, 0, 1.7, 1, 2)], q = [part(BOX(1.15, .55, 2.6, .08), '#D9694A', 0, .62, -.1), part(BOX(1.17, .1, 2.62, .02), '#FFB627', 0, .55, -.1), part(BOX(1.17, .06, 2.62, .02), '#8ED1E8', 0, .74, -.1), part(BOX(.95, .42, .7, .1), '#E9EDF0', 0, .68, 1.35), part(BOX(.8, .3, .06, .02), DARK, 0, .68, 1.7), part(BOX(1.2, .12, .14, .04), '#E9EDF0', 0, .38, 1.76), part(BOX(1.3, .12, 2.75, .05), '#FFF3DC', 0, 1.62, -.12), part(BOX(1.1, .24, .1, .03), '#FFB627', 0, 1.8, 1.1), part(BOX(.9, .5, .05, .02), '#BFE6F2', 0, 1.16, .98, -.12)];
+  for (const s of [-1, 1]) { q.push(part(S(.1, 10, 8), '#FFF0C2', s * .36, .72, 1.7), part(S(.05, 6, 5), '#D9694A', s * .36, 1.98, 1.1)); for (const z of [-1.25, -.7, -.15, .4, .92]) q.push(part(CY(.03, .03, .75, 6), '#E9EDF0', s * .54, 1.24, z)); for (const z of [-.95, 1.05]) q.push(part(CY(.28, .28, .18, 16), DARK, s * .55, .28, z, 0, 0, Math.PI / 2), part(CY(.13, .13, .2, 12), '#E9EDF0', s * .55, .28, z, 0, 0, Math.PI / 2)); for (let i = 0; i < 6; i++) q.push(part(new THREE.ConeGeometry(.08, .16, 3), PARTYC[i % 5], s * .66, 1.48, -1.2 + i * .42, Math.PI, 0, 0, .3, 1, 1)); }
+  p.push(move(q, at(0, 0, 0, .55, .95))); return p;
+}
+function palengkeParts() { // three stalls of fruit, fish and vegetables
+  const p = [part(BOX(3.5, .08, 3.9, .03), '#D9C19A', 0, .02, 0)], stall = (x, z, c, goods, r) => { const q = []; for (const a of [-.75, .75]) for (const b of [-.4, .4]) q.push(part(CY(.045, .045, 1.5, 6), BAMBOO2, a, .75, b)); for (let i = 0; i < 6; i++) q.push(part(BOX(.29, .06, 1.2, .02), i % 2 ? CREAM : c, -.72 + i * .29, 1.52, 0, .22)); q.push(part(BOX(1.6, .1, .8, .03), '#C98F52', 0, .6, .05), part(BOX(1.5, .5, .06, .02), '#B98F3E', 0, .33, .4)); goods.forEach((g, i) => { for (let k = 0; k < 4; k++) q.push(part(S(.1, 8, 6), g, -.5 + i * .5 + (k % 2) * .15 - .07, .72 + (k === 3) * .1, -.05 + (k >> 1) * .17, 0, 0, 0, 1, .8, 1)); }); p.push(move(q, at(x, 0, z, r))); };
+  stall(-.85, -.95, '#5DA271', ['#FFB627', '#D9694A', '#7CC48F'], .12); stall(.85, -.95, '#D9694A', ['#8ED1E8', '#BFD8E6', '#8ED1E8'], -.12); stall(0, .9, '#FFB627', ['#A77BD6', '#5DA271', '#F28FA0'], 0); return p;
+}
+function eskwelaParts() {
+  const p = [part(BOX(3.5, .12, 3.6, .04), '#C9D8A0', 0, .02, 0), part(BOX(3.1, 1.3, 1.5), '#FFF6E6', 0, .75, -.75), part(BOX(3.12, .3, 1.52, .02), '#5DA271', 0, .28, -.75), part(BOX(3.5, .12, 1.25, .03), '#D9694A', 0, 1.72, -.28, .42), part(BOX(3.5, .12, 1.25, .03), '#C2583B', 0, 1.72, -1.24, -.42), part(BOX(.6, .95, .08, .03), '#8A5A34', 0, .6, .02), part(BOX(1.5, .3, .08, .03), '#FFB627', 0, 1.33, .06)];
+  for (const x of [-1.05, 1.05]) p.push(part(BOX(.75, .55, .08, .03), '#8A5A34', x, .85, .01), part(BOX(.62, .42, .1, .02), '#BFE6F2', x, .85, .02), part(BOX(.04, .42, .12, .01), CREAM, x, .85, .02));
+  p.push(part(CY(.04, .05, 2.6, 8), '#E9EDF0', -1.2, 1.3, 1), part(S(.08, 8, 6), '#FFB627', -1.2, 2.62, 1), part(BOX(.75, .2, .03, .01), '#3F6FB5', -.82, 2.4, 1), part(BOX(.75, .2, .03, .01), '#D9483A', -.82, 2.2, 1), part(new THREE.ConeGeometry(.2, .3, 3), '#FFFFFF', -1.08, 2.3, 1.01, 0, 0, -Math.PI / 2, 1, 1, .15), move(benchParts(), at(.8, .05, .9)), move(potParts(), at(1.45, .05, .5, 0, .6)), move(potParts(), at(-.55, .05, .5, 0, .6))); return p;
+}
+function panaderyaParts() { // warm bakery with pandesal in the window
+  const p = [part(BOX(2.9, .14, 2.9, .04), '#D9C19A', 0, .05, 0), part(BOX(2.5, 1.6, 1.7), '#FFE3AE', 0, .9, -.4), part(BOX(2.7, .16, 1.95, .05), '#C2583B', 0, 1.74, -.4), part(BOX(1.9, .5, .12, .05), '#8A5A34', 0, 2.05, .3), part(BOX(1.4, .72, .1, .03), '#8A5A34', -.42, .95, .46), part(BOX(1.26, .58, .12, .02), '#FFF0C4', -.42, .95, .47), part(BOX(.55, 1.05, .1, .03), '#5DA271', .85, .65, .46), part(BOX(1.3, .08, .3, .02), '#C98F52', -.42, .68, .6)];
+  for (let i = 0; i < 8; i++) p.push(part(S(.1, 8, 6), i % 2 ? '#D9954A' : '#C98038', -.92 + (i % 4) * .33, .78 + (i > 3) * .22, .56 - (i > 3) * .02, 0, 0, 0, 1.3, .8, 1)); for (let i = 0; i < 7; i++) p.push(part(BOX(.36, .06, .75, .02), i % 2 ? CREAM : '#D9694A', -1.08 + i * .36, 1.5, .76, .45));
+  for (const x of [-.55, 0, .55]) p.push(part(S(.17, 10, 8), '#D9954A', x, 2.07, .4, 0, 0, 0, 1.25, .85, .5)); p.push(part(CY(.13, .16, .6, 10), '#A8683B', .8, 2.05, -.8), [0, 1, 2].map(i => part(S(.1 + i * .05, 8, 6), '#FFF6E6', .82 + i * .09, 2.45 + i * .23, -.8)), move(benchParts(), at(-.6, .06, 1.15, 0, .8)), move(potParts(), at(1.15, .06, 1, 0, .6))); return p;
+}
+function palaisdaanParts() { // fishpond with a little pier, a hut and a banca
+  const p = [part(CIR(1), '#C9B07C', 0, .015, 0, 0, 0, 0, 1.95, 1, 2.1), part(CIR(1), '#4FA9CB', 0, .035, 0, 0, 0, 0, 1.72, 1, 1.87), part(CIR(1), '#7CC8E2', .1, .045, .1, 0, 0, 0, 1.4, 1, 1.5)];
+  for (let i = 0; i < 5; i++) p.push(part(BOX(.5, .07, .2, .02), i % 2 ? '#C98F52' : '#B98F3E', -.95, .2, 1.55 - i * .23)); for (const [x, z] of [[-1.15, .7], [-.75, .7], [-1.15, 1.4], [-.75, 1.4]]) p.push(part(CY(.035, .035, .4, 6), BAMBOO2, x, .15, z));
+  p.push(part(S(.3, 14, 8), '#D9694A', .62, .13, .65, 0, .5, 0, .75, .5, 2.2), part(S(.26, 14, 8), '#8A5A34', .62, .2, .65, 0, .5, 0, .7, .3, 2), [-1, 1].map(s => part(CAP(.022, 1.1), BAMBOO, .62 + s * .42 * Math.cos(.5), .15, .65 - s * .42 * Math.sin(.5), Math.PI / 2, 0, -.5)));
+  for (const [x, z, a, c] of [[-.3, -.4, .4, '#FFB627'], [.5, -.75, 2.2, '#F28FA0'], [.05, .25, 1.2, '#FFFFFF'], [-.75, -.95, -.7, '#D9694A']]) p.push(move([part(S(.13, 10, 6), c, 0, .09, 0, 0, 0, 0, .7, .5, 1.4), part(new THREE.ConeGeometry(.1, .16, 6), c, 0, .09, -.22, Math.PI / 2, 0, 0, 1, 1, .4)], at(x, 0, z, a)));
+  for (const [x, z] of [[.95, -.35], [-1.05, -.2], [.2, -1.3]]) p.push(part(CIR(.2), '#5DA271', x, .06, z), part(S(.08, 8, 6), '#F28FA0', x, .13, z, 0, 0, 0, 1, .8, 1)); p.push(move(bushParts(), at(1.6, 0, -1.4, 0, .6)), move(bushParts(), at(-1.6, 0, -1.3, 1, .6))); return p;
+}
+function klinikaParts() {
+  const p = [part(BOX(3, .14, 3, .04), '#D5E3D0', 0, .05, 0), part(BOX(2.6, 1.5, 1.8), '#FFFFFF', 0, .85, -.35), part(BOX(2.62, .28, 1.82, .02), '#8ED1E8', 0, .3, -.35), part(BOX(2.85, .16, 2.05, .05), '#4FA9CB', 0, 1.66, -.35), part(BOX(1, .66, .14, .05), '#FFFFFF', 0, 2.05, .35), part(BOX(.44, .14, .16, .03), '#D9694A', 0, 2.05, .37), part(BOX(.14, .44, .16, .03), '#D9694A', 0, 2.05, .37), part(BOX(.95, 1, .08, .03), '#8ED1E8', 0, .65, .56), part(BOX(.04, .96, .1, .01), CREAM, 0, .65, .57), part(BOX(1.3, .08, .7, .03), '#5DA271', 0, 1.3, .85), [-.55, .55].map(x => part(CY(.035, .035, 1.2, 8), '#E9EDF0', x, .7, 1.12))];
+  for (const x of [-.92, .92]) p.push(part(BOX(.55, .5, .08, .03), '#BFE6F2', x, .98, .55), part(BOX(.6, .06, .14, .02), '#4FA9CB', x, .7, .57), move(potParts(), at(x * 1.15, .06, 1.1, 0, .65))); return p;
+}
+function entabladoParts() { // stage with a striped curtain, lights and a guitar
+  const p = [part(CIR(1), '#E9C08A', 0, .015, .3, 0, 0, 0, 1.9, 1, 1.8), part(BOX(3.2, .5, 1.9, .05), '#B98F3E', 0, .27, -.6), part(BOX(3.3, .08, 2, .03), '#E0B877', 0, .55, -.6), part(BOX(1, .25, .4, .03), '#C98F52', 0, .14, .52)];
+  for (let i = 0; i < 11; i++) p.push(part(CY(.15, .16, 1.75, 8), i % 2 ? '#D9694A' : '#C2583B', -1.45 + i * .29, 1.45, -1.42)); for (const s of [-1, 1]) p.push(part(CY(.06, .07, 2.1, 8), BAMBOO, s * 1.55, 1.55, .25), part(CY(.06, .07, 2.1, 8), BAMBOO, s * 1.55, 1.55, -1.4), part(BOX(.42, .62, .36, .04), DARK, s * 1.2, .9, -.95), part(CY(.13, .13, .03, 14), '#8F8793', s * 1.2, .92, -.76, Math.PI / 2));
+  p.push(part(BOX(3.5, .12, 1.95, .04), '#5DA271', 0, 2.65, -.58, .08), banderitas(-1.55, 1.55, 2.52, .3, 9, .28)); for (let i = 0; i < 5; i++) p.push(part(S(.08, 8, 6), '#FFF0C2', -1.2 + i * .6, 2.5, .38));
+  p.push(part(CY(.02, .02, .75, 6), DARK, 0, .95, -.15), part(S(.07, 8, 6), '#8F8793', 0, 1.35, -.13), move([part(S(.18, 12, 8), '#C98038', 0, 0, 0, 0, 0, 0, 1, 1, .4), part(S(.13, 12, 8), '#C98038', 0, .24, 0, 0, 0, 0, 1, 1, .4), part(BOX(.05, .5, .04, .01), '#6B4226', 0, .55, 0), part(S(.05, 8, 6), DARK, 0, .06, .06)], new Matrix4().compose(new Vector3(.55, .78, -.4), new Quaternion().setFromEuler(new Euler(-.25, 0, -.2)), new Vector3(1.1, 1.1, 1.1)))); return p;
+}
+function munisipyoParts() { // the town hall, with a clock tower
+  const p = [part(BOX(3.7, .14, 3.8, .04), '#D9C19A', 0, .05, 0), part(BOX(3.2, 1.7, 1.7), '#FFF6E6', 0, .95, -.7), part(BOX(3.4, .14, 1.9, .04), '#D9694A', 0, 1.85, -.7), part(BOX(1.5, .12, .85, .03), '#E9D9B8', 0, .16, .55), part(BOX(1.7, .14, 1, .03), '#D9694A', 0, 1.55, .5), part(CY(1, 1, 1, 3), '#C2583B', 0, 1.86, .5, -Math.PI / 2, 0, 0, .98, .95, .42), part(BOX(.6, 1.05, .08, .03), '#8A5A34', 0, .75, .17)];
+  for (const x of [-.68, -.25, .25, .68]) p.push(part(CY(.07, .08, 1.35, 10), '#FFFFFF', x, .85, .88)); for (const x of [-1.2, 1.2]) p.push(part(BOX(.5, .7, .08, .03), '#8ED1E8', x, 1, .17), part(BOX(.04, .7, .1, .01), CREAM, x, 1, .18), part(BOX(.5, .04, .1, .01), CREAM, x, 1, .18), move(potParts(), at(x, .06, .6, 0, .7)));
+  p.push(part(BOX(.9, 1.05, .9), '#FFF6E6', 0, 2.4, -.7), part(CY(.3, .3, .06, 20), '#FFFFFF', 0, 2.5, -.23, Math.PI / 2), part(new THREE.TorusGeometry(.3, .035, 6, 22), '#D9694A', 0, 2.5, -.21), part(BOX(.035, .2, .03, .008), DARK, 0, 2.58, -.18), part(BOX(.15, .035, .03, .008), DARK, .06, 2.5, -.18), cone(.78, .75, '#D9694A', 0, 3.3, -.7, 4), part(CY(.025, .025, .6, 6), BAMBOO2, 0, 3.9, -.7), part(BOX(.36, .11, .03, .01), '#3F6FB5', .19, 4.1, -.7), part(BOX(.36, .11, .03, .01), '#D9483A', .19, 3.99, -.7)); return p;
+}
+// A parol: the star lantern each daily puzzle adds to the barrio
+const parolParts = c => { const o = [part(new THREE.TorusGeometry(.33, .025, 4, 16), CREAM, 0, 0, 0), part(S(.1, 10, 8), '#FFF3DC', 0, 0, .05)]; for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; o.push(part(new THREE.ConeGeometry(.115, .3, 4), i % 2 ? c : '#FFD35C', Math.sin(a) * .2, Math.cos(a) * .2, 0, 0, 0, -a, 1, 1, .55)); } for (const s of [-1, 1]) o.push(part(new THREE.ConeGeometry(.05, .3, 6), c, s * .2, -.48, 0, 0, 0, s * .25), part(S(.04, 6, 5), CREAM, s * .235, -.62, 0)); o.push(part(CY(.01, .01, .4, 4), DARK, 0, .5, 0)); return o; };
 const lotParts = (w, d) => { const p = [part(CIR(1), '#DDB47C', 0, .005, 0, 0, 0, 0, w, 1, d)]; for (const x of [-1, 1]) for (const z of [-1, 1]) p.push(part(CY(.05, .05, .42, 6), BAMBOO, x * w * .62, .2, z * d * .62)); for (const s of [-1, 1]) p.push(part(BOX(w * 1.24, .025, .025), CREAM, 0, .34, s * d * .62), part(BOX(.025, .025, d * 1.24), CREAM, s * w * .62, .34, 0)); return p; };
 
 // ---------- The scene ----------
 const Town = (() => {
   const sc = new THREE.Scene(); sc.background = new THREE.Color('#A9C77A'); sc.add(new THREE.HemisphereLight('#FFF1DC', '#D49A72', 2.0));
   const lamp = new THREE.DirectionalLight('#FFD39A', 2.5); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); Object.assign(lamp.shadow.camera, { left: -13, right: 13, top: 19, bottom: -19, near: 1, far: 70 }); lamp.shadow.bias = -.001; lamp.shadow.normalBias = .05; sc.add(lamp, lamp.target);
-  const houses = [], lots = [], built = {}, folk = []; let ready = false, strings, z = 0, vz = 0, drag = null, z0 = 0, z1 = 0;
-  const midZ = blockZ(2);
+  const houses = [], lots = [], built = {}, folk = [], parols = []; let ready = false, strings, z = 0, vz = 0, drag = null, z0 = 0, z1 = 0;
+  const midZ = blockZ((BLOCKS - 1) / 2);
   function ground() {
     const p = [part(new THREE.PlaneGeometry(260, 260), '#A9C77A', 0, -.06, midZ, -Math.PI / 2)];
-    for (let i = 0; i < 26; i++) p.push(part(CIR(1), i % 3 ? '#EBC48F' : '#E6BB84', (rnd() - .5) * .3, -.05 + (i % 3) * .004, 5 - i * 1.45, 0, 0, 0, 2.35, 1, 1.5));
-    for (let k = 0; k < 5; k++) p.push(part(BOX(11, .02, .9, .005), '#EBC48F', 0, -.03, blockZ(k) + 3.1));
-    for (let i = 0; i < 90; i++) { const x = -11 + rnd() * 22; if (Math.abs(x) < 2.6) continue; p.push(part(CIR(1), rnd() < .5 ? '#B6D188' : '#9DBD70', x, -.052, 7 - rnd() * 42, 0, 0, 0, .4 + rnd() * .7, 1, .3 + rnd() * .5)); }
-    for (let i = 0; i < 8; i++) for (const s of [-1, 1]) p.push(part(BOX(9, .05, 4.4, .02), (i + (s > 0)) % 2 ? '#D9CB6C' : '#8FBE6E', s * 12.4, -.03, 5 - i * 5)); // rice fields either side
-    for (let i = 0; i < 6; i++) p.push(part(BOX(8, .05, 3.6, .02), i % 2 ? '#8FBE6E' : '#D9CB6C', -8 + (i % 3) * 8.2, -.02, blockZ(4) - 7.5 - (i / 3 | 0) * 4));
-    sc.add(mesh(p, false)); const t = [], palm = palmParts(3.6, .4), bush = bushParts();
-    for (let k = 0; k < 5; k++) for (const s of [-1, 1]) t.push(move(palm, at(s * 6.5, 0, blockZ(k) + (k % 2 ? 1 : -1.4) * s, k * 2 + s, .8)), move(bush, at(s * 5.7, -.05, blockZ(k) + 3.7, k, .7)), move(bush, at(s * 2.2, -.05, blockZ(k) - 2.7, k * 3, .5)));
-    for (const x of [-5, -1.7, 1.5, 4.8]) t.push(move(palm, at(x, 0, blockZ(4) - 4.6, x, .85))); sc.add(mesh(t));
-    const b = []; for (let k = 0; k < 5; k++) for (const [q, d] of [[2.7, .5], [-.9, .7]]) { for (const s of [-1, 1]) b.push(part(CY(.06, .07, 3.9, 6), BAMBOO, s * 5.4, 1.95, blockZ(k) + q)); b.push(banderitas(-5.4, 5.4, 3.85, blockZ(k) + q, 18, d)); } strings = mesh(b); sc.add(strings);
+    for (let i = 0; i < BLOCKS * 5; i++) p.push(part(CIR(1), i % 3 ? '#EBC48F' : '#E6BB84', (rnd() - .5) * .3, -.05 + (i % 3) * .004, 5 - i * 1.45, 0, 0, 0, 2.35, 1, 1.5));
+    for (let k = 0; k < BLOCKS; k++) p.push(part(BOX(11, .02, .9, .005), '#EBC48F', 0, -.03, blockZ(k) + 3.1));
+    for (let i = 0; i < BLOCKS * 18; i++) { const x = -11 + rnd() * 22; if (Math.abs(x) < 2.6) continue; p.push(part(CIR(1), rnd() < .5 ? '#B6D188' : '#9DBD70', x, -.052, 7 - rnd() * (BLOCKS * PUROK + 10), 0, 0, 0, .4 + rnd() * .7, 1, .3 + rnd() * .5)); }
+    for (let i = 0; i < BLOCKS * 1.6; i++) for (const s of [-1, 1]) p.push(part(BOX(9, .05, 4.4, .02), (i + (s > 0)) % 2 ? '#D9CB6C' : '#8FBE6E', s * 12.4, -.03, 5 - i * 5)); // rice fields either side
+    for (let i = 0; i < 6; i++) p.push(part(BOX(8, .05, 3.6, .02), i % 2 ? '#8FBE6E' : '#D9CB6C', -8 + (i % 3) * 8.2, -.02, blockZ(BLOCKS - 1) - 7.5 - (i / 3 | 0) * 4));
+    sc.add(mesh(p, false)); const palm = palmParts(3.6, .4), bush = bushParts();
+    strings = new THREE.Group(); sc.add(strings);
+    for (let k = 0; k < BLOCKS; k++) { const t = [], b = []; // one piece per block, so the phone only draws the blocks on screen
+      for (const s of [-1, 1]) t.push(move(palm, at(s * 6.5, 0, blockZ(k) + (k % 2 ? 1 : -1.4) * s, k * 2 + s, .8)), move(bush, at(s * 5.7, -.05, blockZ(k) + 3.7, k, .7)), move(bush, at(s * 2.2, -.05, blockZ(k) - 2.7, k * 3, .5)));
+      if (k >= BUILDS.length) t.push(part(CIR(1), '#C9B07C', 0, .01, blockZ(k), 0, 0, 0, 1.5, 1, 1.4), [0, 1, 2, 3, 4, 5].map(i => move(i % 2 ? potParts() : bush, at(Math.cos(i * 1.05) * 1.35, 0, blockZ(k) + Math.sin(i * 1.05) * 1.2, i, i % 2 ? .9 : .6))), move(benchParts(), at(0, 0, blockZ(k)))); // little gardens until the next buildings come
+      if (k === BLOCKS - 1) for (const x of [-5, -1.7, 1.5, 4.8]) t.push(move(palm, at(x, 0, blockZ(k) - 4.6, x, .85))); sc.add(mesh(t));
+      for (const [q, d] of [[2.7, .5], [-.9, .7]]) { for (const s of [-1, 1]) b.push(part(CY(.06, .07, 3.9, 6), BAMBOO, s * 5.4, 1.95, blockZ(k) + q)); b.push(banderitas(-5.4, 5.4, 3.85, blockZ(k) + q, 18, d)); } strings.add(mesh(b, false)); }
   }
   function init() { ready = true; ground();
     LEVELS.forEach((l, i) => { const [x, zz, r] = lotAt(i), m = mesh(miniHouse(l)), e = mesh(lotParts(1.35, 1.05), false); m.position.set(x, 0, zz); m.rotation.y = r; e.position.set(x, 0, zz); houses.push(m); lots.push(e); sc.add(m, e); });
     BUILDS.forEach((b, k) => { const m = mesh(b.parts()), e = mesh(lotParts(1.6, 1.7), false); m.position.set(0, 0, blockZ(k)); e.position.copy(m.position); built[b.id] = { m, e }; sc.add(m, e); });
+    for (let k = 0; k < BLOCKS; k++) for (const s of [-1, 1]) { const m = new THREE.Group(), lamp = mesh(parolParts(PARTYC[(k * 2 + (s > 0)) % 5]), false); lamp.scale.setScalar(1.3); lamp.position.set(-s * .55, 2.55, .05); m.add(lamp, mesh([part(CY(.05, .06, 3.3, 8), BAMBOO2, 0, 1.65, 0), part(CY(.03, .03, .75, 6), BAMBOO2, -s * .3, 3.2, 0, 0, 0, Math.PI / 2)], false)); m.lamp = lamp; m.position.set(s * 2.45, 0, blockZ(k) + 3.25); parols.push(m); sc.add(m); }
     for (let k = 0; k < 8; k++) { const c = makeChibi('yrgbp'[k % 5], k * 5 + 1); c.g.scale.setScalar(.82); c.k = k; folk.push(c); sc.add(c.g); } }
   function sync() { houses.forEach((m, i) => { m.visible = save.done.includes(i) && save.seen.includes(i); lots[i].visible = !m.visible; m.scale.setScalar(.66); });
-    for (const b of BUILDS) { built[b.id].m.visible = save.built.includes(b.id); built[b.id].e.visible = !save.built.includes(b.id); built[b.id].m.scale.setScalar(1); } strings.visible = save.built.includes('fiesta');
+    for (const b of BUILDS) { built[b.id].m.visible = save.built.includes(b.id); built[b.id].e.visible = !save.built.includes(b.id); built[b.id].m.scale.setScalar(1); } strings.visible = save.built.includes('fiesta'); parols.forEach((m, i) => { m.visible = i < Math.min(save.lit, save.daily.n); });
     const n = Math.min(folk.length, Math.ceil(save.seen.length / 2)); folk.forEach((c, k) => { c.g.visible = k < n; }); }
   async function pop(m, s) { m.visible = true; Sound.fx('thud'); dust(m.position.x, m.position.z + 1, 10, .6); await tw(.55, k => { m.scale.set(s * (2 - k), s * k, s * (2 - k)); }, ease.back); m.scale.setScalar(s); sparkle(m.position.x, 2.2, m.position.z + .6, 22); }
   async function arrive() { // houses carried since the last visit drop onto their lots
-    const fresh = save.done.filter(i => !save.seen.includes(i)).sort((a, b) => a - b); if (!fresh.length) return; focus(lotAt(fresh[0])[1]); save.seen = save.done.slice(); keep(); await wait(.5);
+    const fresh = save.done.filter(i => !save.seen.includes(i)).sort((a, b) => a - b); if (save.lit < save.daily.n) { const m = parols[save.lit]; save.lit = save.daily.n; keep(); if (m) { focus(m.position.z); await wait(.6); await pop(m, 1); Sound.fx('full'); await wait(.5); } sync(); } if (!fresh.length) return; focus(lotAt(fresh[0])[1]); save.seen = save.done.slice(); keep(); await wait(.5);
     for (const i of fresh) { focus(lotAt(i)[1]); lots[i].visible = false; Sound.fx('full'); await pop(houses[i], .66); await wait(.12); } sync(); }
   let goal = null; const clampZ = v => Math.max(z0, Math.min(z1, v)), focus = v => { goal = clampZ(v); vz = 0; };
   function fitTown() { // whole width of the barrio, as close as that allows
     const asp = W / Hh, half = Math.tan(13 * Math.PI / 180), d = Math.max(24, 5.9 / (half * Math.min(asp, 1.2))), el = .62, trayPx = $('tray').offsetHeight || 170, topPx = 76, off = (trayPx - topPx) / 2, unit = Hh / (2 * half * d); // pixels in one unit
-    const see = (Hh - trayPx - topPx) / unit / Math.sin(el) / 2; z1 = 5.2 - see; z0 = blockZ(4) - 4.2 + see; if (z0 > z1) z0 = z1 = (z0 + z1) / 2;
+    const see = (Hh - trayPx - topPx) / unit / Math.sin(el) / 2; z1 = 5.2 - see; z0 = blockZ(BLOCKS - 1) - 4.2 + see; if (z0 > z1) z0 = z1 = (z0 + z1) / 2;
     plan.barrio = { x: 0, y: 0, z: clampZ(z), th: 0, el, d, fov: 26, off }; Town.unit = unit * Math.sin(el); z = clampZ(z); }
-  function enter() { if (!ready) init(); tweens = []; fast = 1; mode = 'barrio'; hud(); hide('home', 'won', 'stuck', 'menu', 'meet'); handEl.style.opacity = 0; shoutEl.style.opacity = 0; sayTo = null; sayEl.style.opacity = 0; sc.add(bitMesh); bits.forEach(b => b.life = 0); show('town'); tray(); fitTown(); sync(); goal = null; vz = 0; z = clampZ(save.lv >= 0 ? lotAt(save.lv)[1] : 0); plan.barrio.z = z; shot = 'barrio'; shotT = 1; from = { ...plan.barrio }; flash(); arrive(); }
+  function enter() { if (!ready) init(); tweens = []; fast = 1; mode = 'barrio'; hud(); hide('home', 'won', 'stuck', 'menu', 'meet'); handEl.style.opacity = 0; shoutEl.style.opacity = 0; sayTo = null; sayEl.style.opacity = 0; sc.add(bitMesh); bits.forEach(b => b.life = 0); show('town'); tray(); showNext(); fitTown(); sync(); goal = null; vz = 0; z = clampZ(save.lv >= 0 ? lotAt(save.lv)[1] : blockZ((Math.max(1, Math.min(parols.length, save.daily.n)) - 1) >> 1)); plan.barrio.z = z; shot = 'barrio'; shotT = 1; from = { ...plan.barrio }; flash(); arrive(); }
   function leave() { hide('town'); scene.add(bitMesh); bits.forEach(b => b.life = 0); flash(); }
-  function tray() { $('hearts').textContent = hearts(); $('tray').querySelector('.bs').innerHTML = BUILDS.map(b => { const has = save.built.includes(b.id), can = !has && hearts() >= b.cost; return `<button data-b="${b.id}" class="${has ? 'has' : can ? 'can' : ''}" aria-label="${b[save.lang]}, ${has ? T('builtA') : b.cost + ' ' + T('heartsA')}"><img alt="" src="${b.img}"><span>${b[save.lang]}</span><em>${has ? '<svg viewBox="0 0 24 24"><path d="m5 13 5 5 9-11" fill="none" stroke="#3F7F53" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : HEART + b.cost}</em></button>`; }).join(''); }
+  function tray() { const box = $('tray').querySelector('.bs'), sx = box.scrollLeft; $('hearts').textContent = hearts(); $('parols').textContent = save.daily.n; $('parolP').style.display = save.daily.n ? '' : 'none'; box.innerHTML = BUILDS.map(b => { const has = save.built.includes(b.id), can = !has && hearts() >= b.cost; return `<button data-b="${b.id}" class="${has ? 'has' : can ? 'can' : ''}" aria-label="${b[save.lang]}, ${has ? T('builtA') : b.cost + ' ' + T('heartsA')}"><img alt="" src="${b.img}"><span>${b[save.lang]}</span><em>${has ? '<svg viewBox="0 0 24 24"><path d="m5 13 5 5 9-11" fill="none" stroke="#3F7F53" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : HEART + b.cost}</em></button>`; }).join(''); box.scrollLeft = sx; }
+  function showNext() { const b = BUILDS.find(b => !save.built.includes(b.id)), el = b && $('tray').querySelector(`[data-b=${b.id}]`); if (el) el.parentNode.scrollLeft = el.offsetLeft - 60; }
   async function tapBuild(id) { const b = BUILDS.find(b => b.id === id), q = built[id]; focus(q.m.position.z); if (save.built.includes(id)) { Sound.fx('click'); sparkle(0, 2, q.m.position.z + 1, 10); return; }
     if (hearts() < b.cost) { Sound.fx('pop'); note(q.e, T('need')(b.cost - hearts())); return; }
     save.built.push(id); keep(); tray(); q.e.visible = false; await wait(.25); Sound.fx('win'); await pop(q.m, 1); if (id === 'fiesta') strings.visible = true; confetti(0, 4, q.m.position.z + 1, 60); folk.forEach(c => c.party = clock + 3); }
@@ -5046,6 +5686,7 @@ const Town = (() => {
   function tick(dt) {
     if (goal !== null) { z += (goal - z) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - z) < .02) goal = null; } else if (!drag && Math.abs(vz) > .05) { z = clampZ(z + vz * dt); vz *= Math.exp(-dt * 4); }
     plan.barrio.z = z; lamp.position.set(-9, 16, z + 8); lamp.target.position.set(0, 0, z - 1);
+    parols.forEach((m, i) => { m.lamp.rotation.z = Math.sin(clock * 1.3 + i) * .08; });
     for (const c of folk) if (c.g.visible) { const k = c.k, lane = blockZ(k % 5) + 2.75 + (k > 4 ? .45 : 0), w = clock * (.22 + (k % 3) * .05) + k * 1.7, s = Math.sin(w), v = Math.cos(w), still = Math.abs(v) < .3 || c.party > clock; c.g.position.set(s * 2.9, 0, lane); c.pose = still ? 'cheer' : 'walk'; c.face = still ? 0 : v > 0 ? Math.PI / 2 : -Math.PI / 2; poseChibi(c, clock, dt); }
   }
   return { sc, dim: () => lamp.castShadow = false, enter, leave, tick, tray, tapBuild, down, mv, up, fitTown, unit: 20, get z() { return z; } };
@@ -5053,19 +5694,25 @@ const Town = (() => {
 
 // ===== TEXT =====
 const TXT = {
-  tl: { sub: 'Tulungan nating lumipat ang bahay!', play: 'Laro na!', next: 'Susunod', undo: 'Undo', restart: 'Ulitin', level: 'Level', house: 'Bahay ni', menu: 'Pahinga muna', pick: 'Pili ng bahay', music: 'Musika', sfx: 'Mga tunog', back: 'Balik sa laro',
-    blocked: 'Teka lang!', full: 'Puno na ang upuan!', stuckH: 'Ay, puno na!', stuckP: 'Okay lang ’yan. I-undo mo lang, o simulan ulit.', wonH: 'Ang galing!', wonP: o => `Nakalipat na ang bahay ni ${o}. Salamat, mga kapitbahay!`, allP: 'Lahat ng 20 bahay, nakalipat na. Buo na ang barrio!', replay: 'Ulitin', nextB: 'Susunod', first: 'Level 1 ulit', shout: ['Isa!', 'Dalawa!', 'Tatlo!', 'Buhat!'], menuL: 'Menu',
-    two: 'Dalawa kami!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'Bagong kapitbahay', ok: 'Sige!', builtA: 'tapos na', heartsA: 'puso', need: n => `Kulang pa ng ${n} puso!`, kapatid: ['Magkapatid', 'Magkahawak-kamay sila. Pindutin ang isa, sabay silang aalis. Dalawang puwesto ang kailangan!'], tulog: ['Tulog', 'Mahimbing ang tulog niya. Magigising siya kapag may umalis sa tabi niya.'] },
-  en: { sub: 'Let’s help move the house!', play: 'Play', next: 'Next', undo: 'Undo', restart: 'Restart', level: 'Level', house: 'Home of', menu: 'Take a break', pick: 'Choose a house', music: 'Music', sfx: 'Sounds', back: 'Back to game',
-    blocked: 'Hold on!', full: 'The seats are full!', stuckH: 'Oh, no more room!', stuckP: 'That’s okay. Undo a step, or start again.', wonH: 'Well done!', wonP: o => `${o}’s house has moved. Thank you, neighbors!`, allP: 'All 20 houses have moved. The barrio is complete!', replay: 'Replay', nextB: 'Next', first: 'Back to level 1', shout: ['One!', 'Two!', 'Three!', 'Lift!'], menuL: 'Menu',
-    two: 'There’s two of us!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'New neighbor', ok: 'Got it!', builtA: 'built', heartsA: 'hearts', need: n => `${n} more ${n > 1 ? 'hearts' : 'heart'} needed!`, kapatid: ['Siblings', 'They hold hands. Tap one and both leave together. They need two places!'], tulog: ['Sleepyhead', 'Fast asleep. They wake up when someone right beside them leaves.'] },
+  tl: { sub: 'Tulungan nating lumipat ang bahay!', play: 'Laro na!', next: 'Susunod', undo: 'Undo', restart: 'Ulitin', level: 'Level', house: 'Bahay ni', daily: 'Daily', dailyH: 'Palaisipan ngayon', dailyW: 'Salamat! May bagong parol ang barrio. Bukas ulit, may bago!', dailyA: 'Tapos mo na ito ngayon. Bukas ulit, may bago!', on: 'Tuloy', menu: 'Pahinga muna', pick: 'Pili ng bahay', music: 'Musika', sfx: 'Mga tunog', back: 'Balik sa laro',
+    blocked: 'Teka lang!', full: 'Puno na ang upuan!', stuckH: 'Ay, puno na!', stuckP: 'Okay lang ’yan. I-undo mo lang, o simulan ulit.', wonH: 'Ang galing!', wonP: o => `Nakalipat na ang bahay ni ${o}. Salamat, mga kapitbahay!`, allP: `Lahat ng ${LEVELS.length} bahay, nakalipat na. Buo na ang barrio!`, replay: 'Ulitin', nextB: 'Susunod', first: 'Level 1 ulit', shout: ['Isa!', 'Dalawa!', 'Tatlo!', 'Buhat!'], menuL: 'Menu',
+    two: 'Dalawa kami!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'Bagong kapitbahay', ok: 'Sige!', builtA: 'tapos na', heartsA: 'puso', need: n => `Kulang pa ng ${n} puso!`, kapatid: ['Magkapatid', 'Magkahawak-kamay sila. Pindutin ang isa, sabay silang aalis. Dalawang puwesto ang kailangan!'], tulog: ['Tulog', 'Mahimbing ang tulog niya. Magigising siya kapag may umalis sa tabi niya.'],
+    payong: ['Nakapayong', 'Tago ang kulay niya sa ilalim ng payong. Makikita mo kapag may umalis sa tabi niya!'], hid: 'Hulaan mo!', head: 'Sa harap ako dadaan!', makulit: ['Makulit', 'Hindi siya mapakali! Tuwing may pinaalis ka, tatakbo siya ng isang tile. Bakas ng paa ang magtuturo kung saan!'], kalabaw: ['Kalabaw', 'Dalawang tile ang sakop niya, at ulo ang nauuna. Lalabas lang siya kung bukas ang daan sa harap niya!'], hint: 'Hint', me: 'Ako naman!', undoN: n => n > 1 ? `Mag-undo ng ${n} beses, tapos tuloy tayo!` : 'Mag-undo ng isa, tapos tuloy tayo!' },
+  en: { sub: 'Let’s help move the house!', play: 'Play', next: 'Next', undo: 'Undo', restart: 'Restart', level: 'Level', house: 'Home of', daily: 'Daily', dailyH: 'Today’s puzzle', dailyW: 'Thank you! The barrio has a new lantern. Come back tomorrow for another!', dailyA: 'You already solved today’s puzzle. A new one comes tomorrow!', on: 'Go on', menu: 'Take a break', pick: 'Choose a house', music: 'Music', sfx: 'Sounds', back: 'Back to game',
+    blocked: 'Hold on!', full: 'The seats are full!', stuckH: 'Oh, no more room!', stuckP: 'That’s okay. Undo a step, or start again.', wonH: 'Well done!', wonP: o => `${o}’s house has moved. Thank you, neighbors!`, allP: `All ${LEVELS.length} houses have moved. The barrio is complete!`, replay: 'Replay', nextB: 'Next', first: 'Back to level 1', shout: ['One!', 'Two!', 'Three!', 'Lift!'], menuL: 'Menu',
+    two: 'There’s two of us!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'New neighbor', ok: 'Got it!', builtA: 'built', heartsA: 'hearts', need: n => `${n} more ${n > 1 ? 'hearts' : 'heart'} needed!`, kapatid: ['Siblings', 'They hold hands. Tap one and both leave together. They need two places!'], tulog: ['Sleepyhead', 'Fast asleep. They wake up when someone right beside them leaves.'],
+    payong: ['Under an umbrella', 'Their color is hidden. You’ll see it when someone right beside them leaves!'], hid: 'Guess who!', head: 'I go head first!', makulit: ['Restless kid', 'Can’t stand still! Each time you send someone out, they run one tile. Footprints show you where.'], kalabaw: ['Carabao', 'It fills two tiles and walks head first. It can only leave when the way in front of it is open!'], hint: 'Hint', me: 'Pick me!', undoN: n => n > 1 ? `Undo ${n} steps, then we go on!` : 'Undo one step, then we go on!' },
 };
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg>';
 const $ = id => document.getElementById(id);
-const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], music: true, sfx: true, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
-const LEVELSET = 2; // raise this whenever the puzzles change, so half-played old ones are not replayed on new grids
+const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], peek: [], daily: { n: 0, last: 0 }, lit: 0, dayNo: 0, home: null, music: true, sfx: true, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
+const LEVELSET = 4; // raise this whenever the puzzles change, so half-played old ones are not replayed on new grids
+if (save.set === 2 || save.set === 3) Object.assign(save, { set: LEVELSET, taps: [], peek: [], home: save.home && { ...save.home, taps: [], peek: [] } }); // same houses, gentler puzzles: keep houses, hearts and buildings
 if (save.set !== LEVELSET) Object.assign(save, { set: LEVELSET, lv: 0, taps: [], done: [], built: [], seen: [] });
-if (!LEVELS[save.lv]) save.lv = 0;
+if (save.lv === DAY && save.dayNo !== dayNow()) backHome(); // yesterday's puzzle is gone, the half-played house comes back
+if (save.lv !== DAY && !LEVELS[save.lv]) Object.assign(save, { lv: 0, taps: [], peek: [] });
+// The daily puzzle borrows the board, so remember the house being played and put it back afterwards
+function backHome() { Object.assign(save, save.home || { lv: 0, taps: [], peek: [] }, { home: null }); }
 const keep = () => { try { localStorage.setItem('bayanihan1', JSON.stringify(save)); } catch {} };
 const T = k => TXT[save.lang][k];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5093,6 +5740,9 @@ sunAt(0);
   for (const b of BUILDS) b.img = photo(120, 104, b.icon[0] * 1.5, b.icon[1], mesh(b.parts(), false));
   const doll = (k, v, x, pose) => { const q = makeChibi(k, v); q.g.position.x = x; q.pose = pose; if (pose === 'sleep') q.nap(true); poseChibi(q, 1, 9); return q.g; }, L = makeLink(); L.arm.position.y = .32; L.arm.scale.x = .5; L.heart.position.y = 1.5; const a = doll('r', 1, -.5, 'idle'), b = doll('b', 2, .5, 'idle'); a.scale.setScalar(.86); b.scale.setScalar(.86);
   var meetPic = { kapatid: photo(420, 300, 4.1, .72, a, b, L.arm, L.heart, L.mat) }; const z = zzz(); z.position.set(.62, 1.35, .2); z.scale.setScalar(.7); meetPic.tulog = photo(420, 300, 4.1, .62, doll('y', 0, 0, 'sleep'), napMat(), z);
+  const u = makeChibi('g', 3), um = makePayong(); u.cover(true); u.pose = 'payong'; poseChibi(u, 1, 9); um.mark.position.set(.1, 1.72, .3); meetPic.kalabaw = (() => { const r = doll('b', 1, 0, 'ride'), k = mesh(kalabawParts()), g = new THREE.Group(); r.position.set(0, RIDE - .2, -.1); g.add(r, k); g.rotation.y = .75; return photo(420, 300, 4.3, .85, g); })();
+  meetPic.makulit = (() => { const k = doll('r', 5, -.1, 'kid'), w = makePinwheel(), f = footprints(); k.scale.setScalar(.95); w.g.position.set(-.55, 1.32, .2); f.position.set(.85, -.04, .35); f.rotation.y = 1.2; return photo(420, 300, 4.1, .74, k, w.g, f); })();
+  meetPic.payong = photo(420, 300, 4.1, .92, u.g, um.g, um.mark);
   renderer.setPixelRatio(dpr);
 }
 
@@ -5156,7 +5806,10 @@ const chickens = [['#FFFFFF', 4.2, .7], ['#E8A15C', 6.1, -.8], ['#FFFFFF', 8, .5
 const owner = makeChibi('p', 0, true); owner.g.position.set(LOT + 2.35, 0, HZ + 1.5); owner.face = -.6; scene.add(owner.g);
 
 // ===== ONE LEVEL =====
-let level, state, world, people = {}, links = [], naps = {}, poles = [], house, ladder, mode = 'home', ready = {}, marchX = 0, fast = 1, freeIds = [];
+let level, state, world, people = {}, links = [], naps = {}, brollies = {}, buffs = {}, imps = {}, poles = [], house, ladder, mode = 'home', ready = {}, marchX = 0, fast = 1, freeIds = [];
+const homeOf = id => { if (state.born.includes(id)) { const t = tileOf(state, id); return t < 0 ? [cellX(id), cellZ(id)] : [cellX(t), cellZ(t)]; } const b = level.kalabaw?.find(k => k[0] === id)?.[1]; return b === undefined ? [cellX(id), cellZ(id)] : [(cellX(id) + cellX(b)) / 2, (cellZ(id) + cellZ(b)) / 2]; }; // where someone stands in the plaza
+const isIn = id => tileOf(state, +id) >= 0; // still in the plaza
+const restPose = id => state.asleep.includes(id) ? 'sleep' : buffs[id] ? 'ride' : covered(id) ? 'payong' : imps[id] ? 'kid' : 'idle';
 const cellX = i => (i % state.w) - (state.w - 1) / 2, cellZ = i => (i / state.w | 0);
 const seatX = i => (i - 2) * 1.12, SEATZ = -1.95, POLEZ = -3.45, GATEZ = -.95, placeX = i => i ? 1.52 : -1.52;
 const gateX = () => state.gate - (state.w - 1) / 2;
@@ -5169,7 +5822,7 @@ function docks(n) { // where finished poles go under the house, back rows first
 
 function build(i, taps = []) {
   tweens = []; if (world) { scene.remove(world); world.traverse(o => { if (o.isMesh && !o.userData.shared) o.geometry.dispose(); if (o.isSprite) o.material.dispose(); }); }
-  save.lv = i; save.taps = []; level = LEVELS[i]; state = newState(level); world = new THREE.Group(); scene.add(world); people = {}; poles = []; marchX = 0; fast = 1; mode = 'play';
+  save.lv = i; save.taps = []; if (!taps.length) save.peek = []; hintPath = null; noHint(); level = levelAt(i); state = newState(level); world = new THREE.Group(); scene.add(world); people = {}; poles = []; marchX = 0; fast = 1; mode = 'play';
   const { w, h } = state, X0 = -(w - 1) / 2, f = [];
   f.push(part(BOX(w + .7, .1, h + .75, .05), '#D9A268', 0, -.03, (h - 1) / 2));
   level.grid.join('').split('').forEach((c, k) => { const x = cellX(k), z = cellZ(k), a = (k % w + (k / w | 0)) % 2; f.push(part(BOX(.95, .08, .95, .05), a ? '#FFE9C4' : '#F6CF97', x, .02, z)); f.push(part(BOX(.3, .03, .3, .01), a ? '#F9D9A2' : '#EFC081', x, .058, z, 0, Math.PI / 4)); if (c === '#') f.push(move(potParts(), at(x, .06, z))); });
@@ -5180,9 +5833,12 @@ function build(i, taps = []) {
   world.add(mesh(f));
   house = new THREE.Group(); house.add(mesh(houseParts(level))); house.position.set(0, 0, HZ - .1); world.add(house); ladder = mesh(ladderParts()); ladder.position.set(0, 0, HZ - .1); world.add(ladder);
 
-  level.grid.join('').split('').forEach((c, id) => { if (!isNeighbor(c)) return; const ch = makeChibi(c, (id * 7 + i * 3) % 12); ch.id = id; ch.job = Promise.resolve(); ch.g.traverse(o => o.userData.shared = true); world.add(ch.g); people[id] = ch; });
+  level.grid.join('').split('').forEach((c, id) => { if (!isNeighbor(c)) return; const ch = makeChibi(c, (id * 7 + Math.abs(i) * 3) % 12); ch.id = id; ch.job = Promise.resolve(); ch.g.traverse(o => o.userData.shared = true); world.add(ch.g); people[id] = ch; });
   links = (level.pairs || []).map(([a, b]) => { const l = Object.assign(makeLink(), { a: people[a], b: people[b] }); for (const c of [l.a, l.b]) c.g.scale.setScalar(.86); l.mat.position.set((cellX(a) + cellX(b)) / 2, 0, (cellZ(a) + cellZ(b)) / 2); l.mat.rotation.y = b - a === 1 ? 0 : Math.PI / 2; world.add(l.arm, l.heart, l.mat); return l; });
   naps = Object.fromEntries((level.sleep || []).map(i => { const m = napMat(), z = zzz(); m.position.set(cellX(i), 0, cellZ(i)); world.add(m, z); return [i, { m, z }]; }));
+  brollies = Object.fromEntries((level.hide || []).map(i => { const u = makePayong(); world.add(u.g, u.mark); return [i, u]; }));
+  buffs = Object.fromEntries((level.kalabaw || []).map(([a, b], k) => { const g = mesh(kalabawParts()), mat = kalabawMat(), h = homeOf(a), turn = Math.atan2(cellX(a) - cellX(b), cellZ(a) - cellZ(b)); g.scale.setScalar(.92); mat.position.set(h[0], 0, h[1]); mat.rotation.y = turn; world.add(g, mat); return [a, { g, mat, k, ch: people[a], turn, rest: [-3.5 - (k % 2) * .5, HZ + 1.5 - k * 1.25] }]; }));
+  imps = Object.fromEntries((level.makulit || []).map(i => { const w = makePinwheel(), f = footprints(); people[i].g.scale.setScalar(.88); world.add(w.g, f); return [i, { w, f, ch: people[i], busy: false }]; }));
   const D = docks(state.queue.length);
   poles = state.queue.map((q, k) => {
     const g = new THREE.Group(), bar = mesh(poleParts(q.c)), mats = mesh(matParts(q.c), false), stand = mesh(standParts()); bar.position.set(0, .46, .2);
@@ -5195,8 +5851,8 @@ function build(i, taps = []) {
 // Put everyone exactly where the rules say they are
 function layout() {
   const spot = (ch, x, y, z, pose, face) => { ch.g.position.set(x, y, z); ch.pose = pose; ch.face = ch.g.rotation.y = face; ch.on = null; ch.sq = ch.hop = ch.shake = 0; ch.marching = false; ch.job = Promise.resolve(); };
-  for (const id in people) if (state.cells[id] !== '.') { const z = state.asleep.includes(+id); spot(people[id], cellX(+id), .06, cellZ(+id), z ? 'sleep' : 'idle', 0); if (naps[id]) people[id].nap(z); } else if (naps[id]) people[id].nap(false);
-  for (const l of links) l.on = l.mat.visible = state.cells[l.a.id] !== '.'; for (const i in naps) naps[i].m.visible = naps[i].z.visible = state.asleep.includes(+i);
+  for (const id in people) if (isIn(id)) { const z = state.asleep.includes(+id), h = homeOf(+id), b = buffs[id]; spot(people[id], h[0], b ? RIDE : .06, h[1], restPose(+id), b ? b.turn : 0); if (imps[id]) imps[id].busy = false; if (b) { b.on = b.mat.visible = true; b.face = b.g.rotation.y = b.turn; } if (naps[id]) people[id].nap(z); if (brollies[id]) { cover(+id, covered(+id)); } } else { if (buffs[id]) { const b = buffs[id]; b.on = b.mat.visible = false; b.face = b.g.rotation.y = Math.PI / 2; b.g.position.set(b.rest[0], 0, b.rest[1]); } if (naps[id]) people[id].nap(false); if (brollies[id]) cover(+id, false); }
+  for (const l of links) l.on = l.mat.visible = isIn(l.a.id); for (const i in naps) naps[i].m.visible = naps[i].z.visible = state.asleep.includes(+i);
   state.bench.forEach((b, k) => b && spot(people[b.id], seatX(k), .2, SEATZ, 'sit', 0));
   ready = {}; poles.forEach(p => {
     const place = state.open.indexOf(p.id), full = state.queue[p.id].who.length === SLOTS, open = place >= 0; p.here = state.queue[p.id].who.length; p.place = place; p.lift = 0; p.docked = full;
@@ -5208,7 +5864,7 @@ function layout() {
   house.position.y = 0; house.rotation.set(0, 0, 0); house.position.x = 0; ladder.visible = true; refreshFree();
 }
 let idle = 0;
-function refreshFree() { freeIds = mode === 'play' ? moves(state) : []; for (const id in people) people[id].free = freeIds.includes(+id); }
+function refreshFree() { freeIds = mode === 'play' ? moves(state) : []; for (const id in people) people[id].free = freeIds.includes(tileOf(state, +id)); }
 
 // ===== PLAYING =====
 async function walk(ch, pts, speed = 7) {
@@ -5217,24 +5873,40 @@ async function walk(ch, pts, speed = 7) {
     await tw(d / speed, k => { p.x = x0 + (x - x0) * k; p.z = z0 + (z - z0) * k; p.y = y0 * (1 - k) + (z > -.6 ? .06 : 0) * k; const s = k * d / .75 | 0; if (s !== steps) { steps = s; if (s) { Sound.fx('step'); if (s % 2) puff({ x: p.x, y: .06, z: p.z, vy: .4, s: .2, max: .4, c: '#F6DDB4' }); } } }, ease.lin); }
 }
 async function hopOut(ch) { const y = ch.g.position.y; await tw(.09, k => ch.sq = k, ease.out); await tw(.2, (e, k) => { ch.sq = (1 - k) * .6; ch.hop = Math.sin(k * Math.PI) * .42; }, ease.lin); ch.sq = ch.hop = 0; ch.g.position.y = y; }
+// Kalabaw: carries the rider to the gate, then plods off to wait beside the house
+async function rideOut(b, pts) {
+  const ch = b.ch, p = ch.g.position; Sound.fx('moo'); b.walk = true; b.mat.visible = false;
+  for (const [x, z] of pts) { const x0 = p.x, z0 = p.z, d = Math.hypot(x - x0, z - z0); if (d < .02) continue; ch.face = b.face = Math.atan2(x - x0, z - z0); let n = 0; await tw(d / 4.6, k => { p.x = x0 + (x - x0) * k; p.z = z0 + (z - z0) * k; const s = k * d / .6 | 0; if (s !== n) { n = s; Sound.fx('step'); dust(p.x, p.z, 1, .3); } }, ease.lin); }
+  b.on = false; const y0 = p.y; graze(b); await tw(.22, (e, k) => { p.y = y0 * (1 - k) + Math.sin(k * Math.PI) * .25; }, ease.lin);
+}
+async function graze(b) { const p = b.g.position; for (const [x, z] of [[-3.75, GATEZ - .1], [-3.75, POLEZ - .6], b.rest]) { const x0 = p.x, z0 = p.z, d = Math.hypot(x - x0, z - z0); b.face = Math.atan2(x - x0, z - z0); await tw(d / 4.2, k => { p.x = x0 + (x - x0) * k; p.z = z0 + (z - z0) * k; }, ease.lin); } b.face = Math.PI / 2; b.walk = false; }
 const gapTo = x => { const g = Math.max(-1.68, Math.min(1.68, (Math.round(x / 1.12 - .5) + .5) * 1.12)); return [g, SEATZ]; };
 
-function onTap(id) {
-  const ch = people[id], r = tap(state, id);
-  if (!r.ok) { Sound.fx('pop'); bubble(ch, T(r.why));
+function onTap(tile) { // tile = where the tapped neighbor stands
+  const id = idAt(state, tile), ch = people[id], turn = Math.min(tile, mateOf(state, tile) ?? tile), r = tap(state, tile);
+  if (!r.ok) { Sound.fx('pop'); bubble(ch, T(r.why === 'blocked' && covered(id) ? 'hid' : r.why === 'blocked' && buffs[id] && around(state, state.body[id]).some(n => reach(state).has(n)) ? 'head' : r.why)); if (buffs[id]) Sound.fx('moo');
     if (r.why === 'asleep') { Sound.fx('snore'); if (!ch.no) { ch.no = 1; tw(.5, (e, k) => { ch.sq = Math.sin(k * Math.PI) * .3; }, ease.lin).then(() => { ch.sq = 0; ch.no = 0; }); } return false; }
     if (!ch.no) { ch.no = 1; tw(.5, (e, k) => { ch.shake = Math.sin(k * Math.PI * 5) * .5 * (1 - k * .6); ch.sq = Math.sin(k * Math.PI) * .25; }, ease.lin).then(() => { ch.shake = ch.sq = 0; ch.no = 0; }); } return false; }
-  save.taps.push(id); keep(); Sound.fx('pop'); hud(); refreshFree();
+  const news = r.shown.filter(i => !save.peek.includes(i)); save.taps.push(turn); save.peek.push(...news); noHint(); keep(); Sound.fx('pop'); hud(); refreshFree();
   const path = r.path.map(i => [cellX(i), cellZ(i)]), team = r.ids.map(i => people[i]); path.push([gateX(), GATEZ]);
-  team.forEach((c, k) => { c.free = false; c.shake = 0; c.job = c.job.then(async () => { await hopOut(c); if (!k) links.forEach(l => { if (l.a === c || l.b === c) l.mat.visible = false; }); await walk(c, k ? path : path.slice(1)); links.forEach(l => { if (l.a === c || l.b === c) l.on = false; }); }); });
-  for (const i of r.woke) wait(.3).then(() => wake(i));
+  team.forEach((c, k) => { c.free = false; c.shake = 0; c.job = c.job.then(async () => { await hopOut(c); if (!k) links.forEach(l => { if (l.a === c || l.b === c) l.mat.visible = false; }); if (buffs[c.id]) await rideOut(buffs[c.id], path); else await walk(c, k ? path : path.slice(1)); links.forEach(l => { if (l.a === c || l.b === c) l.on = false; }); }); });
+  for (const s of r.steps) { const k = imps[s.id]; k.busy = true; k.ch.job = k.ch.job.then(() => wait(.16)).then(() => scamper(k, s.to)); }
+  for (const i of r.woke) wait(.3).then(() => wake(i)); for (const i of news) wait(.32).then(() => reveal(i));
   for (const e of r.ev) { if (e.t === 'full') { nextAfter[e.pole] = e.next; continue; } const who = people[e.id];
     if (e.t === 'bench') who.job = who.job.then(() => toSeat(who, e.seat));
     if (e.t === 'pole') who.job = who.job.then(() => toPole(who, poles[e.pole], e.place, e.slot, e.seat)); }
-  if (stuck(state)) { mode = 'stuck'; const s = state; Promise.all(team.map(c => c.job)).then(() => wait(.5)).then(() => { if (state === s) show('stuck'); }); }
+  if (stuck(state)) { mode = 'stuck'; failed(); const s = state; Promise.all(team.map(c => c.job)).then(() => wait(.5)).then(() => { if (state === s) show('stuck'); }); }
   return true;
 }
-async function wake(i) { const c = people[i], n = naps[i]; if (state.cells[i] === '.') { c.nap(false); n.m.visible = n.z.visible = false; return; } n.z.visible = n.m.visible = false; c.nap(false); c.pose = 'cheer'; Sound.fx('wake'); sparkle(c.g.position.x, 1.3, c.g.position.z, 8); await wait(.6); if (c.pose === 'cheer') c.pose = 'idle'; }
+// Makulit: one tile after every turn
+async function scamper(k, to) { const c = k.ch, p = c.g.position, x0 = p.x, z0 = p.z, x = cellX(to), z = cellZ(to); c.pose = 'run'; c.face = Math.atan2(x - x0, z - z0); Sound.fx('step');
+  await tw(.26, (e, q) => { p.x = x0 + (x - x0) * q; p.z = z0 + (z - z0) * q; c.hop = Math.sin(q * Math.PI) * .22; }, ease.lin); c.hop = 0; if (c.pose === 'run') c.pose = 'kid'; c.face = 0; Sound.fx('step'); k.busy = false; }
+// Nakapayong: once a color has been seen it stays seen, even after undo. Only a restart covers it again.
+const covered = i => state.hidden.includes(i) && !save.peek.includes(i);
+function cover(i, on) { const u = brollies[i]; people[i].cover(on); u.on = u.g.visible = u.mark.visible = on; u.g.scale.setScalar(1); u.up = u.spin = 0; }
+async function reveal(i) { const u = brollies[i], c = people[i]; u.on = false; u.mark.visible = false; c.cover(false); Sound.fx('wake'); sparkle(c.g.position.x, 1.35, c.g.position.z, 10); if (c.pose === 'payong') c.pose = 'cheer';
+  await tw(.5, (e, k) => { u.up = e * 1.1; u.spin = k * 7; u.g.scale.setScalar(Math.max(.001, k < .3 ? 1 + k * .5 : 1.15 * (1 - (k - .3) / .7))); }, ease.out); u.g.visible = false; if (c.pose === 'cheer' && isIn(i)) c.pose = 'idle'; }
+async function wake(i) { const c = people[i], n = naps[i]; if (!isIn(i)) { c.nap(false); n.m.visible = n.z.visible = false; return; } n.z.visible = n.m.visible = false; c.nap(false); c.pose = 'cheer'; Sound.fx('wake'); sparkle(c.g.position.x, 1.3, c.g.position.z, 8); await wait(.6); if (c.pose === 'cheer') c.pose = 'idle'; }
 async function toSeat(ch, k) {
   await walk(ch, [[seatX(k), SEATZ + .62]]); const p = ch.g.position, z0 = p.z; ch.pose = 'sit'; ch.face = 0;
   await tw(.24, (e, q) => { p.z = z0 + (SEATZ - z0) * q; p.y = q * .2 + Math.sin(q * Math.PI) * .4; }, ease.lin); Sound.fx('seat'); await tw(.16, (e, q) => ch.sq = Math.sin(q * Math.PI) * .5); ch.sq = 0;
@@ -5263,18 +5935,41 @@ async function openPole(p, place) {
   await tw(.32, k => { p.g.position.y = (1 - k) * 1.6; p.g.scale.setScalar(.5 + k * .5); }, ease.back); p.g.scale.setScalar(1); p.g.position.y = 0; Sound.fx('seat'); dust(placeX(place), POLEZ + .3, 4, .22); p.go();
 }
 function undo() {
-  if (!save.taps.length || mode === 'win') return; const last = save.taps[save.taps.length - 1], back = [last, state.mate[last]].filter(i => i !== undefined).map(id => [id, people[id].g.position.clone()]); hide('stuck');
-  tweens = []; Sound.fx('undo'); state = newState(level); save.taps.pop(); mode = 'play'; for (const t of save.taps) tap(state, t); layout(); hud(); keep();
+  if (!save.taps.length || mode === 'win') return; const was = {}; for (const id in people) was[id] = people[id].g.position.clone(); hide('stuck');
+  tweens = []; Sound.fx('undo'); state = newState(level); const last = save.taps.pop(); mode = 'play'; for (const t of save.taps) tap(state, t); layout(); const back = party(state, last).ids.map(t => idAt(state, t)).map(id => [id, was[id]]), left = hintBack - 1; noHint(); if (left >= 0) { hintBack = left; if (!left) giveHint(); } hud(); keep();
   for (const l of links) if (back.some(b => people[b[0]] === l.a)) { l.on = false; wait(.34).then(() => l.on = true); }
-  for (const [id, from] of back) { const ch = people[id], to = ch.g.position.clone(); ch.pose = 'cheer'; tw(.34, (e, k) => { ch.g.position.lerpVectors(from, to, e); ch.hop = Math.sin(k * Math.PI) * 1.1; }).then(() => { ch.pose = 'idle'; ch.hop = 0; dust(to.x, to.z, 4, .22); }); }
+  for (const [id, from] of back) { const ch = people[id], to = ch.g.position.clone(); ch.pose = 'cheer'; tw(.34, (e, k) => { ch.g.position.lerpVectors(from, to, e); ch.hop = Math.sin(k * Math.PI) * 1.1; }).then(() => { ch.pose = restPose(id); ch.hop = 0; dust(to.x, to.z, 4, .22); }); }
+  for (const i in imps) { const c = people[i], to = c.g.position.clone(); if (back.some(b => b[0] === +i) || !isIn(i) || to.distanceTo(was[i]) < .05) continue; c.pose = 'run'; tw(.3, e => c.g.position.lerpVectors(was[i], to, e)).then(() => { c.pose = 'kid'; }); }
 }
-const restart = () => { hide('stuck', 'won'); build(save.lv); aim('play', .5); };
+const restart = () => { if (mode === 'play' && save.taps.length > 4) failed(); hide('stuck', 'won'); build(save.lv); aim('play', .5); };
+
+// ===== HINT: free, as often as the player likes =====
+let hintId = null, hintBack = 0, hintPath = null, hintRun = 0; // who to tap, or how many steps to undo first
+function noHint() { hintId = null; hintBack = 0; hintRun++; $('hintB').classList.remove('busy'); }
+// After two failed tries at the same house the button glows until it is used. A try fails when the seats fill up, or on a restart after a few taps.
+let fails = { at: null, n: 0 };
+const boardKey = () => save.lv + '/' + (save.lv === DAY ? save.dayNo : '');
+function failed() { if (fails.at !== boardKey()) fails = { at: boardKey(), n: 0 }; fails.n++; }
+const onPath = n => hintPath && hintPath.length > n && save.taps.slice(0, n).every((t, k) => t === hintPath[k]);
+function giveHint() { hintBack = 0; hintId = hintPath[save.taps.length]; bubble(people[idAt(state, hintId)], T('me')); Sound.fx('seat'); hud(); }
+async function askHint() {
+  if (mode !== 'play' || won(state)) return; noHint(); fails.n = 0; $('hintB').classList.remove('glow'); const run = hintRun, n = save.taps.length; if (onPath(n)) return giveHint();
+  $('hintB').classList.add('busy');
+  for (let back = 0; back <= n; back++) { // from here if possible, otherwise from the latest step that can still be won
+    const s = newState(level); for (const t of save.taps.slice(0, n - back)) tap(s, t); const plan = planFrom(s, 30000); let r = plan.next(), t0 = performance.now();
+    while (!r.done) { if (performance.now() - t0 > 9) { await new Promise(f => setTimeout(f)); if (run !== hintRun) return; t0 = performance.now(); } r = plan.next(); }
+    if (!r.value || !r.value.length) continue;
+    hintPath = [...save.taps.slice(0, n - back), ...r.value]; $('hintB').classList.remove('busy'); if (!back) return giveHint();
+    hintBack = back; Sound.fx('seat'); return hud();
+  }
+  noHint();
+}
 
 // ===== THE LIFT =====
 const shoutEl = $('shout'), sayEl = $('say'), handEl = $('hand');
 function shout(txt, last) { shoutEl.textContent = txt; tw(last ? 1.1 : .6, (e, k) => { shoutEl.style.opacity = k < .75 ? 1 : (1 - k) * 4; shoutEl.style.transform = `scale(${.6 + .4 * ease.back(Math.min(1, k * 3.5))}) rotate(${last ? -4 : 0}deg)`; }, ease.lin); }
 async function win() {
-  mode = 'win'; hud(); refreshFree(); const first = !save.done.includes(save.lv); if (first) save.done.push(save.lv); save.taps = []; keep();
+  mode = 'win'; noHint(); fails.n = 0; hud(); refreshFree(); const day = save.lv === DAY, first = day ? save.daily.last !== save.dayNo : !save.done.includes(save.lv); if (first) { if (day) save.daily = { n: save.daily.n + 1, last: save.dayNo }; else save.done.push(save.lv); } save.taps = []; keep();
   const all = Object.values(people), H = house.position; aim('win', 1.3); ladder.visible = false; await wait(1.15);
   all.forEach(c => { c.pose = 'carry'; }); let last = 0;
   for (const [i, t] of [[0, .08], [1, .8], [2, 1.6]]) { if (t > last) await wait(t - last); shout(T('shout')[i]); tw(.45, (e, k) => { const b = Math.sin(k * Math.PI); all.forEach(c => c.sq = b * .7); H.y = -b * .03; poles.forEach(p => p.bar.position.y = .46 - b * .1); }, ease.lin); Sound.fx('creak'); last = t; }
@@ -5289,7 +5984,7 @@ async function win() {
   all.forEach(c => { c.marching = false; }); const y = H.y; await tw(.4, k => { H.y = y * (1 - k); house.rotation.z *= 1 - k; house.rotation.x *= 1 - k; poles.forEach(p => p.bar.position.y = .66 - .2 * k); });
   Sound.fx('thud'); for (let i = 0; i < 9; i++) dust(LOT - 2.4 + i * .6, HZ + 1.6, 3, .55); ladder.position.x = LOT; ladder.visible = true; fast = 1;
   all.forEach(c => { c.pose = 'cheer'; c.face = 0; }); owner.pose = 'cheer'; owner.face = 0; Sound.fx('win'); confetti(LOT, 4, HZ + 1, 60);
-  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonP').textContent = lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first ? '' : 'none'; $('wNext').textContent = T(lastLv ? 'first' : 'nextB'); show('won');
+  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonN').textContent = day ? '+1' : '+3'; $('wonP').textContent = day ? T(first ? 'dailyW' : 'dailyA') : lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first ? '' : 'none'; $('wNext').textContent = T(day ? 'on' : lastLv ? 'first' : 'nextB'); show('won');
 }
 
 // ===== CAMERA =====
@@ -5316,10 +6011,11 @@ function resize() { W = innerWidth; Hh = innerHeight; renderer.setSize(W, Hh, fa
 // ===== SCREENS =====
 const show = (...a) => a.forEach(i => $(i).classList.remove('off')), hide = (...a) => a.forEach(i => $(i).classList.add('off'));
 function hud() {
-  $('lvname').textContent = `${T('level')} ${save.lv + 1}`; $('lvowner').textContent = `${T('house')} ${level.owner}`;
+  const day = save.lv === DAY; $('lvname').textContent = day ? T('dailyH') : `${T('level')} ${save.lv + 1}`; $('lvowner').textContent = day ? dayName(save.dayNo) : `${T('house')} ${level.owner}`; for (const b of ['hDay', 'tDay']) $(b).classList.toggle('done', dailyDone());
   const q = state.queue.slice(state.next), shown = q.slice(0, 3); $('chips').innerHTML = shown.map(p => `<img alt="${p.c}" src="${COLORS[p.c].img}" style="border-color:${COLORS[p.c].hex};margin-top:3px">`).join(''); $('more').textContent = q.length > 3 ? `+${q.length - 3}` : '';
-  $('undoB').disabled = !save.taps.length; $('tip').firstElementChild.textContent = level.tip ? level.tip[save.lang] : '';
-  const on = mode === 'play' || mode === 'stuck'; for (const i of ['top', 'bot']) on ? show(i) : hide(i); on && q.length ? show('next') : hide('next'); on && level.tip && save.taps.length < (save.lv ? 2 : 3) ? show('tip') : hide('tip');
+  $('undoB').disabled = !save.taps.length; $('tip').firstElementChild.textContent = hintBack ? T('undoN')(hintBack) : level.tip ? level.tip[save.lang] : '';
+  $('hintB').classList.toggle('glow', mode === 'play' && fails.n > 1 && fails.at === boardKey());
+  const on = mode === 'play' || mode === 'stuck'; for (const i of ['top', 'bot']) on ? show(i) : hide(i); on && q.length ? show('next') : hide('next'); on && (hintBack || (level.tip && save.taps.length < (save.lv ? 2 : 3))) ? show('tip') : hide('tip');
 }
 function words() {
   document.documentElement.lang = save.lang === 'tl' ? 'fil' : 'en'; document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t)); $('menuB').setAttribute('aria-label', T('menuL'));
@@ -5329,21 +6025,27 @@ function words() {
 let sayTo = null, sayEnd = 0; function bubble(ch, t) { sayEl.textContent = t; sayTo = ch; sayEnd = clock + 1.1; }
 const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
 function meet(k) { $('meetPic').src = meetPic[k]; $('meetH').textContent = T(k)[0]; $('meetP').textContent = T(k)[1]; show('meet'); }
-const carryOn = () => { const d = save.done.includes(save.lv) && !save.taps.length, n = LEVELS.findIndex((l, i) => !save.done.includes(i)); play(d && n >= 0 ? n : save.lv, d ? [] : save.taps.slice()); };
+const carryOn = () => { if (save.lv === DAY) backHome(); const d = save.done.includes(save.lv) && !save.taps.length, n = LEVELS.findIndex((l, i) => !save.done.includes(i)); play(d && n >= 0 ? n : save.lv, d ? [] : save.taps.slice()); };
+function playDaily() { const n = dayNow(); if (save.lv === DAY && save.dayNo === n) return play(DAY, save.taps.slice()); // today's puzzle, half done
+  if (save.lv !== DAY) save.home = { lv: save.lv, taps: save.taps.slice(), peek: save.peek.slice() }; save.dayNo = n; play(DAY); }
+// Introduce each new kind of neighbor once, the first time they show up
+const strangers = () => Object.keys(TWIST_CARD).filter(k => level[k]?.length).map(k => TWIST_CARD[k]).filter(k => !save.met.includes(k));
+let meeting = null; function meetNext() { meeting = strangers()[0]; meeting ? meet(meeting) : hide('meet'); }
 function play(i, taps) { if (mode === 'barrio') { Town.leave(); shot = 'play'; } hide('home', 'won', 'stuck', 'menu', 'meet'); build(i, taps); aim('play', 1.1); words(); if (won(state)) return void win(); if (stuck(state)) { mode = 'stuck'; show('stuck'); }
-  if (level.twist && !save.met.includes(level.twist)) meet(level.twist); }
+  meetNext(); }
 function goHome() { build(save.lv, save.taps.slice()); if (won(state)) { const t = save.taps.slice(); build(save.lv); save.taps = t; keep(); } mode = 'home'; hud(); refreshFree(); words(); }
 
 const click = (id, fn) => $(id).addEventListener('click', () => { Sound.start(); Sound.fx('click'); fn(); });
-click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'wTown', 'mTown']) click(b, () => Town.enter()); click('meetX', () => { hide('meet'); if (!save.met.includes(level.twist)) save.met.push(level.twist); keep(); }); click('tMenu', () => { words(); show('menu'); });
-$('tray').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { Sound.start(); Town.tapBuild(b.dataset.b); } }); click('undoB', undo); click('sUndo', undo); click('againB', restart); click('sAgain', restart); click('wNext', () => play((save.lv + 1) % LEVELS.length));
-click('menuB', () => { words(); show('menu'); }); click('menuX', () => hide('menu'));
+click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'wTown', 'mTown']) click(b, () => Town.enter()); click('meetX', () => { if (meeting) save.met.push(meeting); keep(); meetNext(); }); for (const b of ['hDay', 'tDay']) click(b, playDaily); click('tMenu', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); });
+$('tray').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { Sound.start(); Town.tapBuild(b.dataset.b); } }); click('undoB', undo); click('hintB', askHint); click('sUndo', undo); click('againB', restart); click('sAgain', restart); click('wNext', () => save.lv === DAY ? carryOn() : play((save.lv + 1) % LEVELS.length));
+click('menuB', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); }); click('menuX', () => hide('menu'));
 click('swMusic', () => { save.music = !save.music; Sound.set('music', save.music); keep(); words(); }); click('swSfx', () => { save.sfx = !save.sfx; Sound.set('sfx', save.sfx); keep(); words(); }); click('swLang', () => { save.lang = save.lang === 'tl' ? 'en' : 'tl'; keep(); words(); });
 $('menu').addEventListener('click', e => { if (e.target.id === 'menu') hide('menu'); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; Sound.start(); Sound.fx('click'); play(+b.dataset.lv); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; Sound.start(); Sound.fx('click'); if (save.lv === DAY) backHome(); play(+b.dataset.lv); });
 function pick(px, py) { // nearest neighbor to the finger, so small screens stay easy
   let best = null, bd = 1e9; const unit = (() => { V.set(0, .5, 1).project(cam); const a = V.x; V.set(1, .5, 1).project(cam); return Math.abs(V.x - a) * W / 2; })();
-  for (const id in people) if (state.cells[id] !== '.') { V.copy(people[id].g.position); V.y += .55; V.project(cam); const d = Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py); if (d < bd) { bd = d; best = +id; } }
+  for (const id in people) if (isIn(id)) { V.copy(people[id].g.position); V.y += .55; V.project(cam); let d = Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py);
+    if (buffs[id]) for (const t of [+id, state.body[id]]) { V.set(cellX(t), .5, cellZ(t)).project(cam); d = Math.min(d, Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py)); } if (d < bd) { bd = d; best = tileOf(state, +id); } }
   return bd < unit * .72 ? best : null;
 }
 canvas.addEventListener('pointerdown', e => { if (!e.isPrimary) return; if (mode === 'barrio') return Town.down(e); if (mode === 'win') { if (marchX > 0) fast = 2.6; return; } if (mode !== 'play') return; const id = pick(e.clientX, e.clientY); if (id !== null) onTap(id); });
@@ -5362,9 +6064,14 @@ function step(dt) {
   poseChibi(owner, clock, dt);
   for (const l of links) { const a = l.a.g.position, b = l.b.g.position, dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), v = l.on && d < 1.6; l.arm.visible = l.heart.visible = v; if (!v) continue; const x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, h = (l.a.hop + l.b.hop) / 2; l.arm.position.set(x, .34 + h, z + (Math.abs(dx) > .5 ? .1 : 0)); l.arm.rotation.y = -Math.atan2(dz, dx); l.arm.scale.x = Math.max(.2, d - .42); l.heart.position.set(x + (Math.abs(dz) > .5 ? .47 : 0), (Math.abs(dz) > .5 ? .95 : 1.5) + h + Math.sin(clock * 3 + x) * .05, z); l.heart.rotation.set(-.6, Math.sin(clock * 1.5 + x) * .3, 0); }
   for (const i in naps) { const z = naps[i].z; if (z.visible) { const k = (clock * .45 + i * .37) % 1; z.position.set(cellX(i) + .3 + Math.sin(k * 6) * .04, 1.35 + k * .35, cellZ(i)); z.scale.setScalar(.62 + k * .18); z.material.opacity = Math.min(1, k * 6, (1 - k) * 4 + .25); } }
+  for (const i in brollies) { const u = brollies[i]; if (!u.g.visible) continue; const c = people[i]; u.g.position.set(c.g.position.x, .06 + (u.up || 0), c.g.position.z); u.g.rotation.set(0, u.spin || 0, Math.sin(clock * 1.6 + c.ph) * .03 + c.rig.rotation.z); u.g.rotation.y += c.shake * .6; u.mark.position.set(cellX(+i) + .06, 1.62 + Math.sin(clock * 2.6 + i * 1.3) * .05, cellZ(+i) + .1); }
+  for (const i in imps) { const k = imps[i], c = k.ch, p = c.g.position, me = state.kids.find(q => q.id === +i), on = mode !== 'win' && (c.pose === 'kid' || c.pose === 'run'); k.w.g.visible = on; k.f.visible = !!me && me.to >= 0 && !k.busy && mode !== 'win';
+    if (on) { k.w.g.position.set(p.x - .5, p.y + 1.2 + c.rig.position.y, p.z + .12); k.w.top.rotation.z += dt * (c.pose === 'run' ? 22 : 7); }
+    if (k.f.visible) { const q = 1.4 + Math.sin(clock * 5) * .09; k.f.position.set(cellX(me.to), 0, cellZ(me.to)); k.f.rotation.y = Math.atan2(cellX(me.to) - cellX(me.at), cellZ(me.to) - cellZ(me.at)); k.f.scale.set(q, 1, q); } }
+  for (const i in buffs) { const b = buffs[i], g = b.g, w = b.walk || mode === 'win' && marchX > 0 && marchX < LOT; if (b.on) g.position.set(b.ch.g.position.x, 0, b.ch.g.position.z); else if (mode === 'win' && !b.walk) g.position.x = b.rest[0] + marchX; g.position.y = w ? Math.abs(Math.sin(clock * 9 + b.k)) * .06 : 0; g.rotation.z = w ? Math.sin(clock * 9 + b.k) * .04 : 0; if (b.on && !b.walk) { g.position.y = b.ch.hop * .5; g.rotation.z = b.ch.shake * .15; } const d = Math.atan2(Math.sin(b.face - g.rotation.y), Math.cos(b.face - g.rotation.y)); g.rotation.y += d * (1 - Math.exp(-dt * 11)); g.scale.y = .92 * (1 + Math.sin(clock * 2 + b.k) * .012 - b.ch.sq * (b.on ? .15 : 0)); }
   for (const p of poles) { p.bar.position.x = marchOf(p); p.hats.forEach((m, i) => { m.position.y = .82 + Math.sin(clock * 3 + i) * .05; m.rotation.y = Math.sin(clock * 1.4 + i) * .3; }); }
   freeIds.forEach((id, i) => { O.position.set(cellX(id), .078, cellZ(id)); O.rotation.set(0, 0, 0); const s = 1 + Math.sin(clock * 4) * .05; O.scale.set(s, 1, s); O.updateMatrix(); rings.setMatrixAt(i, O.matrix); }); rings.count = freeIds.length; rings.instanceMatrix.needsUpdate = true;
-  const hint = mode === 'play' && save.lv === 0 && save.taps.length < 2 && shotT >= 1 ? freeIds.find(i => openPoleFor(state, state.cells[i]) >= 0) : undefined; handEl.style.opacity = hint === undefined ? 0 : 1; if (hint !== undefined) { V.set(cellX(hint), .45, cellZ(hint)).project(cam); const q = Math.max(0, Math.sin(clock * 4.5)); handEl.style.transform = `translate(${(V.x + 1) / 2 * W - 14 + q * 9}px,${(1 - V.y) / 2 * Hh - 4 + q * 12}px) scale(${1 + q * .12})`; }
+  const hint = mode !== 'play' || hintBack ? undefined : hintId !== null ? hintId : save.lv === 0 && save.taps.length < 2 && shotT >= 1 ? freeIds.find(i => openPoleFor(state, state.cells[i]) >= 0) : undefined; const toUndo = mode === 'play' && hintBack > 0; handEl.style.opacity = hint === undefined && !toUndo ? 0 : 1; if (toUndo) { const r = $('undoB').getBoundingClientRect(), q = Math.max(0, Math.sin(clock * 4.5)); handEl.style.transform = `translate(${r.left + r.width * .62 + q * 5}px,${r.top + r.height * .45 + q * 6}px) scale(${1 + q * .12})`; } if (hint !== undefined) { const h = homeOf(idAt(state, hint)); V.set(h[0], .45, h[1]).project(cam); const q = Math.max(0, Math.sin(clock * 4.5)); handEl.style.transform = `translate(${(V.x + 1) / 2 * W - 14 + q * 9}px,${(1 - V.y) / 2 * Hh - 4 + q * 12}px) scale(${1 + q * .12})`; }
   for (const c of chickens) { if (mode === 'win' && !c.run && marchX > c.x - 4.2) { c.run = .001; Sound.fx('cluck'); }
     if (c.run) { c.run += dt; const s = Math.sign(c.z), r = c.run; c.g.position.set(c.x + r * 1.6, Math.abs(Math.sin(r * 16)) * .28, HZ + c.z + s * Math.min(r * 3.2, 4)); c.g.rotation.set(0, s > 0 ? .5 : 2.6, Math.sin(r * 22) * .25); }
     else { const pk = Math.max(0, Math.sin(clock * 1.7 + c.i * 2)); c.g.position.set(c.x, 0, HZ + c.z); c.g.rotation.set(pk * .5, c.i * 1.9 + Math.sin(clock * .5 + c.i) * .4, 0); } }
