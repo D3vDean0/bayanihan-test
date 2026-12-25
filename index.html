@@ -184,14 +184,14 @@ footer h2{margin-bottom:22px}
 <section class="band" id="android"><div class="in app">
  <img src="img/app-icon.png" alt="Bayanihan app icon: a smiling neighbor in a yellow salakot">
  <div><h2 data-en="Get the Android app">I-install sa Android</h2>
- <p class="lead" id="appLead"></p>
+ <p class="lead" data-en="First test build. Download the file, then follow these steps.">Unang test build ito. I-download ang file, tapos sundin ang mga hakbang.</p>
  <ol class="get">
-  <li><span data-en="Send your Google Play Gmail to the person who gave you this link. They will add you as a tester.">Ipadala ang Gmail mo sa Google Play sa nagbigay sa ’yo ng link. Idadagdag ka nila bilang tester.</span></li>
-  <li><span data-en="Open Google Play from this page and tap to accept the invite.">Buksan ang Google Play mula rito at tanggapin ang imbitasyon.</span></li>
-  <li><span data-en="Install Bayanihan. New versions arrive as normal updates.">I-install ang Bayanihan. Darating ang mga bagong version bilang karaniwang update.</span></li>
+  <li><span data-en="Tap the button below. If Chrome warns you about the file, choose to download it anyway.">Pindutin ang button sa ibaba. Kung magbabala ang Chrome tungkol sa file, piliin pa ring i-download.</span></li>
+  <li><span data-en="Open the file. If your phone asks, allow installs from your browser, then go back.">Buksan ang file. Kung magtanong ang phone, payagan ang pag-install mula sa browser, tapos bumalik.</span></li>
+  <li><span data-en="Tap Install, then open Bayanihan Test.">Pindutin ang Install, tapos buksan ang Bayanihan Test.</span></li>
  </ol>
- <a class="btn" id="appGo" hidden data-en="Open Google Play">Buksan sa Google Play</a>
- <p class="hint" data-en="Use the same Gmail on your phone, on Android 8 or newer. The app asks for no permissions and works offline. Its progress is separate from the game on this page.">Dapat ito rin ang Gmail sa phone mo, at Android 8 pataas. Walang hinihinging permission ang app at gumagana ito kahit offline. Hiwalay ang progress nito sa larong nasa page na ito.</p></div>
+ <a class="btn" href="bayanihan-test.apk" download data-en="Download for Android (1 MB)">I-download sa Android (1 MB)</a>
+ <p class="hint" data-en="For Android 8 or newer. On iPhone, play on this page instead. The app asks for no permissions and works offline. Its progress is separate from the game on this page. If it shows a blank screen, tell us which phone you use.">Para sa Android 8 pataas. Kung iPhone ang gamit mo, dito na lang sa page maglaro. Walang hinihinging permission ang app at gumagana ito kahit offline. Hiwalay ang progress nito sa larong nasa page na ito. Kung blangko ang screen, sabihin sa amin kung anong phone ang gamit mo.</p></div>
 </div></section>
 
 <section class="band" id="feedback"><div class="in">
@@ -208,7 +208,7 @@ footer h2{margin-bottom:22px}
   <fieldset><legend data-en="Would you play it again?">Lalaruin mo ba ulit?</legend><div class="opts" id="o-again"></div></fieldset>
   <div><label class="q" for="more" data-en="What confused you, or what would you change?">Ano ang nakalito, o ano ang babaguhin mo?</label><textarea id="more" maxlength="1500"></textarea></div>
   <div><label class="q" for="phone" data-en="What phone do you use?">Ano ang phone mo?</label><input type="text" id="phone" maxlength="80"></div>
-  <fieldset><legend data-en="Want to test the Android app?">Gusto mo bang i-test ang Android app?</legend><div class="opts" id="o-play"></div>
+  <fieldset><legend data-en="Want to join the Google Play test later?">Gusto mo bang sumali sa Google Play test pagdating nito?</legend><div class="opts" id="o-play"></div>
    <p class="hint" data-en="You need an Android phone and the Gmail you use on Google Play.">Kailangan ng Android phone at ang Gmail na gamit mo sa Google Play.</p>
    <div id="mailBox" hidden style="margin-top:14px"><label class="q" for="mail" data-en="Gmail you use on Google Play">Gmail na gamit mo sa Google Play</label><input type="email" id="mail" maxlength="120"><p class="hint" data-en="This only goes into the message you send. This page does not send it anywhere.">Sa mensahe mo lang ito mapupunta. Hindi ito ipinapadala ng page na ito.</p></div></fieldset>
  </form>
@@ -244,12 +244,6 @@ const FIELDS = ['reached', 'hard', 'more', 'phone', 'mail'];
 const f = Object.assign({ lang: 'tl' }, read(KEY), window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => f);
 
-// The "Copy link" address from Play Console > Internal testing > Testers. While empty, the page says the app is coming.
-const PLAY_LINK = '';
-const APP = PLAY_LINK ? { tl: 'Handa na ang test app! Tatlong hakbang lang.', en: 'The test app is ready! It takes three steps.' }
-  : { tl: 'Malapit na ito sa Google Play. Ganito ang pagsali, at puwede mo nang gawin ang unang hakbang.', en: 'It is coming soon to Google Play. This is how to join, and you can do the first step now.' };
-if (PLAY_LINK) { $('appGo').href = PLAY_LINK; $('appGo').hidden = false; }
-
 // Choices: [saved value, Taglish, English]
 const OPTS = {
   run: [['smooth', 'Oo, smooth', 'Yes, smooth'], ['some', 'May konting lag', 'A little lag'], ['slow', 'Mabagal', 'Slow']],
@@ -261,7 +255,7 @@ const SAY = {
   tl: { pick: 'Pumili', none: 'Wala naman', copied: 'Nakopya na! I-paste at i-send mo na.', hold: 'Hindi makopya. Pindutin nang matagal ang mensahe para kopyahin.', empty: 'Sagutin muna ang kahit isang tanong.', blank: 'Lalabas dito ang mga sagot mo.' },
   en: { pick: 'Choose', none: 'None did', copied: 'Copied! Now paste and send it.', hold: 'Could not copy. Press and hold the message to copy it.', empty: 'Please answer at least one question first.', blank: 'Your answers will show here.' },
 };
-const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Android test'], ['mail', 'Google Play Gmail']];
+const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Google Play test'], ['mail', 'Google Play Gmail']];
 
 const texts = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
 
@@ -278,7 +272,6 @@ function words() {
   document.documentElement.lang = en ? 'en' : 'fil';
   for (const [e, tl, eng] of texts) e.textContent = en ? eng : tl;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === f.lang));
-  $('appLead').textContent = APP[f.lang];
   const nums = from => Array.from({ length: LEVELS + 1 - from }, (_, i) => `<option>${i + from}</option>`).join('');
   $('reached').innerHTML = `<option value="">${s.pick}</option>` + nums(0);
   $('hard').innerHTML = `<option value="">${s.pick}</option><option value="none">${s.none}</option>` + nums(1);
