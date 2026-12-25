@@ -61,6 +61,12 @@ body.telling .ui,body.telling #next,body.telling #town,body.telling #home,body.t
 #hTown.new::after{content:'!';position:absolute;right:-4px;top:-8px;width:26px;height:26px;line-height:28px;border-radius:50%;background:var(--mango);color:var(--ink);font-size:18px;text-shadow:none;box-shadow:0 2px 0 #D08405}
 @media(max-height:640px){#kapPic{width:150px}#kapRows button{height:44px}#kapS h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){#talkN{animation:none}}
+/* the daily bonus and the rest card */
+.bonus{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFE0E4;border-radius:18px;padding:6px 14px 4px;text-align:left;font-size:15px;line-height:1.2}.bonus.off{display:none}.bonus b{display:block;font-weight:800;font-size:17px}.bonus i{display:flex;gap:3px;flex:none}.bonus svg{width:26px;height:26px}.bonus path{fill:#FFF8EA;stroke:#F0637C;stroke-width:2}.bonus .got path{fill:#F0637C}.bonus .now{animation:got .7s .45s cubic-bezier(.3,1.8,.5,1) backwards}@keyframes got{0%{transform:scale(.2)}60%{transform:scale(1.35)}}
+#homeB{margin-top:14px}#wonB{margin-bottom:14px}
+#rest:not(.off){pointer-events:auto}#restPic{display:block;width:100%;max-width:300px;margin:0 auto 10px;border-radius:24px;background:#FFE3AE;aspect-ratio:7/5;object-fit:cover}#rest h2{font-size:27px;text-wrap:balance}#rest small{font-size:16px;color:#8A5A3C}
+@media(max-height:560px){#restPic{max-width:190px}}
+@media(prefers-reduced-motion:reduce){.bonus .now{animation:none}}
 /* chunky buttons: capiz-window lattice on top, banig weave on the big one */
 .btn{position:relative;min-height:54px;min-width:54px;border-radius:20px;padding:6px 20px 4px;font-weight:800;font-size:19px;color:#fff;background-color:var(--c,var(--leaf));box-shadow:0 5px 0 var(--d,#3F7F53),0 9px 14px #7a452033;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,box-shadow .08s;
  background-image:linear-gradient(#ffffff40,#ffffff00 45%),repeating-linear-gradient(45deg,#ffffff1f 0 2px,transparent 2px 11px),repeating-linear-gradient(-45deg,#ffffff1f 0 2px,transparent 2px 11px);text-shadow:0 1px 2px #0000002e}
@@ -115,15 +121,16 @@ h1+p{background:var(--cream);border-radius:16px;padding:5px 16px 3px;margin:12px
  <button class="btn clay" id="againB"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900"/><path d="M20.500 2.500v5h-5"/></svg><span data-t="restart"></span></button>
 </div>
 <div id="say" aria-live="polite"></div><div id="shout"></div><svg id="hand" viewBox="0 0 48 60" aria-hidden="true"><path d="M14 4c4 0 5 3 5 6v15c0-4 8-4 8 0v2c0-4 8-4 8 0v3c0-4 8-3 8 1v11c0 9-6 15-15 15-8 0-12-4-15-10L5 35c-2-4 3-7 6-4V10c0-3 0-6 3-6z" fill="#fff" stroke="#4A2C20" stroke-width="3.400" stroke-linejoin="round"/></svg>
-<div class="sheet" id="home"><div><header><h1>Bayanihan</h1><p data-t="sub"></p></header><div class="card"><button class="btn mango" id="play" data-t="play"></button><div class="row" style="margin-top:14px"><button class="btn sky" id="hTown" data-t="barrio"></button><button class="btn clay day" id="hDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div></div>
+<div class="sheet" id="home"><div><header><h1>Bayanihan</h1><p data-t="sub"></p></header><div class="card"><button class="btn mango" id="play" data-t="play"></button><div class="row" style="margin-top:14px"><button class="btn sky" id="hTown" data-t="barrio"></button><button class="btn clay day" id="hDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div><div class="bonus" id="homeB" role="img"></div></div></div></div>
 <div class="off" id="town"><header><button class="pill hp" id="kapB"><img alt=""><span data-t="kap"></span></button><div class="pill hp"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg><b id="hearts" style="font-size:22px"></b></div><div class="pill hp" id="parolP"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><b id="parols" style="font-size:22px"></b></div><button class="btn round sky" id="tMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><button class="off" id="askB"><img alt=""><span></span></button></header><div id="tray"><div class="bs"></div><div class="row" style="flex-wrap:nowrap"><button class="btn mango" id="tPlay" data-t="play"></button><button class="btn clay day" id="tDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div>
 <div id="flash"></div>
 <div class="off" id="talk"><div class="card"><div class="tk"><img alt=""><div aria-live="polite"><b></b><p></p></div></div><div class="row" id="askR"><button class="btn sky" id="askNo" data-t="askNo"></button><button class="btn mango" id="askGo" data-t="askGo"></button></div><i id="talkN" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 8 7 8 7-8z" fill="#D9694A" stroke="#D9694A" stroke-width="3" stroke-linejoin="round"/></svg></i></div></div>
 <div class="off" id="story"><button class="btn sky" id="stSkip" data-t="skip"></button><div class="card"><small id="stH"></small><p id="stP" aria-live="polite"></p><div id="stD"></div></div></div>
 <div class="sheet off" id="kapS"><div class="card"><h2 data-t="kapH"></h2><p data-t="kapP"></p><img id="kapPic" alt=""><div id="kapRows"></div><button class="btn mango" id="kapOk" data-t="kapOk" style="width:100%"></button></div></div>
 <div class="sheet off" id="meet"><div class="card"><small data-t="newF"></small><h2 id="meetH"></h2><img id="meetPic" alt=""><p id="meetP"></p><button class="btn mango" id="meetX" data-t="ok" style="width:100%"></button></div></div>
+<div class="sheet off" id="rest"><div class="card"><img id="restPic" alt=""><small id="restWho"></small><h2 data-t="restH"></h2><p data-t="restP"></p><div class="row"><button class="btn sky" id="restHome" data-t="restHome"></button><button class="btn mango" id="restGo" data-t="restGo"></button></div></div></div>
 <div class="sheet off" id="stuck"><div class="card"><h2 data-t="stuckH"></h2><p data-t="stuckP"></p><div class="row"><button class="btn" id="sUndo" data-t="undo"></button><button class="btn clay" id="sAgain" data-t="restart"></button></div></div></div>
-<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><p class="off" id="wonK"><img alt=""><span></span></p><div class="ht" id="wonH3"><span id="wonN">+3</span> <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
+<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><p class="off" id="wonK"><img alt=""><span></span></p><div class="ht" id="wonH3"><span id="wonN">+3</span> <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="bonus off" id="wonB" role="img"></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
 <div class="sheet off" id="menu"><div class="card"><h2 data-t="menu"></h2><p data-t="pick"></p><div class="lv"></div>
  <button class="sw" role="switch" id="swMusic"><span data-t="music"></span><i></i></button><div class="sw" id="tunes"><span data-t="tuneL"></span><b><button data-tune="0">1</button><button data-tune="1">2</button><button data-tune="2">3</button></b></div><button class="sw" role="switch" id="swSfx"><span data-t="sfx"></span><i></i></button><button class="sw" role="switch" id="swLang"><span>English</span><i></i></button>
  <div class="row" style="margin-top:14px"><button class="btn sky" id="mTown" data-t="barrio"></button><button class="btn mango" id="menuX" data-t="back"></button></div><button class="small" id="mPolicy" data-t="policy"></button></div></div>
@@ -5111,7 +5118,7 @@ function chibiGeo(c, v, lola, nap, cover, look) { // cover = Nakapayong: plain s
 }
 function makeChibi(c, v, lola, look) {
   const geo = chibiGeo(c, v, lola, false, false, look), g = new THREE.Group(), rig = new THREE.Group(), M = q => { const m = new THREE.Mesh(q, toyMat); m.castShadow = true; m.receiveShadow = true; rig.add(m); return m; };
-  const ch = { g, rig, body: M(geo.body), aL: M(geo.arm), aR: M(geo.arm), lL: M(geo.leg), lR: M(geo.leg), pose: 'idle', ph: rnd() * 9, sq: 0, shake: 0, hop: 0, face: 0, c, cover: v => { const q = v ? chibiGeo(PLAIN, ch.v, lola, false, true) : geo; ch.body.geometry = q.body; ch.aL.geometry = ch.aR.geometry = q.arm; }, nap: v => { ch.body.geometry = v ? chibiGeo(c, ch.v, lola, true).body : geo.body; }, v };
+  const ch = { g, rig, body: M(geo.body), aL: M(geo.arm), aR: M(geo.arm), lL: M(geo.leg), lR: M(geo.leg), pose: 'idle', ph: rnd() * 9, sq: 0, shake: 0, hop: 0, face: 0, c, cover: v => { const q = v ? chibiGeo(PLAIN, ch.v, lola, false, true) : geo; ch.body.geometry = q.body; ch.aL.geometry = ch.aR.geometry = q.arm; }, nap: v => { ch.body.geometry = v ? chibiGeo(c, ch.v, lola, true, false, look).body : geo.body; }, v };
   ch.aL.position.set(.2, .43, 0); ch.aR.position.set(-.2, .43, 0); ch.lL.position.set(.095, .2, 0); ch.lR.position.set(-.095, .2, 0);
   g.add(rig); return ch;
 }
@@ -6089,11 +6096,44 @@ const Story = (() => {
   return { sc, play, tick, due, after, begin, wire, get on() { return on; }, get id() { return queue[i]?.line[0]; }, get sky() { return sky0; }, PICS };
 })();
 
+// ===== REST: a small bonus for the first houses of each day, and a gentle nudge after a long play. Neither ever blocks anyone. =====
+const RTXT = {
+  tl: { bonus: 'Pahinga bonus', bonusP: '+1 puso sa unang 3 bahay', bonusAll: 'Kumpleto na! Bukas ulit.', bonusA: n => `Pahinga bonus, ${n} sa 3 ngayong araw`, restH: 'Pahinga muna tayo, Kap!', restP: 'Bukas ulit? Naka-save ang laro mo.', restGo: 'Tuloy pa!', restHome: 'Pahinga na' },
+  en: { bonus: 'Daily bonus', bonusP: '+1 heart for your first 3 houses', bonusAll: 'All done! More tomorrow.', bonusA: n => `Daily bonus, ${n} of 3 today`, restH: 'Let’s take a rest, Kap!', restP: 'See you tomorrow? Your game is saved.', restGo: 'Go on', restHome: 'Rest now' },
+};
+const BONUS = 3; // houses a day that give one extra heart each: new ones, replays and the daily puzzle all count
+
+const Rest = (() => {
+  const LIMIT = 30 * 60, GAP = 10 * 60, IDLE = 60; // seconds: play before the nudge, a break that starts the count again, and no touch for this long is not playing
+  const now = () => (window.__now ?? Date.now()) / 1000, pics = {}; let touched = -1e12, go = null;
+  addEventListener('pointerdown', () => { touched = now(); }, true);
+  function tick() { // `save.played`: s = seconds played since the last break, at = the last moment of play
+    const t = now(), p = save.played; if (t - p.at > GAP || t < p.at - IDLE) { p.s = 0; p.at = t; return; }
+    if (t - touched > IDLE) return; p.s += Math.max(0, Math.min(1, t - p.at)); p.at = t;
+  }
+  function picture(id) { // the Kapitan naps while today's neighbor keeps watch
+    return pics[JSON.stringify(lookOf()) + id] ||= (() => { const [, c, v, lola] = HOSTS[id], k = makeKap(), h = makeChibi(c, v, lola), m = napMat(), z = zzz();
+      k.pose = 'sleep'; k.nap(true); poseChibi(k, 1, 9); h.pose = 'cheer'; poseChibi(h, 1, 9); k.g.position.x = m.position.x = -.55; h.g.position.x = .62; z.position.set(.02, 1.4, .2); z.scale.setScalar(.6); return snap(420, 300, 3.7, .64, k.g, h.g, m, z); })();
+  }
+  // Called between houses only, never in the middle of a puzzle. Whatever the player was opening waits in `go`.
+  function gate(fn) {
+    tick(); if (save.played.s < LIMIT) return fn();
+    go = fn; const id = today().ask; $('restPic').src = picture(id); $('restWho').textContent = HOSTS[id][0]; hide('won', 'stuck', 'menu', 'home'); show('rest');
+  }
+  function close() { save.played.s = 0; keep(); hide('rest'); const f = go; go = null; return f; }
+  const wire = () => { click('restGo', () => close()?.()); click('restHome', () => { close(); toHome(); }); };
+
+  // One extra heart for each of the first houses of the day. Returns how many were given today, or 0 for none this time.
+  function bonus() { const d = today(), n = d.bonus || 0; if (n >= BONUS) return 0; save.extra++; return d.bonus = n + 1; }
+  function strips(fresh) { const n = today().bonus || 0; document.querySelectorAll('.bonus').forEach(e => { e.setAttribute('aria-label', T('bonusA')(n)); e.innerHTML = `<span><b>${T('bonus')}</b>${T(n < BONUS ? 'bonusP' : 'bonusAll')}</span><i>${Array.from({ length: BONUS }, (x, k) => HEART.replace('<svg', `<svg class="${k < n ? k === n - 1 && fresh ? 'got now' : 'got' : ''}"`)).join('')}</i>`; }); }
+  return { tick, gate, wire, bonus, strips };
+})();
+
 // The privacy policy, readable offline inside the game. Keep it in step with the public page linked from Google Play.
 const POLICY = {
   en: `<p><b>Bayanihan: Bahay Kubo Puzzle</b><br>Developer: D3vDean0</p>
 <p>The game does not collect, send or share any personal information. This applies to players of every age, including children.</p>
-<h3>What stays on your device</h3><p>The game saves your progress (levels, hearts, barrio buildings, daily puzzles and requests, story chapters, how your Kapitan looks and your current puzzle) and your settings (language, music and sounds) on your device. The game never sends this to us, and we cannot see it.</p>
+<h3>What stays on your device</h3><p>The game saves your progress (levels, hearts, barrio buildings, daily puzzles, requests and bonus, story chapters, how your Kapitan looks and your current puzzle), your recent play time (only for the rest reminder) and your settings (language, music and sounds) on your device. The game never sends this to us, and we cannot see it.</p>
 <p>If you have turned on Android backup, your device may include your saved progress in the backup linked to your own Google Account. Google handles that backup under its own privacy policy. You can turn it off in your device settings.</p>
 <h3>What the game does not use</h3><p>It has no ads, analytics, accounts, chat or in-app purchases. It asks for no device permissions, including internet access, location, camera, microphone and contacts.</p>
 <h3>Sharing and security</h3><p>We receive no player data, so we have none to share or sell. Your saved progress is kept in the app’s private storage on your device.</p>
@@ -6102,7 +6142,7 @@ const POLICY = {
 <h3>Contact</h3><p>deveapp.support@gmail.com</p>`,
   tl: `<p><b>Bayanihan: Bahay Kubo Puzzle</b><br>Developer: D3vDean0</p>
 <p>Hindi nangongolekta, nagpapadala o nagbabahagi ng anumang personal na impormasyon ang larong ito. Para ito sa mga manlalaro sa lahat ng edad, pati mga bata.</p>
-<h3>Ano ang naiiwan sa device mo</h3><p>Sine-save ng laro sa device mo ang progress mo (levels, puso, mga gusali sa barrio, daily puzzles at pakiusap, mga kabanata ng kuwento, itsura ng Kapitan mo at ang kasalukuyang puzzle) at ang settings mo (wika, musika at mga tunog). Hindi ito ipinapadala sa amin, at hindi namin ito nakikita.</p>
+<h3>Ano ang naiiwan sa device mo</h3><p>Sine-save ng laro sa device mo ang progress mo (levels, puso, mga gusali sa barrio, daily puzzles, pakiusap at bonus, mga kabanata ng kuwento, itsura ng Kapitan mo at ang kasalukuyang puzzle), ang tagal ng paglalaro mo kamakailan (para lang sa paalalang magpahinga) at ang settings mo (wika, musika at mga tunog). Hindi ito ipinapadala sa amin, at hindi namin ito nakikita.</p>
 <p>Kung naka-on ang Android backup mo, puwedeng masama ang progress mo sa backup ng sarili mong Google Account. Google ang humahawak nito ayon sa sarili nitong privacy policy. Puwede mo itong i-off sa settings ng device mo.</p>
 <h3>Ano ang hindi ginagamit ng laro</h3><p>Walang ads, analytics, account, chat o in-app purchase. Wala rin itong hinihinging permission, kasama ang internet, location, camera, microphone at contacts.</p>
 <h3>Pagbabahagi at seguridad</h3><p>Wala kaming natatanggap na data ng manlalaro, kaya wala kaming maibabahagi o maibebenta. Nasa pribadong storage ng app sa device mo ang progress mo.</p>
@@ -6122,10 +6162,10 @@ const TXT = {
     two: 'There’s two of us!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'New neighbor', ok: 'Got it!', builtA: 'built', heartsA: 'hearts', need: n => `${n} more ${n > 1 ? 'hearts' : 'heart'} needed!`, kapatid: ['Siblings', 'They hold hands. Tap one and both leave together. They need two places!'], tulog: ['Sleepyhead', 'Fast asleep. They wake up when someone right beside them leaves.'],
     payong: ['Under an umbrella', 'Their color is hidden. You’ll see it when someone right beside them leaves!'], hid: 'Guess who!', head: 'I go head first!', makulit: ['Restless kid', 'Can’t stand still! Each time you send someone out, they run one tile. Footprints show you where.'], kalabaw: ['Carabao', 'It fills two tiles and walks head first. It can only leave when the way in front of it is open!'], hint: 'Hint', me: 'Pick me!', undoN: n => n > 1 ? `Undo ${n} steps, then we go on!` : 'Undo one step, then we go on!' },
 };
-for (const l in TXT) Object.assign(TXT[l], KTXT[l]);
+for (const l in TXT) Object.assign(TXT[l], KTXT[l], RTXT[l]);
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg>';
 const $ = id => document.getElementById(id);
-const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], peek: [], daily: { n: 0, last: 0 }, lit: 0, dayNo: 0, home: null, kap: null, day: { n: 0 }, extra: 0, vis: {}, story: [], music: true, sfx: true, tune: 0, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
+const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], peek: [], daily: { n: 0, last: 0 }, lit: 0, dayNo: 0, home: null, kap: null, day: { n: 0 }, extra: 0, played: { s: 0, at: 0 }, vis: {}, story: [], music: true, sfx: true, tune: 0, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
 const LEVELSET = 4; // raise this whenever the puzzles change, so half-played old ones are not replayed on new grids
 if (save.set === 2 || save.set === 3) Object.assign(save, { set: LEVELSET, taps: [], peek: [], home: save.home && { ...save.home, taps: [], peek: [] } }); // same houses, gentler puzzles: keep houses, hearts and buildings
 if (save.set !== LEVELSET) Object.assign(save, { set: LEVELSET, lv: 0, taps: [], done: [], built: [], seen: [] });
@@ -6362,7 +6402,8 @@ function undo() {
   for (const [id, from] of back) { const ch = people[id], to = ch.g.position.clone(); ch.pose = 'cheer'; tw(.34, (e, k) => { ch.g.position.lerpVectors(from, to, e); ch.hop = Math.sin(k * Math.PI) * 1.1; }).then(() => { ch.pose = restPose(id); ch.hop = 0; dust(to.x, to.z, 4, .22); }); }
   for (const i in imps) { const c = people[i], to = c.g.position.clone(); if (back.some(b => b[0] === +i) || !isIn(i) || to.distanceTo(was[i]) < .05) continue; c.pose = 'run'; tw(.3, e => c.g.position.lerpVectors(was[i], to, e)).then(() => { c.pose = 'kid'; }); }
 }
-const restart = () => { if (mode === 'play' && save.taps.length > 4) failed(); hide('stuck', 'won'); build(save.lv); aim('play', .5); };
+const restart = () => Rest.gate(startOver); // a fresh try is a pause too, for players who stay long at one house
+const startOver = () => { if (mode === 'play' && save.taps.length > 4) failed(); hide('stuck', 'won'); build(save.lv); aim('play', .5); };
 
 // ===== HINT: free, as often as the player likes =====
 let hintId = null, hintBack = 0, hintPath = null, hintRun = 0; // who to tap, or how many steps to undo first
@@ -6391,7 +6432,7 @@ const shoutEl = $('shout'), sayEl = $('say'), handEl = $('hand');
 function shout(txt, last) { shoutEl.textContent = txt; tw(last ? 1.1 : .6, (e, k) => { shoutEl.style.opacity = k < .75 ? 1 : (1 - k) * 4; shoutEl.style.transform = `scale(${.6 + .4 * ease.back(Math.min(1, k * 3.5))}) rotate(${last ? -4 : 0}deg)`; }, ease.lin); }
 let liftMood = 'hush'; // the music from the last full pole until the next puzzle
 async function win() {
-  mode = 'win'; liftMood = 'hush'; noHint(); fails.n = 0; hud(); refreshFree(); const day = save.lv === DAY, first = day ? save.daily.last !== save.dayNo : !save.done.includes(save.lv); if (first) { if (day) save.daily = { n: save.daily.n + 1, last: save.dayNo }; else save.done.push(save.lv); } const helped = granted(); save.taps = []; keep();
+  mode = 'win'; liftMood = 'hush'; noHint(); fails.n = 0; hud(); refreshFree(); const day = save.lv === DAY, first = day ? save.daily.last !== save.dayNo : !save.done.includes(save.lv); if (first) { if (day) save.daily = { n: save.daily.n + 1, last: save.dayNo }; else save.done.push(save.lv); } const asker = save.day.ask, helped = granted(), extra = Rest.bonus(); save.taps = []; keep();
   const all = Object.values(people), H = house.position; aim('win', 1.3); ladder.visible = false; await wait(1.15);
   all.forEach(c => { c.pose = 'carry'; }); let last = 0;
   for (const [i, t] of [[0, .08], [1, .8], [2, 1.6]]) { if (t > last) await wait(t - last); shout(T('shout')[i]); tw(.45, (e, k) => { const b = Math.sin(k * Math.PI); all.forEach(c => c.sq = b * .7); H.y = -b * .03; poles.forEach(p => p.bar.position.y = .46 - b * .1); }, ease.lin); Sound.fx('count', i); Sound.fx('creak'); last = t; }
@@ -6406,7 +6447,7 @@ async function win() {
   all.forEach(c => { c.marching = false; }); const y = H.y; await tw(.4, k => { H.y = y * (1 - k); house.rotation.z *= 1 - k; house.rotation.x *= 1 - k; poles.forEach(p => p.bar.position.y = .66 - .2 * k); });
   Sound.fx('thud'); for (let i = 0; i < 9; i++) dust(LOT - 2.4 + i * .6, HZ + 1.6, 3, .55); ladder.position.x = LOT; ladder.visible = true; fast = 1;
   all.forEach(c => { c.pose = 'cheer'; c.face = 0; }); owner.pose = 'cheer'; owner.face = 0; liftMood = 'calm'; Sound.fx('win'); Sound.fx('cheer'); confetti(LOT, 4, HZ + 1, 60);
-  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonN').textContent = '+' + ((first ? day ? 1 : HEARTS : 0) + (helped ? 1 : 0)); $('wonK').classList.toggle('off', !helped); if (helped) { $('wonK').firstElementChild.src = Kap.hostFace(save.day.ask); $('wonK').lastElementChild.textContent = T('helped')(helped); } $('wonP').textContent = day ? T(first ? 'dailyW' : 'dailyA') : lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first || helped ? '' : 'none'; $('wNext').textContent = T(day ? 'on' : lastLv ? 'first' : 'nextB'); show('won');
+  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonN').textContent = '+' + ((first ? day ? 1 : HEARTS : 0) + (helped ? 1 : 0) + (extra ? 1 : 0)); $('wonB').classList.toggle('off', !extra); if (extra) Rest.strips(true); $('wonK').classList.toggle('off', !helped); if (helped) { $('wonK').firstElementChild.src = Kap.hostFace(asker); $('wonK').lastElementChild.textContent = T('helped')(helped); } $('wonP').textContent = day ? T(first ? 'dailyW' : 'dailyA') : lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first || helped || extra ? '' : 'none'; $('wNext').textContent = T(day ? 'on' : lastLv ? 'first' : 'nextB'); show('won');
 }
 
 // ===== CAMERA =====
@@ -6442,7 +6483,7 @@ function hud() {
 function words() {
   document.documentElement.lang = save.lang === 'tl' ? 'fil' : 'en'; document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t)); $('menuB').setAttribute('aria-label', T('menuL'));
   document.querySelectorAll('.lv').forEach(e => { e.innerHTML = LEVELS.map((l, i) => (i % 10 ? '' : `<button class="ch" data-ch="${i / 10}" aria-label="${T('again')}: ${CHAPTERS[i / 10][save.lang]}"><span>${i / 10 + 1}. ${CHAPTERS[i / 10][save.lang]}</span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#D9694A" stroke="#D9694A" stroke-width="3" stroke-linejoin="round"/></svg></button>`) + `<button data-lv="${i}" aria-label="Level ${i + 1}" class="${save.done.includes(i) ? 'done' : ''} ${i === save.lv ? 'on' : ''}">${i + 1}</button>`).join(''); });
-  for (const [i, v] of [['swMusic', save.music], ['swSfx', save.sfx], ['swLang', save.lang === 'en']]) $(i).setAttribute('aria-checked', v); document.querySelectorAll('[data-tune]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tune === save.tune)); if (state) hud(); if (mode === 'barrio') { Town.tray(); Town.asks(); } $('hTown').classList.toggle('new', !today().said);
+  for (const [i, v] of [['swMusic', save.music], ['swSfx', save.sfx], ['swLang', save.lang === 'en']]) $(i).setAttribute('aria-checked', v); document.querySelectorAll('[data-tune]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tune === save.tune)); if (state) hud(); if (mode === 'barrio') { Town.tray(); Town.asks(); } $('hTown').classList.toggle('new', !today().said); Rest.strips();
 }
 let sayTo = null, sayEnd = 0, sayD = 1.1; function bubble(ch, t, d = 1.1) { sayEl.textContent = t; sayTo = ch; sayD = d; sayEnd = clock + d; }
 const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
@@ -6453,12 +6494,14 @@ function playDaily() { const n = dayNow(); if (save.lv === DAY && save.dayNo ===
 // Introduce each new kind of neighbor once, the first time they show up
 const strangers = () => Object.keys(TWIST_CARD).filter(k => level[k]?.length).map(k => TWIST_CARD[k]).filter(k => !save.met.includes(k));
 let meeting = null; function meetNext() { meeting = strangers()[0]; meeting ? meet(meeting) : hide('meet'); }
-function play(i, taps) { const due = Story.due(i); if (due.length) return Story.play(due, () => play(i, taps)); if (mode === 'barrio') { Town.leave(); shot = 'play'; } hide('home', 'won', 'stuck', 'menu', 'meet'); build(i, taps); aim('play', 1.1); words(); if (won(state)) return void win(); if (stuck(state)) { mode = 'stuck'; show('stuck'); }
+function play(i, taps) { Rest.gate(() => open(i, taps)); }
+function open(i, taps) { const due = Story.due(i); if (due.length) return Story.play(due, () => play(i, taps)); if (mode === 'barrio') { Town.leave(); shot = 'play'; } hide('home', 'won', 'stuck', 'menu', 'meet'); build(i, taps); aim('play', 1.1); words(); if (won(state)) return void win(); if (stuck(state)) { mode = 'stuck'; show('stuck'); }
   meetNext(); }
+function toHome() { if (mode === 'barrio') Town.leave(); hide('won', 'stuck', 'menu', 'meet'); goHome(); show('home'); aim('home', 1.1); }
 function goHome() { build(save.lv, save.taps.slice()); if (won(state)) { const t = save.taps.slice(); build(save.lv); save.taps = t; keep(); } mode = 'home'; hud(); refreshFree(); words(); }
 
 const click = (id, fn) => $(id).addEventListener('click', () => { Sound.start(); Sound.fx('click'); fn(); });
-click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'mTown']) click(b, () => Town.enter()); click('wTown', () => Story.after(() => Town.enter())); Kap.wire(); Story.wire(); click('kapB', () => Kap.pick()); click('askB', () => Town.visit(today().ask, true)); click('askNo', () => Town.endScene()); click('askGo', carryOn); $('talk').addEventListener('click', e => { Sound.start(); if (!e.target.closest('button')) Town.next(); }); click('meetX', () => { if (meeting) save.met.push(meeting); keep(); meetNext(); }); for (const b of ['hDay', 'tDay']) click(b, playDaily); click('tMenu', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); });
+click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'mTown']) click(b, () => Town.enter()); click('wTown', () => Story.after(() => Town.enter())); Kap.wire(); Story.wire(); Rest.wire(); click('kapB', () => Kap.pick()); click('askB', () => Town.visit(today().ask, true)); click('askNo', () => Town.endScene()); click('askGo', carryOn); $('talk').addEventListener('click', e => { Sound.start(); if (!e.target.closest('button')) Town.next(); }); click('meetX', () => { if (meeting) save.met.push(meeting); keep(); meetNext(); }); for (const b of ['hDay', 'tDay']) click(b, playDaily); click('tMenu', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); });
 $('tray').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { Sound.start(); Town.tapBuild(b.dataset.b); } }); click('undoB', undo); click('hintB', askHint); click('sUndo', undo); click('againB', restart); click('sAgain', restart); click('wNext', () => Story.after(() => save.lv === DAY ? carryOn() : play((save.lv + 1) % LEVELS.length)));
 click('menuB', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); }); click('menuX', () => hide('menu')); click('mPolicy', () => { $('policyT').innerHTML = POLICY[save.lang]; $('policyT').scrollTop = 0; show('policyS'); }); click('policyX', () => hide('policyS'));
 click('swMusic', () => { save.music = !save.music; Sound.set('music', save.music); keep(); words(); }); click('swSfx', () => { save.sfx = !save.sfx; Sound.set('sfx', save.sfx); keep(); words(); }); $('tunes').addEventListener('click', e => { const b = e.target.closest('[data-tune]'); if (!b) return; save.tune = +b.dataset.tune; save.music = true; Sound.start(); Sound.set('music', true); Sound.tune(save.tune); keep(); words(); }); click('swLang', () => { save.lang = save.lang === 'tl' ? 'en' : 'tl'; keep(); words(); });
@@ -6474,7 +6517,7 @@ canvas.addEventListener('pointerdown', e => { if (!e.isPrimary) return; if (mode
 addEventListener('pointermove', e => mode === 'barrio' && e.isPrimary && Town.mv(e)); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => mode === 'barrio' && e.isPrimary && Town.up(e));
 for (const n of ['pointerup', 'touchend']) addEventListener(n, () => { if (Sound.state !== 'none') Sound.start(); }, { passive: true });
 for (const n of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(n, e => e.preventDefault());
-document.addEventListener('visibilitychange', () => document.hidden ? Sound.pause() : Sound.resume());
+document.addEventListener('visibilitychange', () => { if (document.hidden) Sound.pause(); else { Sound.resume(); if (mode === 'home') words(); } });
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 addEventListener('keydown', e => { if (e.key === 'z' && mode === 'play') undo(); });
 
@@ -6488,7 +6531,7 @@ function moodNow() {
 
 // ===== EVERY FRAME =====
 function step(dt) {
-  Sound.mood(moodNow());
+  Sound.mood(moodNow()); Rest.tick();
   if (Story.on) { clock += dt; return Story.tick(dt); }
   idle = mode === 'play' && state && won(state) && !tweens.length ? idle + dt : 0; if (idle > 1) { idle = 0; window.rescues = (window.rescues || 0) + 1; layout(); win(); } // safety net: a solved puzzle always lifts
   dt *= fast; clock += dt; runTweens(dt); if (mode === 'barrio') Town.tick(dt); moveCam(dt); runBits(dt); if (mode === 'barrio') return speak();
