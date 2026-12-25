@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>Bayanihan game test</title>
+<meta name="description" content="Tulungan nating lumipat ang bahay! Subukan ang Bayanihan, isang cozy 3D puzzle game, at sabihin kung ano’ng tingin mo.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bayanihan: subukan ang laro!">
+<meta property="og:description" content="Tulungan nating lumipat ang bahay! 20 levels, walang timer.">
+<meta property="og:url" content="https://d3vdean0.github.io/bayanihan-test/">
+<meta property="og:image" content="https://d3vdean0.github.io/bayanihan-test/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8ED1E8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--cream:#FFF3DC;--mango:#FFB627;--leaf:#5DA271;--sky:#8ED1E8;--clay:#D9694A;--ink:#4A2C20;--soft:#74492F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 'Baloo 2','Arial Rounded MT Bold',system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid #2F7F9F;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h2{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance}
+h3{font-weight:800;font-size:23px;line-height:1.15}
+.band{padding:clamp(44px,7vw,84px) max(5vw,18px)}
+.in{max-width:1120px;margin:auto}
+.lead{max-width:56ch;margin-top:10px;font-size:18px}
+
+/* chunky buttons, same as the ones in the game */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 26px 6px;border:0;border-radius:20px;font:800 20px/1.1 'Baloo 2',system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;background:conic-gradient(#ffffff2e 25%,transparent 0 50%,#ffffff2e 0 75%,transparent 0) 0 0/18px 18px,var(--mango);box-shadow:0 5px 0 #D08405,0 10px 16px #7a452033}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D08405}
+.btn.big{min-height:70px;font-size:27px;padding-inline:44px;border-radius:26px}
+.btn svg{width:.95em;height:.95em;flex:none}
+.btn[hidden]{display:none}.btn.pale{background:var(--cream);box-shadow:0 5px 0 #D9B27A}
+
+/* first screen */
+#top{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:var(--sky)}
+#top picture{position:absolute;inset:0;z-index:-1}
+#top picture img{width:100%;height:100%;object-fit:cover;object-position:74% 60%}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,18px)}
+nav>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;background:var(--cream);border-radius:16px;padding:3px 16px 0}
+.lang{display:flex;background:var(--cream);border-radius:16px;padding:4px}
+.lang button{min-height:44px;padding:3px 13px 0;border:0;border-radius:13px;background:none;font:700 15px 'Baloo 2',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sky)}
+.hero{padding:4vh max(5vw,18px) 40px;width:100%;max-width:1320px;margin:auto 0;margin-inline:auto}
+h1{font-weight:800;font-size:clamp(58px,10.5vw,132px);line-height:.92;color:var(--cream);-webkit-text-stroke:.15em var(--clay);paint-order:stroke fill;filter:drop-shadow(0 .055em 0 #A9472C);margin-left:.06em}
+.hero p{font-weight:700;font-size:clamp(20px,2.3vw,26px);line-height:1.25;margin:22px 0;width:fit-content;max-width:21em;text-wrap:balance;background:var(--cream);border-radius:22px;padding:14px 22px 11px;box-shadow:0 5px 0 #D9B27A}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.hero small{display:block;width:fit-content;margin-top:20px;font-size:16px;font-weight:700;background:var(--cream);border-radius:14px;padding:5px 14px 3px}
+@media(max-width:760px){
+ #top{min-height:min(100svh,820px)}#top picture img{object-position:50% 70%}
+ .hero{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:1vh;padding-bottom:26px;margin:0}
+ h1{font-size:min(19vw,104px);margin:0}.hero p{margin:10px 0 auto;font-size:18px;padding:9px 16px 6px}
+ .go{flex-direction:column}.hero small{font-size:15px}
+}
+
+/* how to play */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
+.steps img{width:100%;aspect-ratio:1/1.18;object-fit:cover;border-radius:30px;box-shadow:0 6px 0 #D9B27A;margin-bottom:18px}
+.steps p{margin-top:4px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:30px}.steps img{aspect-ratio:1/.92}}
+
+/* neighbors */
+#kapitbahay{background:var(--mango);padding-bottom:0}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:0;list-style:none;text-align:center}
+.crew img{width:100%;max-width:190px;margin:auto}
+.crew li{display:flex;flex-direction:column;justify-content:flex-end}
+.names{background:#8CC79C;margin-inline:calc(-1*max(5vw,18px));padding:12px max(5vw,18px) 20px}
+.names ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:1120px;margin:auto;padding:0;list-style:none;text-align:center;font-weight:700;line-height:1.2}
+@media(max-width:560px){.names ul{font-size:14px;gap:4px}.crew{gap:0}.crew img{width:118%;max-width:none;margin-inline:-9%}}
+
+/* where to start */
+#subukan{background:#8CC79C}
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:center}
+.try img{border-radius:34px;box-shadow:0 7px 0 #3F7F53;max-height:640px;width:auto;margin:auto}
+.road{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.road li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;background:var(--cream);border-radius:24px;padding:14px 18px 12px}
+.road b{font-weight:800;font-size:27px;line-height:1;text-align:center}
+.road b span{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.try img{max-height:none;width:min(100%,320px)}.road li{grid-template-columns:82px minmax(0,1fr);gap:12px;padding-inline:12px}.road b{font-size:23px}}
+
+/* android app */
+#android{background:var(--mango)}
+.app{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.app>img{width:clamp(96px,17vw,190px);border-radius:24%;box-shadow:0 7px 0 #D08405}
+.get{list-style:none;counter-reset:n;margin:24px 0 26px;padding:0;display:grid;gap:12px;max-width:640px}
+.get li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--cream);border-radius:22px;padding:12px 18px 10px 14px}
+.get li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;padding-top:3px;border-radius:50%;background:var(--sky);font-weight:800;font-size:22px}
+#android .btn{background-color:var(--cream);box-shadow:0 5px 0 #A9682A}
+#android .hint{color:var(--ink);max-width:56ch;margin-top:20px}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}}
+
+/* feedback */
+.fb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);margin-top:30px;align-items:start}
+form{display:grid;gap:24px}
+fieldset{border:0;margin:0;padding:0}
+legend,label.q{display:block;font-weight:700;font-size:18px;line-height:1.25;padding:0;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:end}
+select,input[type=text],input[type=email],textarea{width:100%;min-height:52px;border:2px solid #C99A62;border-radius:16px;background:#fff;color:var(--ink);font:500 17px/1.4 'Baloo 2',system-ui,sans-serif;padding:10px 14px 8px}
+textarea{min-height:112px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:48px;padding:4px 18px 2px;border-radius:16px;background:#fff;border:2px solid #C99A62;font-weight:700}
+.opts input:checked+span{background:var(--sky);border-color:#2F7F9F}
+.opts input:focus-visible+span{outline:4px solid #2F7F9F;outline-offset:3px}
+.hint{font-size:15px;color:var(--soft);margin-top:6px}
+.note{position:sticky;top:18px;background:var(--sky);border-radius:30px;padding:22px 20px 24px;box-shadow:0 6px 0 #4FA9CB}
+.note textarea{min-height:250px;background:#fff;border:0;border-radius:18px;font-size:16px;margin:12px 0 18px;resize:none}
+.note .btn{width:100%}
+.note [role=status]{min-height:1.5em;margin-top:14px;font-weight:700;text-align:center;line-height:1.3}
+@media(max-width:760px){.fb{grid-template-columns:minmax(0,1fr)}.note{position:static}}
+@media(max-width:430px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* good to know */
+#alamin{background:var(--sky)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px);margin-top:28px}
+.faq p{margin-top:3px;max-width:52ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:52px max(5vw,18px) 44px}
+footer p{margin:18px auto 0;max-width:44ch}
+footer h2{margin-bottom:22px}
+
+/* the game, over the page */
+#game{position:fixed;inset:0;z-index:20;background:#F9D9A6;display:none;flex-direction:column}
+#game.on{display:flex}
+#game div{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;background:var(--ink)}
+#game a{display:inline-flex;align-items:center;min-height:44px;padding:3px 14px 0;border-radius:14px;color:var(--cream);font-weight:700;text-decoration:none}
+#game iframe{flex:1;width:100%;border:0;display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="top">
+ <picture><source media="(max-width:760px)" srcset="img/hero-tall.jpg"><img src="img/hero-wide.jpg" alt="Chibi neighbors in straw hats, caps and leafy green hats carrying a bahay kubo on bamboo poles"></picture>
+ <nav><a href="#feedback" data-en="Feedback">Feedback</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tl">Taglish</button><button type="button" data-l="en">English</button></div></nav>
+ <div class="hero">
+  <h1>Bayanihan</h1>
+  <p data-en="Help move the house! Play our puzzle game early and tell us what you think.">Tulungan nating lumipat ang bahay! Subukan ang aming puzzle game at sabihin kung ano’ng tingin mo.</p>
+  <div class="go"><a class="btn big" href="#laro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500c0-1.600 1.700-2.500 3-1.700l11 7.400c1.300.8 1.300 2.700 0 3.500L9 21.200c-1.300.8-3-.1-3-1.700z"/></svg><span data-en="Play">Laro na!</span></a> <a class="btn pale" href="#android">Android app</a></div>
+  <small data-en="20 levels, no timer. Play here or on Android.">20 levels, walang timer. Dito o sa Android.</small>
+ </div>
+</header>
+
+<main>
+<section class="band" id="paano"><div class="in">
+ <h2 data-en="How to play">Paano laruin</h2>
+ <ol class="steps">
+  <li><img src="img/laro.jpg" alt="Game screen: neighbors in the plaza, five waiting seats and two bamboo poles" style="object-position:50% 62%"><h3 data-en="Tap a neighbor">I-tap ang kapitbahay</h3><p data-en="They need a clear path to the gate. If their color matches an open pole, they grab it. If not, they wait on one of the 5 seats.">Dapat may daan sila papunta sa gate. Kung kakulay nila ang bukas na kawayan, hahawak sila. Kung hindi, uupo muna sa isa sa 5 upuan.</p></li>
+  <li><img src="img/buhat.jpg" alt="Neighbors lifting the house as the word Buhat appears" style="object-position:50% 62%"><h3 data-en="Fill every pole">Punuin ang mga kawayan</h3><p data-en="Each pole needs 3 people of one color. When all are full: isa, dalawa, tatlo, buhat!">Tatlong magkakulay sa bawat kawayan. Kapag puno na lahat: isa, dalawa, tatlo, buhat!</p></li>
+  <li><img src="img/barrio.jpg" alt="The barrio screen with houses, a store, a chapel and a basketball court" style="object-position:50% 45%"><h3 data-en="Build your barrio">Buuin ang barrio mo</h3><p data-en="Each house you move gives you 3 hearts. Use them for a sari-sari store, chapel, basketball court and more.">May 3 puso sa bawat bahay na nailipat. Gamitin para sa sari-sari store, kapilya, basketball court at iba pa.</p></li>
+ </ol>
+</div></section>
+
+<section class="band" id="kapitbahay"><div class="in">
+ <h2 data-en="Meet the neighbors">Kilalanin ang mga kapitbahay</h2>
+ <p class="lead" data-en="Every color has its own hat, so you can tell them apart by shape too.">May sariling sombrero ang bawat kulay, kaya makikilala mo sila kahit sa hugis lang.</p>
+ <ul class="crew" aria-hidden="true"><li><img src="img/n-y.webp" alt=""></li><li><img src="img/n-r.webp" alt=""></li><li><img src="img/n-g.webp" alt=""></li><li><img src="img/n-b.webp" alt=""></li><li><img src="img/n-p.webp" alt=""></li></ul>
+ </div>
+ <div class="names"><ul><li>Salakot</li><li data-en="Cap">Cap</li><li data-en="Sprout">Usbong</li><li>Bonnet</li><li>Gumamela</li></ul></div>
+</section>
+
+<section class="band" id="subukan"><div class="in try">
+ <div><h2 data-en="Short on time? Try these levels">Kulang sa oras? Ito ang subukan</h2>
+ <p class="lead" data-en="All levels are open. In the game, tap Play, then the blue menu button to pick one.">Bukas na lahat ng level. Sa laro, pindutin ang Laro na, tapos ang asul na menu button para pumili.</p>
+ <ul class="road">
+  <li><b><span>Level</span>1–5</b><div><h3 data-en="The basics">Ang simula</h3><p data-en="Level 1 is gentle. Level 5 should make you think.">Madali ang level 1. Sa level 5, mapapaisip ka na.</p></div></li>
+  <li><b><span>Level</span>6–10</b><div><h3>Magkapatid</h3><p data-en="Two siblings hold hands and leave together, so they need 2 places.">Magkahawak-kamay at sabay umaalis, kaya 2 puwesto ang kailangan.</p></div></li>
+  <li><b><span>Level</span>11–15</b><div><h3>Tulog</h3><p data-en="A sleeping neighbor wakes up when someone right beside them leaves.">Magigising lang siya kapag umalis ang katabi niya.</p></div></li>
+  <li><b><span>Level</span>16–20</b><div><h3 data-en="Both together">Sabay na!</h3><p data-en="The hardest ones. We really want to know if these are too much.">Pinakamahirap. Gusto naming malaman kung sobra na.</p></div></li>
+ </ul></div>
+ <img src="img/level16.jpg" alt="Level 16 with sleeping neighbors and siblings holding hands">
+</div></section>
+
+<section class="band" id="android"><div class="in app">
+ <img src="img/app-icon.png" alt="Bayanihan app icon: a smiling neighbor in a yellow salakot">
+ <div><h2 data-en="Get the Android app">I-install sa Android</h2>
+ <p class="lead" id="appLead"></p>
+ <ol class="get">
+  <li><span data-en="Send your Google Play Gmail to the person who gave you this link. They will add you as a tester.">Ipadala ang Gmail mo sa Google Play sa nagbigay sa ’yo ng link. Idadagdag ka nila bilang tester.</span></li>
+  <li><span data-en="Open Google Play from this page and tap to accept the invite.">Buksan ang Google Play mula rito at tanggapin ang imbitasyon.</span></li>
+  <li><span data-en="Install Bayanihan. New versions arrive as normal updates.">I-install ang Bayanihan. Darating ang mga bagong version bilang karaniwang update.</span></li>
+ </ol>
+ <a class="btn" id="appGo" hidden data-en="Open Google Play">Buksan sa Google Play</a>
+ <p class="hint" data-en="Use the same Gmail on your phone, on Android 8 or newer. The app asks for no permissions and works offline. Its progress is separate from the game on this page.">Dapat ito rin ang Gmail sa phone mo, at Android 8 pataas. Walang hinihinging permission ang app at gumagana ito kahit offline. Hiwalay ang progress nito sa larong nasa page na ito.</p></div>
+</div></section>
+
+<section class="band" id="feedback"><div class="in">
+ <h2 data-en="How was it?">Kumusta ang laro?</h2>
+ <p class="lead" data-en="Answer what you can. Your message is written for you. Copy it and send it to the person who gave you this link.">Sagutin lang ang kaya mo. Kami na ang bubuo ng mensahe. Kopyahin ito at ipadala sa nagbigay sa ’yo ng link.</p>
+ <div class="fb">
+ <form id="form" autocomplete="off">
+  <div class="two">
+   <div><label class="q" for="reached" data-en="How many levels did you finish?">Ilang level ang natapos mo?</label><select id="reached"></select></div>
+   <div><label class="q" for="hard" data-en="Which level first felt frustrating?">Saang level ka unang nainis?</label><select id="hard"></select></div>
+  </div>
+  <fieldset><legend data-en="Did it run smoothly?">Smooth ba ang takbo?</legend><div class="opts" id="o-run"></div></fieldset>
+  <fieldset><legend data-en="Did the sound work?">May tunog ba?</legend><div class="opts" id="o-sound"></div></fieldset>
+  <fieldset><legend data-en="Would you play it again?">Lalaruin mo ba ulit?</legend><div class="opts" id="o-again"></div></fieldset>
+  <div><label class="q" for="more" data-en="What confused you, or what would you change?">Ano ang nakalito, o ano ang babaguhin mo?</label><textarea id="more" maxlength="1500"></textarea></div>
+  <div><label class="q" for="phone" data-en="What phone do you use?">Ano ang phone mo?</label><input type="text" id="phone" maxlength="80"></div>
+  <fieldset><legend data-en="Want to test the Android app?">Gusto mo bang i-test ang Android app?</legend><div class="opts" id="o-play"></div>
+   <p class="hint" data-en="You need an Android phone and the Gmail you use on Google Play.">Kailangan ng Android phone at ang Gmail na gamit mo sa Google Play.</p>
+   <div id="mailBox" hidden style="margin-top:14px"><label class="q" for="mail" data-en="Gmail you use on Google Play">Gmail na gamit mo sa Google Play</label><input type="email" id="mail" maxlength="120"><p class="hint" data-en="This only goes into the message you send. This page does not send it anywhere.">Sa mensahe mo lang ito mapupunta. Hindi ito ipinapadala ng page na ito.</p></div></fieldset>
+ </form>
+ <div class="note"><h3 data-en="Your message">Ang mensahe mo</h3>
+  <textarea id="msg" readonly aria-label="Feedback message"></textarea>
+  <button class="btn" type="button" id="copy" data-en="Copy message">Kopyahin ang mensahe</button><p role="status" id="said"></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="alamin"><div class="in">
+ <h2 data-en="Good to know">Mabuting malaman</h2>
+ <div class="faq">
+  <div><h3 data-en="No sound on iPhone?">Walang tunog sa iPhone?</h3><p data-en="Turn off silent mode, then check the Music and Sounds switches in the game menu.">I-off ang silent mode, tapos tingnan ang Musika at Tunog sa menu ng laro.</p></div>
+  <div><h3 data-en="Stuck?">Na-stuck ka?</h3><p data-en="Undo is free and has no limit. You can also restart any time.">Libre at walang limit ang undo. Puwede ring ulitin ang level kahit kailan.</p></div>
+  <div><h3 data-en="Is my progress saved?">Nase-save ba ang laro ko?</h3><p data-en="Yes, usually, but only in the browser you used. Changing phones or clearing browser data starts you over.">Oo, kadalasan, pero sa browser na ginamit mo lang. Magsisimula ulit kapag nagpalit ng phone o nag-clear ng browser data.</p></div>
+  <div><h3 data-en="Is this the final game?">Ito na ba ang final na laro?</h3><p data-en="Not yet. This is an early test version, so things will still change. Please point out anything strange.">Hindi pa. Maagang test version ito, kaya magbabago pa. Sabihin mo lang kung may kakaiba.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer><h2 data-en="The neighbors are waiting!">Naghihintay na ang mga kapitbahay!</h2><a class="btn big" href="#laro" data-en="Play">Laro na!</a><p data-en="Thank you for helping build Bayanihan.">Salamat sa pagtulong sa paggawa ng Bayanihan.</p></footer>
+
+<div id="game" role="dialog" aria-modal="true" aria-label="Bayanihan"><div><a href="#top" id="exit" data-en="‹ Back">‹ Balik</a><a href="#feedback" data-en="Give feedback">Mag-feedback</a></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'bayanihan-tester', GAME = 'bayanihan1', LEVELS = 20;
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// Everything the tester has typed. Saved in this browser only.
+const FIELDS = ['reached', 'hard', 'more', 'phone', 'mail'];
+const f = Object.assign({ lang: 'tl' }, read(KEY), window.claude?.hot?.data || {});
+window.claude?.hot?.snapshot?.(() => f);
+
+// The "Copy link" address from Play Console > Internal testing > Testers. While empty, the page says the app is coming.
+const PLAY_LINK = '';
+const APP = PLAY_LINK ? { tl: 'Handa na ang test app! Tatlong hakbang lang.', en: 'The test app is ready! It takes three steps.' }
+  : { tl: 'Malapit na ito sa Google Play. Ganito ang pagsali, at puwede mo nang gawin ang unang hakbang.', en: 'It is coming soon to Google Play. This is how to join, and you can do the first step now.' };
+if (PLAY_LINK) { $('appGo').href = PLAY_LINK; $('appGo').hidden = false; }
+
+// Choices: [saved value, Taglish, English]
+const OPTS = {
+  run: [['smooth', 'Oo, smooth', 'Yes, smooth'], ['some', 'May konting lag', 'A little lag'], ['slow', 'Mabagal', 'Slow']],
+  sound: [['yes', 'Oo', 'Yes'], ['no', 'Wala', 'No sound'], ['muted', 'Naka-mute ako', 'I was on mute']],
+  again: [['yes', 'Oo', 'Yes'], ['maybe', 'Siguro', 'Maybe'], ['no', 'Hindi', 'No']],
+  play: [['yes', 'Sige, sali ako', 'Yes, count me in'], ['no', 'Hindi muna', 'Not now']],
+};
+const SAY = {
+  tl: { pick: 'Pumili', none: 'Wala naman', copied: 'Nakopya na! I-paste at i-send mo na.', hold: 'Hindi makopya. Pindutin nang matagal ang mensahe para kopyahin.', empty: 'Sagutin muna ang kahit isang tanong.', blank: 'Lalabas dito ang mga sagot mo.' },
+  en: { pick: 'Choose', none: 'None did', copied: 'Copied! Now paste and send it.', hold: 'Could not copy. Press and hold the message to copy it.', empty: 'Please answer at least one question first.', blank: 'Your answers will show here.' },
+};
+const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Android test'], ['mail', 'Google Play Gmail']];
+
+const texts = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
+
+function message() {
+  // Always in English labels, so every tester's message is easy to compare.
+  const out = LINES.filter(([k]) => f[k] && (k !== 'mail' || f.play === 'yes')).map(([k, label]) => {
+    const o = OPTS[k]?.find(o => o[0] === f[k]); return label + ': ' + (o ? o[2] : k === 'hard' && f[k] === 'none' ? 'None' : k === 'reached' ? f[k] + ' of ' + LEVELS : f[k]); });
+  return out.length ? ['Bayanihan feedback', ...out, 'Screen: ' + innerWidth + ' x ' + innerHeight].join('\n') : '';
+}
+function show() { $('msg').value = message() || SAY[f.lang].blank; $('mailBox').hidden = f.play !== 'yes'; }
+
+function words() {
+  const en = f.lang === 'en', s = SAY[f.lang];
+  document.documentElement.lang = en ? 'en' : 'fil';
+  for (const [e, tl, eng] of texts) e.textContent = en ? eng : tl;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === f.lang));
+  $('appLead').textContent = APP[f.lang];
+  const nums = from => Array.from({ length: LEVELS + 1 - from }, (_, i) => `<option>${i + from}</option>`).join('');
+  $('reached').innerHTML = `<option value="">${s.pick}</option>` + nums(0);
+  $('hard').innerHTML = `<option value="">${s.pick}</option><option value="none">${s.none}</option>` + nums(1);
+  for (const k in OPTS) $('o-' + k).innerHTML = OPTS[k].map(o => `<label><input type="radio" name="${k}" id="${k}-${o[0]}" value="${o[0]}"${f[k] === o[0] ? ' checked' : ''}><span>${o[en ? 2 : 1]}</span></label>`).join('');
+  for (const k of FIELDS) $(k).value = f[k] || '';
+  $('said').textContent = ''; show();
+}
+
+$('form').addEventListener('submit', e => e.preventDefault());
+$('form').addEventListener('input', e => { f[e.target.name || e.target.id] = e.target.value; $('said').textContent = ''; write(KEY, f); show(); });
+document.querySelector('.lang').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; f.lang = l; write(KEY, f); write(GAME, Object.assign(read(GAME), { lang: l })); words(); });
+$('copy').addEventListener('click', async () => {
+  const m = message(), s = SAY[f.lang]; if (!m) { $('said').textContent = s.empty; return; }
+  try { await navigator.clipboard.writeText(m); $('said').textContent = s.copied; }
+  catch { $('msg').focus(); $('msg').select(); $('said').textContent = s.hold; }
+});
+
+// #laro opens the game, so the phone's Back button closes it again.
+let frame = null, before = null;
+function route() {
+  const on = location.hash === '#laro'; if (on === !!frame) return;
+  $('game').classList.toggle('on', on); document.body.style.overflow = on ? 'hidden' : '';
+  for (const e of document.querySelectorAll('body > header, body > main, body > footer')) e.inert = on;
+  if (on) { before = document.activeElement; frame = document.createElement('iframe'); frame.src = 'play.html'; frame.title = 'Bayanihan'; frame.allow = 'autoplay; fullscreen'; $('game').append(frame); $('exit').focus({ preventScroll: true }); }
+  else { // the game saves itself; removing it also stops the music
+    frame.remove(); frame = null; const n = (read(GAME).done || []).length; if (n) { f.reached = String(Math.min(n, LEVELS)); write(KEY, f); words(); }
+    const t = document.querySelector(location.hash || '#top'); t?.scrollIntoView({ behavior: 'instant' }); before?.focus?.({ preventScroll: true });
+  }
+}
+addEventListener('hashchange', route); words(); route();
+}
+</script>
+</body>
+</html>
