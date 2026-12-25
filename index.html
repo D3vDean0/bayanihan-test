@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bayanihan: subukan ang laro!">
-<meta property="og:description" content="Tulungan nating lumipat ang bahay! 60 levels, walang timer.">
+<meta property="og:description" content="Tulungan nating lumipat ang bahay! 60 levels, may kuwento, walang timer.">
 <meta property="og:url" content="https://d3vdean0.github.io/bayanihan-test/">
 <meta property="og:image" content="https://d3vdean0.github.io/bayanihan-test/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -157,7 +157,7 @@ footer h2{margin-bottom:22px}
  <ol class="steps">
   <li><img src="img/laro.jpg" alt="Game screen: neighbors in the plaza, five waiting seats and two bamboo poles" style="object-position:50% 62%"><h3 data-en="Tap a neighbor">I-tap ang kapitbahay</h3><p data-en="They need a clear path to the gate. If their color matches an open pole, they grab it. If not, they wait on one of the 5 seats.">Dapat may daan sila papunta sa gate. Kung kakulay nila ang bukas na kawayan, hahawak sila. Kung hindi, uupo muna sa isa sa 5 upuan.</p></li>
   <li><img src="img/buhat.jpg" alt="Neighbors lifting the house as the word Buhat appears" style="object-position:50% 62%"><h3 data-en="Fill every pole">Punuin ang mga kawayan</h3><p data-en="Each pole needs 3 people of one color. When all are full: isa, dalawa, tatlo, buhat!">Tatlong magkakulay sa bawat kawayan. Kapag puno na lahat: isa, dalawa, tatlo, buhat!</p></li>
-  <li><img src="img/barrio.jpg" alt="The barrio screen with houses, a store, a chapel and a basketball court" style="object-position:50% 45%"><h3 data-en="Build your barrio">Buuin ang barrio mo</h3><p data-en="Each house you move gives you 3 hearts. Use them for a sari-sari store, chapel, basketball court and more. The daily puzzle adds 1 heart and a parol.">May 3 puso sa bawat bahay na nailipat. Gamitin para sa sari-sari store, kapilya, basketball court at iba pa. May 1 puso at parol din sa bawat daily puzzle.</p></li>
+  <li><img src="img/barrio.jpg" alt="The barrio screen with houses, a store, a chapel and a basketball court" style="object-position:50% 45%"><h3 data-en="Build your barrio">Buuin ang barrio mo</h3><p data-en="Each house you move gives you 3 hearts. Use them for a sari-sari store, chapel, basketball court and more. The daily puzzle adds 1 heart and a parol. New: you’re the Kapitan! Tap a building or a neighbor to visit them.">May 3 puso sa bawat bahay na nailipat. Gamitin para sa sari-sari store, kapilya, basketball court at iba pa. May 1 puso at parol din sa bawat daily puzzle. Bago: ikaw ang Kapitan! Pindutin ang gusali o kapitbahay para bumisita.</p></li>
  </ol>
 </div></section>
 
@@ -171,7 +171,7 @@ footer h2{margin-bottom:22px}
 
 <section class="band" id="subukan"><div class="in try">
  <div><h2 data-en="Short on time? Try these levels">Kulang sa oras? Ito ang subukan</h2>
- <p class="lead" data-en="Try the first level of each group to meet someone new. All levels are open: tap Play, then the blue menu button to pick one.">Subukan ang unang level ng bawat grupo para makilala ang mga bago. Bukas na lahat ng level: pindutin ang Laro na, tapos ang asul na menu button para pumili.</p>
+ <p class="lead" data-en="Try the first level of each group to meet someone new. All levels are open: tap Play, then the blue menu button to pick one. Tap a chapter title there to watch the new story.">Subukan ang unang level ng bawat grupo para makilala ang mga bago. Bukas na lahat ng level: pindutin ang Laro na, tapos ang asul na menu button para pumili. Pindutin doon ang pamagat ng kabanata para mapanood ang bagong kuwento.</p>
  <ul class="road">
   <li><b><span>Level</span>1–5</b><div><h3 data-en="The basics">Ang simula</h3><p data-en="Get to know the game. Level 1 is gentle.">Kilalanin ang laro. Madali ang level 1.</p></div></li>
   <li><b><span>Level</span>6–10</b><div><h3>Magkapatid</h3><p data-en="Two siblings hold hands and leave together, so they need 2 places.">Magkahawak-kamay at sabay umaalis, kaya 2 puwesto ang kailangan.</p></div></li>
@@ -209,6 +209,7 @@ footer h2{margin-bottom:22px}
   <fieldset><legend data-en="Did it run smoothly?">Smooth ba ang takbo?</legend><div class="opts" id="o-run"></div></fieldset>
   <fieldset><legend data-en="Did the sound work?">May tunog ba?</legend><div class="opts" id="o-sound"></div></fieldset>
   <fieldset><legend data-en="Would you play it again?">Lalaruin mo ba ulit?</legend><div class="opts" id="o-again"></div></fieldset>
+  <fieldset><legend data-en="How were the story and the barrio scenes?">Kumusta ang kuwento at mga eksena sa barrio?</legend><div class="opts" id="o-story"></div></fieldset>
   <div><label class="q" for="more" data-en="What confused you, or what would you change?">Ano ang nakalito, o ano ang babaguhin mo?</label><textarea id="more" maxlength="1500"></textarea></div>
   <div><label class="q" for="phone" data-en="What phone do you use?">Ano ang phone mo?</label><input type="text" id="phone" maxlength="80"></div>
   <fieldset><legend data-en="Want to join the Google Play test later?">Gusto mo bang sumali sa Google Play test pagdating nito?</legend><div class="opts" id="o-play"></div>
@@ -251,6 +252,7 @@ window.claude?.hot?.snapshot?.(() => f);
 const OPTS = {
   run: [['smooth', 'Oo, smooth', 'Yes, smooth'], ['some', 'May konting lag', 'A little lag'], ['slow', 'Mabagal', 'Slow']],
   sound: [['yes', 'Oo', 'Yes'], ['no', 'Wala', 'No sound'], ['muted', 'Naka-mute ako', 'I was on mute']],
+  story: [['fun', 'Nakakatuwa', 'Fun'], ['okay', 'Okay lang', 'Okay'], ['long', 'Masyadong mahaba', 'Too long'], ['unseen', 'Hindi ko nakita', 'Did not see them']],
   again: [['yes', 'Oo', 'Yes'], ['maybe', 'Siguro', 'Maybe'], ['no', 'Hindi', 'No']],
   play: [['yes', 'Sige, sali ako', 'Yes, count me in'], ['no', 'Hindi muna', 'Not now']],
 };
@@ -258,7 +260,7 @@ const SAY = {
   tl: { pick: 'Pumili', none: 'Wala naman', copied: 'Nakopya na! I-paste at i-send mo na.', hold: 'Hindi makopya. Pindutin nang matagal ang mensahe para kopyahin.', empty: 'Sagutin muna ang kahit isang tanong.', blank: 'Lalabas dito ang mga sagot mo.' },
   en: { pick: 'Choose', none: 'None did', copied: 'Copied! Now paste and send it.', hold: 'Could not copy. Press and hold the message to copy it.', empty: 'Please answer at least one question first.', blank: 'Your answers will show here.' },
 };
-const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Google Play test'], ['mail', 'Google Play Gmail']];
+const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['story', 'Story and scenes'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Google Play test'], ['mail', 'Google Play Gmail']];
 
 const texts = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
 

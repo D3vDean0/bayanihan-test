@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bayanihan puzzle prototype</title>
-<meta name="claude:search" content="Bayanihan is a cozy 3D chibi puzzle game played in the browser. Tap neighbors in a sunset plaza to send them to bamboo poles of their own color, use five waiting stools, then watch everyone carry a bahay kubo down the road. Sixty levels add siblings, sleepers, umbrellas that hide colors, carabaos and a restless kid. Hearts fill a barrio with a store, chapel, school, market and more, and a daily puzzle adds star lanterns. Free hints and undo, in Taglish or English. A color-sorting, traffic-jam style puzzle.">
+<meta name="claude:search" content="Bayanihan is a cozy 3D chibi puzzle game played in the browser. Tap neighbors in a sunset plaza to send them to bamboo poles of their own color, use five waiting stools, then watch everyone carry a bahay kubo down the road. Sixty levels add siblings, sleepers, umbrellas that hide colors, carabaos and a restless kid. Hearts fill a barrio with a store, chapel, school, market and more, and a daily puzzle adds star lanterns. You are the Kapitan: choose a look, visit each building for a short funny scene, grant one small request a day, and follow a six-chapter story about moving a barrio from a river to a sunny hill. Free hints and undo, in Taglish or English. A color-sorting, traffic-jam style puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFD9A0">
 <style>
@@ -43,6 +43,24 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 @keyframes nudge{0%,70%,to{transform:none}80%{transform:translateY(-5px)}90%{transform:translateY(1px)}}
 #tPlay{min-height:60px;font-size:23px}#tDay{min-height:60px}.day{padding-inline:10px}.day svg{width:28px;height:28px}.day.done::after{content:'✓';position:absolute;right:-4px;top:-8px;width:26px;height:26px;line-height:28px;border-radius:50%;background:var(--leaf);color:#fff;font-size:17px;box-shadow:0 2px 0 #3F7F53}
 .ht svg+svg{margin-left:8px}
+/* the Kapitan, talks in the barrio, and the story */
+#town header{flex-wrap:wrap}#kapB{pointer-events:auto;padding:4px 14px 2px 5px;gap:7px}#kapB span{font-size:20px;color:inherit}#kapB img{width:42px;height:42px;border-radius:50%}
+#askB{flex:0 1 auto;display:flex;align-items:center;gap:9px;min-height:50px;text-align:left;background:var(--mango);border-radius:20px;padding:4px 16px 3px 5px;font-size:16px;line-height:1.15;font-weight:800;box-shadow:0 4px 0 #D08405}#askB img{width:40px;height:40px;border-radius:50%;flex:none}
+#askB.off{display:none}#askB.on{background:var(--cream);box-shadow:0 4px 0 #D9B27A}#askB.done{background:#D5EDDA;box-shadow:0 4px 0 #8FC19D}
+#town.busy header,#town.busy #tray{opacity:0;visibility:hidden;pointer-events:none}#town.busy *{pointer-events:none!important}
+#talk,#story{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 14px calc(var(--sb) + 6px);transition:opacity .25s;cursor:pointer}
+#talk .card,#story .card{position:relative;max-width:480px;padding:14px 18px 18px;max-height:none;overflow:visible;touch-action:none}.tk{display:flex;gap:13px;align-items:center;text-align:left;min-height:88px}.tk img{width:76px;height:76px;border-radius:50%;flex:none}.tk b{font-size:17px;font-weight:800;color:#A9472C}#talk p{margin:0;font-size:20px;line-height:1.2;color:var(--ink);text-wrap:wrap}#askR{margin-top:12px}
+#talkN{position:absolute;right:16px;bottom:8px;width:20px;height:20px;animation:nudge 1.6s infinite}#talkN.off{display:none}
+#story{z-index:6}#story .card{min-height:142px;display:flex;flex-direction:column}#story small{font-size:15px;color:#A9472C;font-weight:800}#story p{margin:4px 0 8px;font-size:21px;line-height:1.2;color:var(--ink)}#stD{display:flex;gap:8px;justify-content:center;margin-top:auto}#stD i{width:9px;height:9px;border-radius:50%;background:#E3C08C}#stD i.on{background:var(--clay)}
+#stSkip{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:var(--st);min-height:48px;font-size:17px}
+body.telling .ui,body.telling #next,body.telling #town,body.telling #home,body.telling .sheet,body.telling #hand,body.telling #shout,body.telling #say{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#kapPic{display:block;width:min(100%,230px);aspect-ratio:300/220;margin:0 auto 8px;border-radius:24px;background:var(--cream)}#kapS p{margin-bottom:4px}#kapRows{margin:0 -8px 14px}#kapRows>div{display:flex;justify-content:center;gap:6px;margin-bottom:7px}
+#kapRows button{width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #E3C08C;display:grid;place-items:center;overflow:hidden}#kapRows i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px #0000001f}#kapRows img{width:46px;height:46px}#kapRows [aria-pressed=true]{outline:4px solid var(--clay);outline-offset:-1px}
+#wonK{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;color:#3F7F53}#wonK span{text-wrap:wrap;text-align:left}#wonK.off{display:none}#wonK img{width:44px;height:44px;border-radius:50%}
+.lv .ch{grid-column:1/-1;width:auto;height:auto;min-height:44px;border-radius:16px;background:#FFE3AE;box-shadow:0 3px 0 #E3C08C;font-size:16px;line-height:1.1;padding:5px 12px 3px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.lv .ch svg{width:18px;height:18px;flex:none}
+#hTown.new::after{content:'!';position:absolute;right:-4px;top:-8px;width:26px;height:26px;line-height:28px;border-radius:50%;background:var(--mango);color:var(--ink);font-size:18px;text-shadow:none;box-shadow:0 2px 0 #D08405}
+@media(max-height:640px){#kapPic{width:150px}#kapRows button{height:44px}#kapS h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#talkN{animation:none}}
 /* chunky buttons: capiz-window lattice on top, banig weave on the big one */
 .btn{position:relative;min-height:54px;min-width:54px;border-radius:20px;padding:6px 20px 4px;font-weight:800;font-size:19px;color:#fff;background-color:var(--c,var(--leaf));box-shadow:0 5px 0 var(--d,#3F7F53),0 9px 14px #7a452033;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,box-shadow .08s;
  background-image:linear-gradient(#ffffff40,#ffffff00 45%),repeating-linear-gradient(45deg,#ffffff1f 0 2px,transparent 2px 11px),repeating-linear-gradient(-45deg,#ffffff1f 0 2px,transparent 2px 11px);text-shadow:0 1px 2px #0000002e}
@@ -94,11 +112,14 @@ h1+p{background:var(--cream);border-radius:16px;padding:5px 16px 3px;margin:12px
 </div>
 <div id="say" aria-live="polite"></div><div id="shout"></div><svg id="hand" viewBox="0 0 48 60" aria-hidden="true"><path d="M14 4c4 0 5 3 5 6v15c0-4 8-4 8 0v2c0-4 8-4 8 0v3c0-4 8-3 8 1v11c0 9-6 15-15 15-8 0-12-4-15-10L5 35c-2-4 3-7 6-4V10c0-3 0-6 3-6z" fill="#fff" stroke="#4A2C20" stroke-width="3.400" stroke-linejoin="round"/></svg>
 <div class="sheet" id="home"><div><header><h1>Bayanihan</h1><p data-t="sub"></p></header><div class="card"><button class="btn mango" id="play" data-t="play"></button><div class="row" style="margin-top:14px"><button class="btn sky" id="hTown" data-t="barrio"></button><button class="btn clay day" id="hDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div></div>
-<div class="off" id="town"><header><div class="pill hp"><span data-t="barrio" style="font-size:20px;color:inherit"></span></div><div class="pill hp"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg><b id="hearts" style="font-size:22px"></b></div><div class="pill hp" id="parolP"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><b id="parols" style="font-size:22px"></b></div><button class="btn round sky" id="tMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></header><div id="tray"><div class="bs"></div><div class="row" style="flex-wrap:nowrap"><button class="btn mango" id="tPlay" data-t="play"></button><button class="btn clay day" id="tDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div>
+<div class="off" id="town"><header><button class="pill hp" id="kapB"><img alt=""><span data-t="kap"></span></button><div class="pill hp"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg><b id="hearts" style="font-size:22px"></b></div><div class="pill hp" id="parolP"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><b id="parols" style="font-size:22px"></b></div><button class="btn round sky" id="tMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><button class="off" id="askB"><img alt=""><span></span></button></header><div id="tray"><div class="bs"></div><div class="row" style="flex-wrap:nowrap"><button class="btn mango" id="tPlay" data-t="play"></button><button class="btn clay day" id="tDay"><svg viewBox="0 0 24 24"><path d="M12 1.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 16.700l-6.100 3.400 1.400-6.800L2.200 8.600l6.900-.8z" fill="#FFB627" stroke="#D9694A" stroke-width="1.800" stroke-linejoin="round"/><path d="M8 20l-1 3M16 20l1 3" stroke="#D9694A" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="11" r="2.500" fill="#FFF3DC"/></svg><span data-t="daily"></span></button></div></div></div>
 <div id="flash"></div>
+<div class="off" id="talk"><div class="card"><div class="tk"><img alt=""><div aria-live="polite"><b></b><p></p></div></div><div class="row" id="askR"><button class="btn sky" id="askNo" data-t="askNo"></button><button class="btn mango" id="askGo" data-t="askGo"></button></div><i id="talkN" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 8 7 8 7-8z" fill="#D9694A" stroke="#D9694A" stroke-width="3" stroke-linejoin="round"/></svg></i></div></div>
+<div class="off" id="story"><button class="btn sky" id="stSkip" data-t="skip"></button><div class="card"><small id="stH"></small><p id="stP" aria-live="polite"></p><div id="stD"></div></div></div>
+<div class="sheet off" id="kapS"><div class="card"><h2 data-t="kapH"></h2><p data-t="kapP"></p><img id="kapPic" alt=""><div id="kapRows"></div><button class="btn mango" id="kapOk" data-t="kapOk" style="width:100%"></button></div></div>
 <div class="sheet off" id="meet"><div class="card"><small data-t="newF"></small><h2 id="meetH"></h2><img id="meetPic" alt=""><p id="meetP"></p><button class="btn mango" id="meetX" data-t="ok" style="width:100%"></button></div></div>
 <div class="sheet off" id="stuck"><div class="card"><h2 data-t="stuckH"></h2><p data-t="stuckP"></p><div class="row"><button class="btn" id="sUndo" data-t="undo"></button><button class="btn clay" id="sAgain" data-t="restart"></button></div></div></div>
-<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><div class="ht" id="wonH3"><span id="wonN">+3</span> <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
+<div class="sheet off" id="won"><div class="card"><h2 data-t="wonH"></h2><p id="wonP"></p><p class="off" id="wonK"><img alt=""><span></span></p><div class="ht" id="wonH3"><span id="wonN">+3</span> <svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg></div><div class="row"><button class="btn sky" id="wTown" data-t="barrio"></button><button class="btn mango" id="wNext"></button></div></div></div>
 <div class="sheet off" id="menu"><div class="card"><h2 data-t="menu"></h2><p data-t="pick"></p><div class="lv"></div>
  <button class="sw" role="switch" id="swMusic"><span data-t="music"></span><i></i></button><button class="sw" role="switch" id="swSfx"><span data-t="sfx"></span><i></i></button><button class="sw" role="switch" id="swLang"><span>English</span><i></i></button>
  <div class="row" style="margin-top:14px"><button class="btn sky" id="mTown" data-t="barrio"></button><button class="btn mango" id="menuX" data-t="back"></button></div></div></div>
@@ -4652,7 +4673,7 @@ function* planFrom(s, cap = 60000, slice = 60) {
 // ===== LEVELS (every one is checked by tools/check.js) =====
 // poles = the order the bamboo poles open, two at a time.
 const LEVELS = [
-  { owner: 'Lola Ising', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'yr',
+  { owner: 'Aling Luz', roof: '#D9A257', trim: '#FFB627', gate: 1, poles: 'yr',
     grid: ['...', 'rry', 'yyr'],
     tip: { tl: 'I-tap ang kapitbahay para tumulong!', en: 'Tap a neighbor to call them over!' } },
   { owner: 'Mang Tonyo', roof: '#C98F52', trim: '#8ED1E8', gate: 1, poles: 'gbryy',
@@ -4701,7 +4722,7 @@ const LEVELS = [
     grid: ['yb.rpb', 'r#pbgy', 'grrr#r', 'pbgbyb', '.yy.y.'], pairs: [[0,6],[3,9],[19,20]], sleep: [1,11,23], },
   { owner: 'Aling Rosa', roof: '#D3A765', trim: '#5DA271', gate: 1, poles: 'rgpgrbyy',
     grid: ['b..yp', 'ypprg', 'y#g#r', 'rgyry', 'rggby', '.grb.'], pairs: [[3,4],[16,17]], sleep: [7,9,10], },
-  { owner: 'Kapitan Lito', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'rpgbgypyr',
+  { owner: 'Tito Lito', roof: '#BC8550', trim: '#FFB627', gate: 2, poles: 'rpgbgypyr',
     grid: ['yp.gpg', 'yrrrpy', 'by#yrp', 'yrgg#b', 'gpbrgp'], pairs: [[0,1],[11,17],[23,29]], sleep: [3,12,25], },
   { owner: 'Nanay Belen', roof: '#D9A257', trim: '#8ED1E8', gate: 1, poles: 'gbyry',
     grid: ['y..y', 'gbyr', 'y#yr', 'ygrb', 'bg..'], hide: [4,7],
@@ -4797,7 +4818,7 @@ const LEVELS = [
     grid: ['=y.yyb', 'rp..gg', 'ybrpry', 'r#bg#b', 'bbgy=p', '.g=grr'], kalabaw: [[33,32],[1,0],[34,28]], sleep: [3,6,29], },
   { owner: 'Mang Berto', roof: '#D9A257', trim: '#FFB627', gate: 2, poles: 'brrgygyp',
     grid: ['rr.pgr', 'g...yg', 'yrrbyy', 'b#yg#g', 'prpyb.', '.g....'], makulit: [23,27], hide: [0,5,21], },
-  { owner: 'Kapitana Luz', roof: '#BC8550', trim: '#F28FA0', gate: 2, poles: 'rbprbgyypg',
+  { owner: 'Lola Ising', roof: '#BC8550', trim: '#F28FA0', gate: 2, poles: 'rbprbgyypg',
     grid: ['gy.bgp', 'yryypr', 'y#ry#b', 'rgb=bb', 'b=gpgg', 'rp=ppr'], pairs: [[1,7],[28,34],[30,31]], kalabaw: [[19,25],[26,32],[15,21]],
     tip: { tl: 'Huling bahay! Kaya natin ’to!', en: 'The last house! We can do this!' } },
 ];
@@ -4973,28 +4994,29 @@ function CIR(r) { return CY(r, r, .03, 16); }
 // ---------- Chibi neighbors ----------
 const SKIN = ['#F2C195', '#D99A6C', '#B97A50'], HAIR = ['#2E1E1A', '#3D261C', '#1F1A22'], SHORTS = ['#6B5A8E', '#4F6D8C', '#8A5A44', '#5B6B57'];
 const chibiCache = {};
-function chibiGeo(c, v, lola, nap, cover) { // cover = Nakapayong: plain shirt and no hat, so nothing gives the color away
-  const key = c + v + !!lola + !!nap + !!cover; if (chibiCache[key]) return chibiCache[key];
-  const skin = SKIN[v % 3], hair = lola ? '#E9E3DC' : HAIR[v % 3], shirt = lola ? '#F28FA0' : cover ? PLAIN : COLORS[c].hex, sh = lola ? '#FFF3DC' : SHORTS[v % 4], girl = lola || v % 2;
+function chibiGeo(c, v, lola, nap, cover, look) { // cover = Nakapayong: plain shirt and no hat, so nothing gives the color away
+  const key = c + v + !!lola + !!nap + !!cover + (look ? Object.values(look) : ''), style = look && KHAIR[look.hair]; if (chibiCache[key]) return chibiCache[key];
+  const skin = SKIN[look ? look.skin : v % 3], hair = lola || style === 'white' ? '#E9E3DC' : HAIR[v % 3], shirt = look ? KSHIRT[look.shirt] : lola ? '#F28FA0' : cover ? PLAIN : COLORS[c].hex, sh = lola ? '#FFF3DC' : SHORTS[v % 4], girl = look ? style === 'tails' : lola || v % 2;
   const head = [
     part(S(.33, 24, 16), skin, 0, 0, 0, 0, 0, 0, 1.06, .96, 1), part(S(.07), skin, .35, -.03, 0), part(S(.07), skin, -.35, -.03, 0),
-    part(HALF(.35, 1.75), hair, 0, .02, -.035, -.42, 0, 0, 1.07, 1, 1),
+    style === 'bald' ? [] : part(HALF(.35, 1.75), hair, 0, .02, -.035, -.42, 0, 0, 1.07, 1, 1),
     [-1, 1].map(s => [
       nap ? part(new THREE.TorusGeometry(.052, .016, 6, 12, Math.PI), DARK, s * .13, 0, .315, .1, s * .3, Math.PI) : [part(S(.05, 12, 8), DARK, s * .125, -.02, .305, 0, s * .3, 0, .85, 1.3, .5), part(S(.017, 8, 6), '#FFFFFF', s * .125 + .015, .015, .333)],
       part(S(.055, 10, 8), '#F08C78', s * .215, -.11, .25, 0, s * .7, 0, 1, .65, .4)]),
     nap ? part(S(.035, 10, 8), '#8A4A3C', 0, -.13, .315, 0, 0, 0, 1, 1.2, .5) : part(new THREE.TorusGeometry(.055, .014, 6, 12, Math.PI), DARK, 0, -.09, .318, .15, 0, Math.PI)];
   if (girl) head.push([-1, 1].map(s => part(S(.13), hair, s * .33, lola ? .1 : -.16, -.1, 0, 0, 0, .8, 1.15, .8)));
-  if (lola) head.push(part(S(.15), hair, 0, .36, -.1));
-  else if (!cover) head.push(move(hat(c), new Matrix4().compose(new Vector3(0, .24, -.03), new Quaternion().setFromEuler(new Euler(-.12, 0, 0)), new Vector3(1, 1, 1))));
+  if (lola || style === 'bun') head.push(part(S(.15), hair, 0, look?.hat ? .1 : .36, look?.hat ? -.38 : -.1));
+  if (!lola && !cover && KHAT[look?.hat] !== 'none') head.push(move(look ? kapHat(KHAT[look.hat]) : hat(c), new Matrix4().compose(new Vector3(0, .24, -.03), new Quaternion().setFromEuler(new Euler(-.12, 0, 0)), new Vector3(1, 1, 1))));
   const body = [
     part(S(.2), shirt, 0, .33, 0, 0, 0, 0, 1, 1.05, .86), part(S(.185), sh, 0, .23, 0, 0, 0, 0, 1.06, girl ? .8 : .62, .95),
     move(head, new Matrix4().compose(new Vector3(0, .76, .02), new Quaternion().setFromEuler(new Euler(-.2, 0, 0)), new Vector3(1, 1, 1)))];
+  if (look) body.push(kapSash(look.shirt));
   const arm = [part(CAP(.062, .1), shirt, 0, -.05, 0), part(S(.06, 12, 8), skin, 0, -.17, 0)];
   const leg = [part(CAP(.07, .08), skin, 0, -.07, 0), part(S(.085, 12, 8), DARK, 0, -.17, .025, 0, 0, 0, .9, .5, 1.25)];
   return chibiCache[key] = { body: merge([body]), arm: merge([arm]), leg: merge([leg]) };
 }
-function makeChibi(c, v, lola) {
-  const geo = chibiGeo(c, v, lola), g = new THREE.Group(), rig = new THREE.Group(), M = q => { const m = new THREE.Mesh(q, toyMat); m.castShadow = true; m.receiveShadow = true; rig.add(m); return m; };
+function makeChibi(c, v, lola, look) {
+  const geo = chibiGeo(c, v, lola, false, false, look), g = new THREE.Group(), rig = new THREE.Group(), M = q => { const m = new THREE.Mesh(q, toyMat); m.castShadow = true; m.receiveShadow = true; rig.add(m); return m; };
   const ch = { g, rig, body: M(geo.body), aL: M(geo.arm), aR: M(geo.arm), lL: M(geo.leg), lR: M(geo.leg), pose: 'idle', ph: rnd() * 9, sq: 0, shake: 0, hop: 0, face: 0, c, cover: v => { const q = v ? chibiGeo(PLAIN, ch.v, lola, false, true) : geo; ch.body.geometry = q.body; ch.aL.geometry = ch.aR.geometry = q.arm; }, nap: v => { ch.body.geometry = v ? chibiGeo(c, ch.v, lola, true).body : geo.body; }, v };
   ch.aL.position.set(.2, .43, 0); ch.aR.position.set(-.2, .43, 0); ch.lL.position.set(.095, .2, 0); ch.lR.position.set(-.095, .2, 0);
   g.add(rig); return ch;
@@ -5513,6 +5535,122 @@ const levelAt = i => i === DAY ? dailyLevel(save.dayNo) : LEVELS[i];
 const dailyDone = () => save.daily.last === dayNow();
 const dayName = n => new Date(n * 864e5).toLocaleDateString(save.lang === 'tl' ? 'fil-PH' : 'en-PH', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
+// ===== THE KAPITAN: the player's own character, the neighbors in each building, and one small request a day =====
+// Every line is [who, Taglish, English, act]. who: h = the neighbor, k = the Kapitan. The acts are in Town.act (barrio.js).
+const KTXT = {
+  tl: { kapH: 'Ikaw ang bagong Kapitan!', kapP: 'Piliin ang itsura mo.', kapOk: 'Ako ’to!', kap: 'Kap', kapA: 'Palitan ang itsura ng Kapitan', skin: 'Kutis', hair: 'Buhok', shirt: 'Damit', hatT: 'Sombrero', askNew: n => `May hiling si ${n}!`, askOn: n => `Hiling ni ${n}: magbuhat ng isang bahay`, askDone: 'Salamat, Kap! Bukas ulit.', askGo: 'Tara, buhat!', askNo: 'Mamaya na', helped: n => `Natupad mo ang hiling ni ${n}!`,
+    hello: h => h < 11 ? 'Magandang umaga, Kap!' : h < 13 ? 'Magandang tanghali, Kap!' : h < 18 ? 'Magandang hapon, Kap!' : 'Magandang gabi, Kap!', chat: ['Kain tayo, Kap!', 'Ang ganda ng barrio!', 'Saan ang punta, Kap?', 'Ingat, Kap!', 'Uy, si Kap!'], me: 'Ako si Kap!',
+    skip: 'Laktawan', chap: 'Kabanata', again: 'Panoorin ang kuwento' },
+  en: { kapH: 'You’re the new Kapitan!', kapP: 'Choose how you look.', kapOk: 'That’s me!', kap: 'Kap', kapA: 'Change how the Kapitan looks', skin: 'Skin', hair: 'Hair', shirt: 'Shirt', hatT: 'Hat', askNew: n => `${n} has a request!`, askOn: n => `${n}’s request: carry one house`, askDone: 'Thank you, Kap! See you tomorrow.', askGo: 'Let’s lift!', askNo: 'Later', helped: n => `You granted ${n}’s request!`,
+    hello: h => h < 11 ? 'Good morning, Kap!' : h < 18 ? 'Good afternoon, Kap!' : 'Good evening, Kap!', chat: ['Come eat with us, Kap!', 'Our barrio looks lovely!', 'Where to, Kap?', 'Take care, Kap!', 'Hey, it’s Kap!'], me: 'That’s me, Kap!',
+    skip: 'Skip', chap: 'Chapter', again: 'Watch the story' },
+};
+// Who looks after each building: name, shirt, look number (odd = pigtails), lola = white hair
+const HOSTS = {
+  store: ['Aling Nena', 'r', 1], mango: ['Mang Tinong', 'y', 2], court: ['Jun-jun', 'b', 4], kapilya: ['Lola Choleng', 'p', 0, true], fiesta: ['Kuya Boyet', 'g', 2],
+  balon: ['Ate Rosing', 'p', 7], palaruan: ['Nonoy', 'r', 4], jeep: ['Mang Ador', 'b', 8], palengke: ['Aling Marites', 'g', 5], eskwela: ['Teacher Grace', 'b', 3],
+  panaderya: ['Mang Pandoy', 'y', 6], palaisdaan: ['Tatay Isko', 'g', 8], klinika: ['Nurse Liza', 'b', 9], entablado: ['Ate Vangie', 'p', 1], munisipyo: ['Kagawad Ben', 'r', 6],
+};
+const SCENES = {
+  store: [
+    [['h', 'Kap! Bawal utang ngayon. Bukas, puwede na!', 'Kap! No credit today. Tomorrow, okay!'], ['k', 'Sabi mo rin ’yan kahapon.', 'You said that yesterday.'], ['h', 'At sasabihin ko ulit bukas!', 'And I’ll say it again tomorrow!', 'laugh']],
+    [['k', 'Pabili po ng isang kendi!', 'One candy, please!'], ['h', 'Isa? Lugi ako sa lakad mo, Kap!', 'Just one? Your walk here cost more, Kap!'], ['k', 'Sige po, dalawa. Tig-isa tayo.', 'Make it two, then. One for each of us.', 'laugh']]],
+  mango: [
+    [['h', 'Tatlong oras ko nang binabantayan ang manggang ’yan.', 'I’ve been watching that mango for three hours.'], ['k', 'Bakit hindi mo akyatin?', 'Why not climb up?'], ['h', 'Hinihintay ko siyang mahulog. Ayan na!', 'I’m waiting for it to fall. Here it comes!', 'toss:mango'], ['k', 'Sa ulo ko pa talaga.', 'On my head, of course.', 'no']],
+    [['h', 'Zzz... Zzz...', 'Zzz... Zzz...', 'sleep'], ['k', 'Mang Tinong, gising!', 'Mang Tinong, wake up!', 'hop'], ['h', 'Gising ako! Pinapahinga ko lang ang mata ko.', 'I’m awake! I was only resting my eyes.', 'hop']]],
+  court: [
+    [['h', 'Kap, bola! Saluhin mo!', 'Kap, catch the ball!', 'toss:ball'], ['k', 'Aray! Ulo pala ang pansalo ko.', 'Ouch! I caught it with my head.', 'no'], ['h', 'Tatlong puntos ’yon!', 'That’s three points!', 'laugh']],
+    [['h', 'Kap, kulang kami ng isa. Laro ka!', 'Kap, we’re one player short. Join us!'], ['k', 'Pagod na ang tuhod ko.', 'My knees are tired.', 'no'], ['h', 'Softdrinks ang premyo!', 'The prize is a cold soda!'], ['k', 'Bakit hindi mo sinabi agad?', 'Why didn’t you say so?', 'cheer']]],
+  kapilya: [
+    [['h', 'Ipinagdasal kita kagabi, Kap.', 'I prayed for you last night, Kap.'], ['k', 'Salamat po, Lola!', 'Thank you, Lola!', 'cheer'], ['h', 'Na sana, magsuklay ka naman.', 'I prayed that you’d comb your hair.', 'laugh']],
+    [['h', 'Sino ang nagpatunog ng kampana nang alas-tres ng umaga?', 'Who rang the bell at three in the morning?', 'full'], ['k', 'Parang may tumatakbo...', 'I hear something running...', 'hen'], ['h', 'Ayan ang salarin, Kap!', 'There’s the culprit, Kap!', 'hop']]],
+  fiesta: [
+    [['h', 'Isang plato lang bawat tao, Kap.', 'One plate per person, Kap.'], ['k', 'Isa lang naman ang plato ko.', 'I do have only one plate.', 'lift'], ['h', 'Kasinlaki ng bubong ’yan!', 'It’s as big as a roof!', 'hop']],
+    [['h', 'Kap, kain na! Handa ka na ba?', 'Kap, let’s eat! Are you ready?'], ['k', 'May dala na akong pambalot.', 'I even brought a bag for leftovers.', 'cheer'], ['h', '’Yan ang tunay na handa!', 'Now that is being ready!', 'laugh']]],
+  balon: [
+    [['h', 'Humiling ako sa balon, Kap.', 'I made a wish at the well, Kap.'], ['k', 'Ano ang hiling mo?', 'What did you wish for?'], ['h', 'Na may mag-igib para sa akin. Ayan, dumating ka!', 'For someone to fetch my water. And here you are!', 'laugh']],
+    [['h', 'Sumigaw ka sa balon, Kap. Sasagot ’yan!', 'Shout into the well, Kap. It answers!'], ['k', 'Sino ang pinakamasipag dito?', 'Who works the hardest here?', 'cheer'], ['h', '...Si Ate Rosing daw!', '...It says Ate Rosing!', 'laugh']]],
+  palaruan: [
+    [['h', 'Karera tayo sa padulasan, Kap!', 'Race you to the slide, Kap!', 'hop'], ['k', 'Matanda na ako para diyan.', 'I’m too old for that.', 'no'], ['h', 'Eh bakit nauna ka pa?', 'Then why did you get there first?', 'swap']],
+    [['h', 'Taya ka, Kap!', 'Tag! You’re it, Kap!', 'hop'], ['k', 'Ha? Hindi pa ako kasali!', 'What? I wasn’t even playing!', 'no'], ['h', 'Kasali ka na. Habol!', 'You are now. Catch me!', 'swap']]],
+  jeep: [
+    [['h', 'Kasya pa! Dalawa pa sa kaliwa!', 'Still room! Two more on the left!', 'cheer'], ['k', 'Ako lang po ang sakay ninyo.', 'I’m your only passenger.'], ['h', 'Kaya nga. Usog pa nang konti!', 'Exactly. Scoot over a little!', 'laugh']],
+    [['k', 'Bayad po!', 'Here’s my fare!'], ['h', 'Saan ang baba mo, Kap?', 'Where do you get off, Kap?'], ['k', 'Diyan lang po, sa munisipyo.', 'Just there, at the town hall.'], ['h', 'Kap, hindi pa tayo umaandar.', 'Kap, we haven’t moved yet.', 'laugh']]],
+  palengke: [
+    [['h', 'Kap, hindi ako tsismosa, ha...', 'Kap, I’m not one to gossip, but...'], ['k', 'Pero?', 'But?'], ['h', 'Pero umupo ka muna. Mahaba ito.', 'But sit down first. This is a long one.', 'laugh']],
+    [['h', 'Sariwa ang isda ko, Kap. Tumatalon pa!', 'My fish is so fresh, it still jumps!', 'toss:fish'], ['k', 'Nasa ulo ko na nga po.', 'Yes, right onto my head.', 'no'], ['h', 'O, ’di ba? Libreng sumbrero!', 'See? Free hat!', 'laugh']]],
+  eskwela: [
+    [['h', 'Kap, may limang mangga ka. Kinuha ko ang dalawa. Ano ang natira?', 'Kap, you have five mangoes. I take two. What’s left?'], ['k', 'Tampo po, Ma’am.', 'Hurt feelings, Ma’am.', 'no'], ['h', '...Puwede na rin.', '...I’ll accept that.', 'laugh']],
+    [['h', 'Klase, sino ang nagdala ng manok?', 'Class, who brought a chicken?', 'hen'], ['k', 'Present daw po, Ma’am.', 'It says “present,” Ma’am.'], ['h', 'Mabuti pa siya, maaga!', 'At least that one is early!', 'laugh']]],
+  panaderya: [
+    [['h', 'Kap, mainit pa ang pandesal!', 'Kap, the pandesal is still hot!', 'toss:pandesal'], ['k', 'Aray, mainit nga!', 'Ouch, it really is!', 'hop'], ['h', 'Sabi sa ’yo!', 'I told you!', 'laugh']],
+    [['k', 'Bakit po lumiliit ang pandesal?', 'Why is the pandesal getting smaller?'], ['h', 'Hindi lumiliit, Kap. Lumalaki ka lang!', 'It isn’t, Kap. You’re just growing!', 'laugh'], ['k', '...May punto ka.', '...Fair point.']]],
+  palaisdaan: [
+    [['h', 'Shhh, Kap. Natutulog ang mga isda.', 'Shhh, Kap. The fish are asleep.'], ['k', 'Paano ninyo nalaman?', 'How can you tell?'], ['h', 'Mula Lunes, wala pang kumakagat.', 'Not one bite since Monday.', 'no']],
+    [['h', 'Ganito kalaki ang nahuli ko, Kap!', 'The one I caught was this big, Kap!', 'cheer'], ['k', 'Nasaan na po?', 'Where is it now?'], ['h', 'Nakawala. Pero ganito talaga kalaki!', 'It got away. But it really was this big!', 'cheer']]],
+  klinika: [
+    [['h', 'Hinga nang malalim, Kap.', 'Take a deep breath, Kap.'], ['k', 'Hhhhh...', 'Hhhhh...', 'hop'], ['h', 'Good. Maliit lang naman ang karayom.', 'Good. It’s only a small needle.'], ['k', 'Magaling na po ako!', 'I’m all better now!', 'flee']],
+    [['h', 'Ano ang masakit, Kap?', 'What hurts, Kap?'], ['k', 'Balikat po, sa kabubuhat ng bahay.', 'My shoulders, from carrying houses.'], ['h', 'Reseta: isang pandesal at isang siesta.', 'My advice: one pandesal and one nap.', 'laugh']]],
+  entablado: [
+    [['h', 'Kap, kanta ka naman!', 'Kap, sing us a song!'], ['k', 'Laaa, la-la, LAAAA!', 'Laaa, la-la, LAAAA!', 'sing'], ['h', 'Ayan, pati manok, umalis.', 'Look, even the chicken left.', 'hen']],
+    [['h', 'Sayaw tayo, Kap! Kaliwa, kanan!', 'Let’s dance, Kap! Left, right!', 'laugh'], ['k', 'Parehong kaliwa ang paa ko.', 'I have two left feet.', 'no'], ['h', 'Tamang-tama! Puro kaliwa na lang tayo!', 'Perfect! We’ll only go left!', 'laugh']]],
+  munisipyo: [
+    [['h', 'Kap, may meeting tayo tungkol sa mga meeting.', 'Kap, we have a meeting about meetings.'], ['k', 'Kailan?', 'When?'], ['h', 'Pag-uusapan pa natin sa meeting.', 'We’ll discuss that at the meeting.', 'laugh']],
+    [['h', 'Pirma rito, Kap. At rito. At rito.', 'Sign here, Kap. And here. And here.'], ['k', 'Para saan ito?', 'What is it for?'], ['h', 'Order ng merienda. Napakahalaga!', 'Our snack order. Very important!', 'cheer']]],
+};
+// The request of the day. {o} is the owner of the next house the player will carry.
+const REQS = [
+  ['Kap, lilipat si {o} pero kulang ang bubuhat. Tulungan natin!', 'Kap, {o} is moving but there aren’t enough hands. Let’s help!'],
+  ['Kap, baka umulan bukas. Mailipat na sana ngayon ang bahay ni {o}!', 'Kap, it may rain tomorrow. Let’s move {o}’s house today!'],
+  ['Nakaimpake na si {o}, Kap. Pati manok, nasa bayong na!', '{o} is all packed, Kap. Even the chicken is in a bag!'],
+  ['Nagluto ako ng pancit para sa bubuhat ng bahay ni {o}. Tawagin mo na sila, Kap!', 'I cooked pancit for everyone who carries {o}’s house. Call them over, Kap!'],
+  ['Kap, kanina pa naghihintay si {o} sa hagdan. Buhatin na natin ang bahay!', 'Kap, {o} has been waiting on the front steps. Let’s lift that house!'],
+  ['Nagkalat ang mga kapitbahay sa plaza, Kap. Ayusin mo ang pila para kay {o}!', 'The plaza is a crowd, Kap. Line everyone up to help {o}!'],
+  ['Gusto ni {o} na malapit sa atin, Kap. Miss na raw niya ang tsismis!', '{o} wants to live closer to us, Kap. Too far from the gossip!'],
+  ['Ang ganda ng araw, Kap! Bagay na bagay sa paglipat ni {o}.', 'What a lovely day, Kap! Just right for moving {o}’s house.'],
+  ['Kap, ang lakas daw tumilaok ng tandang sa tabi ni {o}. Lipat bahay na!', 'Kap, the rooster beside {o} is too loud. Time to move that house!'],
+  ['May utang akong buhat kay {o}, Kap. Bayaran na natin ngayon!', '{o} once helped carry my house, Kap. Let’s return the favor!'],
+];
+const REQ_ME = ['Kap, ako naman ang lilipat ngayon. Matutulungan mo ba ako?', 'Kap, it’s my turn to move today. Can you help me?'];
+const THANKS = [['h', 'Salamat, Kap! Ang galing ng bayanihan natin.', 'Thank you, Kap! What a team we make.', 'laugh'], ['h', 'Pahinga ka muna. Bukas, may bago ulit!', 'Now take a rest. I’ll have a new one tomorrow!']];
+const GIFT = ['h', 'Para sa ’yo, Kap. Salamat sa pagdalaw!', 'For you, Kap. Thanks for dropping by!', 'heart'];
+
+// ---------- How the Kapitan looks ----------
+const KSHIRT = ['#FFF3DC', '#FFB627', '#5DA271', '#6FC3EA', '#D9694A', '#A77BD6'], KHAIR = ['short', 'tails', 'bun', 'white', 'bald'], KHAT = ['none', 'salakot', 'buri', 'cap', 'flower'];
+const buriHat = () => [part(CY(.56, .56, .035, 26), '#F1DDA6', 0, -.06, 0), part(CY(.27, .34, .24, 22), '#F1DDA6', 0, .06, 0), part(CY(.325, .345, .07, 22), '#D9694A', 0, -.01, 0)];
+const kapHat = k => k === 'salakot' ? hat('y') : k === 'buri' ? buriHat() : k === 'cap' ? hat('r') : k === 'flower' ? hat('p').map(g => g.clone().applyMatrix4(at(.2, -.02, .05, 0, .8))) : [];
+// The sash and gold star stay whatever else is chosen, so the Kapitan is always easy to spot
+const kapSash = shirt => [move([part(new THREE.TorusGeometry(.208, .036, 8, 28), KSHIRT[shirt] === '#FFB627' ? '#D9694A' : '#FFB627', 0, 0, 0, 0, Math.PI / 2, 0, .95, 1.06, 1)], new Matrix4().compose(new Vector3(0, .34, 0), new Quaternion().setFromEuler(new Euler(0, 0, -.7)), new Vector3(1, 1, 1))), part(S(.055, 10, 8), '#FFF0C2', -.075, .42, .185, 0, 0, 0, 1, 1, .5)];
+const lookOf = () => save.kap || { skin: 0, hair: 0, shirt: 0, hat: 2 };
+const makeKap = (look = lookOf()) => { const c = makeChibi('K', 0, false, look); c.g.traverse(o => o.userData.shared = true); return c; };
+
+const Kap = (() => {
+  let look, after, faces = {};
+  function photoOf(l, w = 300, h = 220, d = 3.1, y = .74) { const c = makeKap(l); c.face = c.g.rotation.y = .1; poseChibi(c, 1, 9); return snap(w, h, d, y, c.g); }
+  const face = () => { const l = lookOf(), k = JSON.stringify(l); return faces[k] ||= photoOf(l, 128, 128, 2.1, .88); };
+  const hostFace = id => faces[id] ||= (() => { const [, c, v, lola] = HOSTS[id], q = makeChibi(c, v, lola); poseChibi(q, 1, 9); return snap(128, 128, 2.1, .88, q.g); })();
+  function draw() {
+    $('kapPic').src = photoOf(look); const rows = [['skin', SKIN], ['hair', KHAIR], ['shirt', KSHIRT], ['hat', KHAT]];
+    $('kapRows').innerHTML = rows.map(([k, list]) => `<div role="group" aria-label="${T(k === 'hat' ? 'hatT' : k)}">${list.map((v, i) => `<button data-k="${k}" data-i="${i}" aria-pressed="${look[k] === i}" aria-label="${T(k === 'hat' ? 'hatT' : k)} ${i + 1}">${v[0] === '#' ? `<i style="background:${v}"></i>` : `<img alt="" src="${k === 'hair' ? photoOf({ ...look, hair: i, hat: 0 }, 80, 80, 2.1, .8) : photoOf({ ...look, hat: i }, 80, 80, 2.2, .9)}">`}</button>`).join('')}</div>`).join('');
+  }
+  function pick(fn) { after = fn; look = { ...lookOf() }; draw(); show('kapS'); }
+  function wire() {
+    $('kapRows').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; Sound.start(); Sound.fx('seat'); look[b.dataset.k] = +b.dataset.i; draw(); });
+    click('kapOk', () => { save.kap = { ...look }; keep(); hide('kapS'); Sound.fx('full'); if (mode === 'barrio') Town.newKap(); const f = after; after = null; f?.(); });
+  }
+  return { pick, face, hostFace, wire };
+})();
+
+// ---------- One small request a day. Missing a day costs nothing. ----------
+function today() {
+  const n = dayNow(), b = save.built; if (save.day.n !== n) save.day = { n, ask: null, heart: null, got: false, said: false, done: false, thx: false };
+  const d = save.day; if (!d.ask) d.ask = b.length ? b[(n * 5 + 2) % b.length] : 'store'; // before anything is built, Aling Nena waits at her empty lot
+  if (!d.heart) { const r = b.filter(x => x !== d.ask); if (r.length) d.heart = r[(n * 3 + 1) % r.length]; } return d;
+}
+function nextUp() { const s = save.lv === DAY ? save.home || { lv: 0, taps: [] } : save, n = LEVELS.findIndex((l, i) => !save.done.includes(i)); return save.done.includes(s.lv) && !s.taps.length && n >= 0 ? n : s.lv; } // the house the Play button opens
+function askLine() { const o = LEVELS[nextUp()].owner, r = o === HOSTS[save.day.ask][0] ? REQ_ME : REQS[save.day.n % REQS.length]; return ['h', ...r.map(t => t.replace('{o}', o)), 'ask']; }
+function granted() { const d = save.day; if (!d.said || d.done) return null; d.done = true; save.extra++; return HOSTS[d.ask][0]; } // called once a house has been carried
+
 // ===== THE BARRIO: every house carried lives here, and hearts build the shared places =====
 const HEARTS = 3; // for the first time each house is carried
 const BUILDS = [ // every 20 houses give 60 hearts, and every 5 buildings cost 60
@@ -5534,7 +5672,7 @@ const BUILDS = [ // every 20 houses give 60 hearts, and every 5 buildings cost 6
 ];
 const BLOCKS = Math.ceil(LEVELS.length / 4), PUROK = 6.3, blockZ = k => -k * PUROK;
 const lotAt = i => { const k = i >> 2, q = i & 3; return [q & 1 ? 3.75 : -3.75, blockZ(k) + (q < 2 ? 1.55 : -1.5), q & 1 ? -.3 : .3]; };
-const hearts = () => save.done.length * HEARTS + save.daily.n - BUILDS.reduce((a, b) => a + (save.built.includes(b.id) ? b.cost : 0), 0);
+const hearts = () => save.done.length * HEARTS + save.daily.n + save.extra - BUILDS.reduce((a, b) => a + (save.built.includes(b.id) ? b.cost : 0), 0);
 
 // ---------- Models ----------
 function miniHouse(o) { // a light version of the bahay kubo, so all of them stay smooth
@@ -5637,6 +5775,8 @@ const Town = (() => {
   const sc = new THREE.Scene(); sc.background = new THREE.Color('#A9C77A'); sc.add(new THREE.HemisphereLight('#FFF1DC', '#D49A72', 2.0));
   const lamp = new THREE.DirectionalLight('#FFD39A', 2.5); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); Object.assign(lamp.shadow.camera, { left: -13, right: 13, top: 19, bottom: -19, near: 1, far: 70 }); lamp.shadow.bias = -.001; lamp.shadow.normalBias = .05; sc.add(lamp, lamp.target);
   const houses = [], lots = [], built = {}, folk = [], parols = []; let ready = false, strings, z = 0, vz = 0, drag = null, z0 = 0, z1 = 0;
+  // The Kapitan and the neighbors who look after the buildings
+  let kap, scn = null, hen, item; const hosts = {}, askSign = sign('!', 118, '#D9694A'), ZF = 2.45; let mark, gift;
   const midZ = blockZ((BLOCKS - 1) / 2);
   function ground() {
     const p = [part(new THREE.PlaneGeometry(260, 260), '#A9C77A', 0, -.06, midZ, -Math.PI / 2)];
@@ -5657,39 +5797,202 @@ const Town = (() => {
     LEVELS.forEach((l, i) => { const [x, zz, r] = lotAt(i), m = mesh(miniHouse(l)), e = mesh(lotParts(1.35, 1.05), false); m.position.set(x, 0, zz); m.rotation.y = r; e.position.set(x, 0, zz); houses.push(m); lots.push(e); sc.add(m, e); });
     BUILDS.forEach((b, k) => { const m = mesh(b.parts()), e = mesh(lotParts(1.6, 1.7), false); m.position.set(0, 0, blockZ(k)); e.position.copy(m.position); built[b.id] = { m, e }; sc.add(m, e); });
     for (let k = 0; k < BLOCKS; k++) for (const s of [-1, 1]) { const m = new THREE.Group(), lamp = mesh(parolParts(PARTYC[(k * 2 + (s > 0)) % 5]), false); lamp.scale.setScalar(1.3); lamp.position.set(-s * .55, 2.55, .05); m.add(lamp, mesh([part(CY(.05, .06, 3.3, 8), BAMBOO2, 0, 1.65, 0), part(CY(.03, .03, .75, 6), BAMBOO2, -s * .3, 3.2, 0, 0, 0, Math.PI / 2)], false)); m.lamp = lamp; m.position.set(s * 2.45, 0, blockZ(k) + 3.25); parols.push(m); sc.add(m); }
-    for (let k = 0; k < 8; k++) { const c = makeChibi('yrgbp'[k % 5], k * 5 + 1); c.g.scale.setScalar(.82); c.k = k; folk.push(c); sc.add(c.g); } }
+    for (let k = 0; k < 8; k++) { const c = makeChibi('yrgbp'[k % 5], k * 5 + 1); c.g.scale.setScalar(.82); c.k = k; folk.push(c); sc.add(c.g); }
+    BUILDS.forEach((b, k) => { const [, c, v, lola] = HOSTS[b.id], h = makeChibi(c, v, lola); Object.assign(h, { id: b.id, want: 'idle', home: [1.55, blockZ(k) + ZF] }); h.g.position.set(h.home[0], 0, h.home[1]); hosts[b.id] = h; sc.add(h.g); });
+    mark = askSign(); mark.scale.set(1.25, 1.25, 1); gift = mesh(heartParts(2.2), false); hen = mesh(chickenParts('#FFFFFF')); hen.visible = false; hen.scale.setScalar(1.2); sc.add(mark, gift, hen); newKap(-1.2, blockZ(BUILDS.findIndex(b => b.id === save.day.ask)) + ZF); }
+  function newKap(x, z) { const p = kap?.g.position; if (kap) sc.remove(kap.g); kap = Object.assign(makeKap(), { want: 'idle' }); kap.g.position.set(x ?? p.x, 0, z ?? p.z); sc.add(kap.g); if (!scn) kap.want = 'cheer', kap.until = clock + 1.6; asks(); }
   function sync() { houses.forEach((m, i) => { m.visible = save.done.includes(i) && save.seen.includes(i); lots[i].visible = !m.visible; m.scale.setScalar(.66); });
     for (const b of BUILDS) { built[b.id].m.visible = save.built.includes(b.id); built[b.id].e.visible = !save.built.includes(b.id); built[b.id].m.scale.setScalar(1); } strings.visible = save.built.includes('fiesta'); parols.forEach((m, i) => { m.visible = i < Math.min(save.lit, save.daily.n); });
-    const n = Math.min(folk.length, Math.ceil(save.seen.length / 2)); folk.forEach((c, k) => { c.g.visible = k < n; }); }
+    const n = Math.min(folk.length, Math.ceil(save.seen.length / 2)); folk.forEach((c, k) => { c.g.visible = k < n; }); for (const id in hosts) hosts[id].g.visible = save.built.includes(id) || save.day.ask === id; asks(); }
   async function pop(m, s) { m.visible = true; Sound.fx('thud'); dust(m.position.x, m.position.z + 1, 10, .6); await tw(.55, k => { m.scale.set(s * (2 - k), s * k, s * (2 - k)); }, ease.back); m.scale.setScalar(s); sparkle(m.position.x, 2.2, m.position.z + .6, 22); }
   async function arrive() { // houses carried since the last visit drop onto their lots
     const fresh = save.done.filter(i => !save.seen.includes(i)).sort((a, b) => a - b); if (save.lit < save.daily.n) { const m = parols[save.lit]; save.lit = save.daily.n; keep(); if (m) { focus(m.position.z); await wait(.6); await pop(m, 1); Sound.fx('full'); await wait(.5); } sync(); } if (!fresh.length) return; focus(lotAt(fresh[0])[1]); save.seen = save.done.slice(); keep(); await wait(.5);
     for (const i of fresh) { focus(lotAt(i)[1]); lots[i].visible = false; Sound.fx('full'); await pop(houses[i], .66); await wait(.12); } sync(); }
+  // The strip under the hearts: today's request
+  function asks() { const d = today(), n = HOSTS[d.ask][0], e = $('askB'); $('kapB').firstElementChild.src = Kap.face(); $('kapB').setAttribute('aria-label', T('kapA')); e.classList.toggle('off', d.thx); e.classList.toggle('on', d.said && !d.done); e.classList.toggle('done', d.done); e.firstElementChild.src = Kap.hostFace(d.ask); e.lastElementChild.textContent = d.done ? T('askDone') : T(d.said ? 'askOn' : 'askNew')(n); }
+
+  // ---------- Short scenes: the Kapitan visits a building ----------
+  const kOf = id => BUILDS.findIndex(b => b.id === id);
+  function visit(id, asked = !save.day.said) { // `asked`: hear today's request, from the strip or the first time its neighbor is tapped
+    if (scn) return; const d = today(), h = hosts[id], z = blockZ(kOf(id)) + ZF + .25; let lines, ask = false;
+    if (id === d.ask && !d.done && asked) { lines = [askLine()]; ask = true; d.said = true; } else if (id === d.ask && !d.thx) { lines = THANKS; d.thx = true; }
+    else { const v = save.vis[id] || 0; lines = SCENES[id][v % SCENES[id].length].slice(); save.vis[id] = v + 1; if (d.heart === id && !d.got) lines.push(GIFT); } keep();
+    scn = { id, h, k: kOf(id), z, lines, i: -1, ask, t: -9 }; $('town').classList.add('busy'); sayTo = null; sayEl.style.opacity = 0; if (Math.abs(kap.g.position.z - z) > 4) kap.g.position.set(-2.2, 0, z + 3.2);
+    kap.to = [-.8, z]; h.to = [.8, z]; kap.want = h.want = 'idle'; kap.aim = .5; h.aim = -.5; goal = null; vz = 0; clearView(); frameScene(); aim('scene', .8); show('talk'); next();
+  }
+  function clearView() { BUILDS.forEach((b, k) => { if (k < scn.k) { built[b.id].m.visible = hosts[b.id].g.visible = false; } }); strings.children.forEach((m, k) => { m.visible = k > scn.k; }); parols.forEach((m, i) => { if (i >> 1 < scn.k) m.visible = false; }); } // nothing between the camera and the talk
+  function frameScene() { if (!scn) return; const half = Math.tan(13 * Math.PI / 180), d = Math.max(17, 2.35 / (half * Math.min(W / Hh, 1.2))); plan.scene = { x: 0, y: 1.35, z: scn.z - 1.1, th: 0, el: .46, d, fov: 26, off: 70 }; }
+  function next() {
+    if (!scn || clock - scn.t < .3 || (scn.ask && scn.i >= 0)) return; if (scn.i >= 0) Sound.fx('seat'); if (++scn.i >= scn.lines.length) return done(); scn.t = clock; if (item) item.visible = false;
+    const [who, tl, en, act] = scn.lines[scn.i], el = $('talk'); el.querySelector('img').src = who === 'k' ? Kap.face() : Kap.hostFace(scn.id); el.querySelector('b').textContent = who === 'k' ? T('kap') : HOSTS[scn.id][0]; el.querySelector('p').textContent = save.lang === 'tl' ? tl : en; $('askR').style.display = scn.ask ? '' : 'none'; $('talkN').classList.toggle('off', scn.ask);
+    for (const c of [kap, scn.h]) { if (c.pose === 'sleep') c.nap(false); c.want = 'idle'; } doAct(act, who === 'k' ? kap : scn.h, who === 'k' ? scn.h : kap);
+  }
+  function done(stay) { const s = scn; scn = null; hide('talk'); $('town').classList.remove('busy'); if (item) item.visible = false; if (!s) return; s.h.to = s.h.home; s.h.aim = 0; s.h.want = kap.want = 'idle'; if (s.h.pose === 'sleep') s.h.nap(false); kap.to = [-1.2, s.z]; kap.aim = 0; strings.children.forEach(m => { m.visible = true; }); sync(); tray(); if (!stay) { z = clampZ(blockZ(s.k)); plan.barrio.z = z; aim('barrio', .7); } }
+  const hopOnce = c => tw(.4, (e, k) => { c.hop = Math.sin(k * Math.PI) * .45; }, ease.lin).then(() => { c.hop = 0; });
+  function doAct(a, me, you) { const [n, what] = (a || '').split(':'), p = me.g.position;
+    if (n === 'laugh') { me.want = you.want = 'cheer'; Sound.fx('wake'); } else if (n === 'cheer' || n === 'ask') { me.want = 'cheer'; Sound.fx(n === 'ask' ? 'full' : 'wake'); } else if (n === 'lift') me.want = 'carry';
+    else if (n === 'sleep') { me.want = 'sleep'; me.nap(true); Sound.fx('snore'); } else if (n === 'full') Sound.fx('full'); else if (n === 'hop') { Sound.fx('pop'); hopOnce(me); }
+    else if (n === 'no') { Sound.fx('pop'); tw(.6, (e, k) => { me.shake = Math.sin(k * Math.PI * 5) * .5 * (1 - k * .6); }, ease.lin).then(() => { me.shake = 0; }); }
+    else if (n === 'sing') { me.want = 'cheer'; Sound.fx('win'); sparkle(p.x, 1.6, p.z, 14); } else if (n === 'swap') { Sound.fx('wake'); const x = kap.to?.[0] ?? kap.g.position.x; kap.to = [-x, scn.z + .5]; scn.h.to = [x, scn.z - .2]; kap.aim = -Math.sign(-x) * .5; scn.h.aim = -Math.sign(x) * .5; dust(p.x, p.z, 6); }
+    else if (n === 'flee') { Sound.fx('step'); me.to = [-2.6, scn.z + 1.2]; dust(p.x, p.z, 8, .4); }
+    else if (n === 'hen') { const z = scn.z + .75; hen.visible = true; Sound.fx('cluck'); let q = 0; tw(1.5, (e, k) => { hen.position.set(-3.2 + 6.4 * k, Math.abs(Math.sin(k * 26)) * .25, z); hen.rotation.set(0, Math.PI / 2, Math.sin(k * 34) * .22); if (k * 5 > q) { q++; dust(hen.position.x, z, 2, .25); if (q === 3) Sound.fx('cluck'); } }, ease.lin).then(() => { hen.visible = false; }); }
+    else if (n === 'toss') toss(what, me, you); else if (n === 'heart') { save.day.got = true; save.extra++; keep(); me.want = you.want = 'cheer'; Sound.fx('full'); const g = gift; g.visible = true; const x0 = p.x; tw(.9, (e, k) => { g.position.set(x0 + (you.g.position.x - x0) * e, 1.5 + Math.sin(k * Math.PI) * .8, scn ? scn.z : p.z); }, ease.lin).then(() => { g.visible = false; sparkle(you.g.position.x, 1.6, you.g.position.z, 20); Sound.fx('win'); }); } }
+  const THINGS = { ball: () => [part(S(.2), '#FF9A3D', 0, 0, 0), part(new THREE.TorusGeometry(.2, .012, 5, 22), DARK, 0, 0, 0)], mango: () => [part(S(.17), '#FFB627', 0, 0, 0, 0, 0, 0, .85, 1.25, .85), part(S(.07, 8, 6), '#5DA271', .05, .22, 0, 0, 0, .5, 1.4, .3, .8)], pandesal: () => [part(S(.18), '#D9954A', 0, 0, 0, 0, 0, 0, 1.25, .8, 1)], fish: () => [part(S(.18), '#8ED1E8', 0, 0, 0, 0, 0, 0, 1.5, .8, .5), part(new THREE.ConeGeometry(.13, .2, 4), '#4FA9CB', -.32, 0, 0, 0, 0, -Math.PI / 2, 1, 1, .4), part(S(.03, 6, 5), DARK, .17, .04, .08)] };
+  async function toss(what, me, you) { if (item) { sc.remove(item); item.geometry.dispose(); } const m = item = mesh(THINGS[what]()), top = what === 'mango' ? 3.4 : 1, x0 = me.g.position.x; sc.add(m); me.want = 'cheer';
+    const go = (d, f) => tw(d, (e, k) => { m.position.z = you.g.position.z + .05; m.rotation.z = k * 7; f(k); }, ease.lin), head = 1.42;
+    m.position.set(x0, top, you.g.position.z); await wait(.45); await go(.6, k => { const x = you.g.position.x; m.position.x = x0 + (x - x0) * k; m.position.y = top + (head - top) * k + Math.sin(k * Math.PI) * (what === 'mango' ? 0 : 1.5); if (what === 'mango') m.position.x = x; if (what === 'mango') m.position.y = top - (top - head) * k * k; });
+    Sound.fx('thud'); sparkle(you.g.position.x, 1.5, you.g.position.z, 10); tw(.3, (e, k) => { you.sq = Math.sin(k * Math.PI) * .7; }, ease.lin).then(() => { you.sq = 0; }); await go(.7, k => { m.position.x = you.g.position.x - Math.sign(x0) * -k * .7; m.position.y = head * (1 - k) + Math.sin(k * Math.PI) * .7 + .18 * k; }); }
+  function moveActor(c, dt) { const p = c.g.position; if (c.to) { const dx = c.to[0] - p.x, dz = c.to[1] - p.z, d = Math.hypot(dx, dz), s = 4.6 * dt; if (d <= s) { p.x = c.to[0]; p.z = c.to[1]; c.to = null; c.face = c.aim || 0; } else { p.x += dx / d * s; p.z += dz / d * s; c.face = Math.atan2(dx, dz); c.pose = 'run'; } } if (!c.to) { if (c.until && clock > c.until) { c.until = 0; c.want = 'idle'; } c.pose = c.want; } poseChibi(c, clock, dt); }
+
   let goal = null; const clampZ = v => Math.max(z0, Math.min(z1, v)), focus = v => { goal = clampZ(v); vz = 0; };
   function fitTown() { // whole width of the barrio, as close as that allows
-    const asp = W / Hh, half = Math.tan(13 * Math.PI / 180), d = Math.max(24, 5.9 / (half * Math.min(asp, 1.2))), el = .62, trayPx = $('tray').offsetHeight || 170, topPx = 76, off = (trayPx - topPx) / 2, unit = Hh / (2 * half * d); // pixels in one unit
+    const asp = W / Hh, half = Math.tan(13 * Math.PI / 180), d = Math.max(24, 5.9 / (half * Math.min(asp, 1.2))), el = .62, trayPx = $('tray').offsetHeight || 170, topPx = $('town').firstElementChild.offsetHeight + 12, off = (trayPx - topPx) / 2, unit = Hh / (2 * half * d); // pixels in one unit
     const see = (Hh - trayPx - topPx) / unit / Math.sin(el) / 2; z1 = 5.2 - see; z0 = blockZ(BLOCKS - 1) - 4.2 + see; if (z0 > z1) z0 = z1 = (z0 + z1) / 2;
-    plan.barrio = { x: 0, y: 0, z: clampZ(z), th: 0, el, d, fov: 26, off }; Town.unit = unit * Math.sin(el); z = clampZ(z); }
-  function enter() { if (!ready) init(); tweens = []; fast = 1; mode = 'barrio'; hud(); hide('home', 'won', 'stuck', 'menu', 'meet'); handEl.style.opacity = 0; shoutEl.style.opacity = 0; sayTo = null; sayEl.style.opacity = 0; sc.add(bitMesh); bits.forEach(b => b.life = 0); show('town'); tray(); showNext(); fitTown(); sync(); goal = null; vz = 0; z = clampZ(save.lv >= 0 ? lotAt(save.lv)[1] : blockZ((Math.max(1, Math.min(parols.length, save.daily.n)) - 1) >> 1)); plan.barrio.z = z; shot = 'barrio'; shotT = 1; from = { ...plan.barrio }; flash(); arrive(); }
-  function leave() { hide('town'); scene.add(bitMesh); bits.forEach(b => b.life = 0); flash(); }
+    plan.barrio = { x: 0, y: 0, z: clampZ(z), th: 0, el, d, fov: 26, off }; Town.unit = unit * Math.sin(el); z = clampZ(z); frameScene(); }
+  function enter() { today(); if (!ready) init(); done(true); hen.visible = gift.visible = false; for (const c of [kap, ...Object.values(hosts)]) { c.hop = c.sq = c.shake = 0; if (c.home) { c.to = null; c.g.position.set(c.home[0], 0, c.home[1]); } } tweens = []; fast = 1; mode = 'barrio'; hud(); hide('home', 'won', 'stuck', 'menu', 'meet'); handEl.style.opacity = 0; shoutEl.style.opacity = 0; sayTo = null; sayEl.style.opacity = 0; sc.add(bitMesh); bits.forEach(b => b.life = 0); show('town'); tray(); showNext(); fitTown(); sync(); goal = null; vz = 0; z = clampZ(save.lv >= 0 ? lotAt(save.lv)[1] : blockZ((Math.max(1, Math.min(parols.length, save.daily.n)) - 1) >> 1)); plan.barrio.z = z; shot = 'barrio'; shotT = 1; from = { ...plan.barrio }; flash(); arrive().then(() => { if (!save.kap) Kap.pick(); }); if (Math.abs(kap.g.position.z - z) > 9) kap.g.position.set(-1.2, 0, blockZ(Math.max(0, Math.min(BLOCKS - 1, Math.round(-z / PUROK)))) + ZF); }
+  function leave() { done(true); hide('town'); scene.add(bitMesh); bits.forEach(b => b.life = 0); flash(); }
   function tray() { const box = $('tray').querySelector('.bs'), sx = box.scrollLeft; $('hearts').textContent = hearts(); $('parols').textContent = save.daily.n; $('parolP').style.display = save.daily.n ? '' : 'none'; box.innerHTML = BUILDS.map(b => { const has = save.built.includes(b.id), can = !has && hearts() >= b.cost; return `<button data-b="${b.id}" class="${has ? 'has' : can ? 'can' : ''}" aria-label="${b[save.lang]}, ${has ? T('builtA') : b.cost + ' ' + T('heartsA')}"><img alt="" src="${b.img}"><span>${b[save.lang]}</span><em>${has ? '<svg viewBox="0 0 24 24"><path d="m5 13 5 5 9-11" fill="none" stroke="#3F7F53" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : HEART + b.cost}</em></button>`; }).join(''); box.scrollLeft = sx; }
   function showNext() { const b = BUILDS.find(b => !save.built.includes(b.id)), el = b && $('tray').querySelector(`[data-b=${b.id}]`); if (el) el.parentNode.scrollLeft = el.offsetLeft - 60; }
-  async function tapBuild(id) { const b = BUILDS.find(b => b.id === id), q = built[id]; focus(q.m.position.z); if (save.built.includes(id)) { Sound.fx('click'); sparkle(0, 2, q.m.position.z + 1, 10); return; }
+  async function tapBuild(id) { const b = BUILDS.find(b => b.id === id), q = built[id]; focus(q.m.position.z); if (save.built.includes(id)) { Sound.fx('click'); visit(id); return; }
     if (hearts() < b.cost) { Sound.fx('pop'); note(q.e, T('need')(b.cost - hearts())); return; }
-    save.built.push(id); keep(); tray(); q.e.visible = false; await wait(.25); Sound.fx('win'); await pop(q.m, 1); if (id === 'fiesta') strings.visible = true; confetti(0, 4, q.m.position.z + 1, 60); folk.forEach(c => c.party = clock + 3); }
+    save.built.push(id); keep(); tray(); q.e.visible = false; await wait(.25); Sound.fx('win'); await pop(q.m, 1); hosts[id].g.visible = true; hosts[id].want = 'cheer'; hosts[id].until = clock + 3; dust(hosts[id].home[0], hosts[id].home[1], 6); asks(); if (id === 'fiesta') strings.visible = true; confetti(0, 4, q.m.position.z + 1, 60); folk.forEach(c => c.party = clock + 3); }
   const spotV = {}; function note(o, t) { spotV.g = { position: o.position }; bubble(spotV, t); }
-  function tapAt(px, py) { let best = -1, bd = Town.unit * 1.7; LEVELS.forEach((l, i) => { V.copy(houses[i].position); V.y += .7; V.project(cam); const d = Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py); if (d < bd) { bd = d; best = i; } });
+  const far = (p, y, px, py) => { V.copy(p); V.y += y; V.project(cam); return Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py); };
+  function tapAt(px, py) { // people first, then buildings, then houses
+    const near = Math.max(30, Town.unit * .75); let who = null, wd = near; for (const c of [kap, ...folk, ...Object.values(hosts)]) if (c.g.visible) { const d = Math.min(far(c.g.position, .5, px, py), c.id && c.id === marked() ? far(c.g.position, 1.9, px, py) : 1e9); if (d < wd) { wd = d; who = c; } }
+    if (who === kap) { Sound.fx('pop'); kap.want = 'cheer'; kap.until = clock + 1.4; return bubble(kap, T('me')); } if (who?.id) { Sound.fx('click'); return visit(who.id); }
+    if (who) { Sound.fx('pop'); who.party = clock + 1.6; return bubble(who, clock * 7 % 3 < 1 ? T('hello')(new Date().getHours()) : T('chat')[(clock * 7 | 0) % 5], 1.8); }
+    let b = null, md = Town.unit * 2.1; BUILDS.forEach(q => { const d = far(built[q.id].m.position, built[q.id].m.visible ? 1 : 0, px, py); if (d < md) { md = d; b = q; } });
+    if (b && !LEVELS.some((l, i) => far(houses[i].position, .7, px, py) < md)) { const el = $('tray').querySelector(`[data-b=${b.id}]`); el.parentNode.scrollLeft = el.offsetLeft - 60; if (built[b.id].m.visible) { Sound.fx('click'); return visit(b.id); } if (b.id === save.day.ask) return visit(b.id); Sound.fx('pop'); return note(built[b.id].e, `${b[save.lang]}: ${b.cost} ${T('heartsA')}`); }
+    tapHouse(px, py); }
+  const marked = () => !save.day.said ? save.day.ask : null;
+  function tapHouse(px, py) { let best = -1, bd = Town.unit * 1.7; LEVELS.forEach((l, i) => { V.copy(houses[i].position); V.y += .7; V.project(cam); const d = Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py); if (d < bd) { bd = d; best = i; } });
     if (best < 0) return; Sound.fx('pop'); const m = houses[best]; if (m.visible) { note(m, `${T('house')} ${LEVELS[best].owner}`); tw(.4, (e, k) => m.scale.set(.66, .66 * (1 + Math.sin(k * Math.PI) * .14), .66), ease.lin); } else note(lots[best], `${T('level')} ${best + 1}`); }
-  const down = e => { drag = { y: e.clientY, x: e.clientX, z, last: e.clientY, moved: false }; vz = 0; goal = null; },
+  const down = e => { if (scn) return; drag = { y: e.clientY, x: e.clientX, z, last: e.clientY, moved: false }; vz = 0; goal = null; },
     mv = e => { if (!drag) return; const dy = e.clientY - drag.y; if (Math.abs(dy) > 8) drag.moved = true; if (drag.moved) { z = clampZ(drag.z - dy / Town.unit); vz = vz * .5 - (e.clientY - drag.last) / Town.unit * 30; } drag.last = e.clientY; },
     up = e => { if (drag && !drag.moved && e.type === 'pointerup') tapAt(drag.x, drag.y); drag = null; };
   function tick(dt) {
     if (goal !== null) { z += (goal - z) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - z) < .02) goal = null; } else if (!drag && Math.abs(vz) > .05) { z = clampZ(z + vz * dt); vz *= Math.exp(-dt * 4); }
-    plan.barrio.z = z; lamp.position.set(-9, 16, z + 8); lamp.target.position.set(0, 0, z - 1);
+    if (scn) z = clampZ(blockZ(scn.k)); plan.barrio.z = z; lamp.position.set(-9, 16, z + 8); lamp.target.position.set(0, 0, z - 1);
     parols.forEach((m, i) => { m.lamp.rotation.z = Math.sin(clock * 1.3 + i) * .08; });
-    for (const c of folk) if (c.g.visible) { const k = c.k, lane = blockZ(k % 5) + 2.75 + (k > 4 ? .45 : 0), w = clock * (.22 + (k % 3) * .05) + k * 1.7, s = Math.sin(w), v = Math.cos(w), still = Math.abs(v) < .3 || c.party > clock; c.g.position.set(s * 2.9, 0, lane); c.pose = still ? 'cheer' : 'walk'; c.face = still ? 0 : v > 0 ? Math.PI / 2 : -Math.PI / 2; poseChibi(c, clock, dt); }
+    for (const c of folk) if (c.g.visible) { const k = c.k, lane = blockZ(k % 5) + 2.75 + (k > 4 ? .45 : 0), w = clock * (.22 + (k % 3) * .05) + k * 1.7, s = Math.sin(w), v = Math.cos(w), still = Math.abs(v) < .3 || c.party > clock; const aside = scn && scn.k === k % 5; c.side = Math.min(1, Math.max(0, (c.side || 0) + (aside ? dt * 3 : -dt * 3))); c.g.position.set(s * 2.9 * (1 - c.side) + (k > 4 ? 2.7 : -2.7) * c.side, 0, lane - c.side * .6); c.pose = still ? 'cheer' : 'walk'; c.face = still ? 0 : v > 0 ? Math.PI / 2 : -Math.PI / 2; poseChibi(c, clock, dt); }
+    moveActor(kap, dt); for (const id in hosts) if (hosts[id].g.visible) moveActor(hosts[id], dt);
+    const m = marked(), d = save.day, bob = Math.sin(clock * 3) * .12; mark.visible = !!m && !scn; if (m) mark.position.set(hosts[m].g.position.x, 2.05 + bob, hosts[m].g.position.z);
+    if (!scn) { gift.visible = !!d.heart && !d.got && save.built.includes(d.heart); if (gift.visible) { const h = hosts[d.heart].g.position; gift.position.set(h.x, 1.9 + bob, h.z); gift.rotation.y = Math.sin(clock * 1.5) * .5; } } else if (d.heart && !d.got && scn.lines[scn.i]?.[3] !== 'heart') gift.visible = false;
   }
-  return { sc, dim: () => lamp.castShadow = false, enter, leave, tick, tray, tapBuild, down, mv, up, fitTown, unit: 20, get z() { return z; } };
+  const endScene = () => done();
+  return { visit, next, newKap, asks, endScene, get scn() { return scn; }, get kap() { return kap; }, hosts, sc, dim: () => lamp.castShadow = false, enter, leave, tick, tray, tapBuild, down, mv, up, fitTown, unit: 20, get z() { return z; } };
+})();
+
+// ===== THE STORY, "Ang Bagong Barrio": the neighbors move from a rising river to a sunny hill =====
+// One chapter for every ten houses, with a scene before the first and after the last. A scene is 2 or 3 pictures with one line each: [picture, Taglish, English].
+const CHAPTERS = [
+  { tl: 'Ang Paglipat', en: 'The Move',
+    a: [['river', 'Tuwing tag-ulan, tumataas ang ilog sa tabi ng lumang barrio.', 'Every rainy season, the river rises beside the old barrio.'], ['hill', 'Kaya lilipat ang lahat sa maaraw na burol, isa-isang bahay kubo.', 'So everyone will move to a sunny hill, one bahay kubo at a time.'], ['chosen', 'Ikaw ang bago nilang Kapitan. Walang maiiwan!', 'You’re their new Kapitan. Nobody gets left behind!']],
+    b: [['first', 'Nasa burol na ang mga unang pamilya.', 'The first families have reached the hill.'], ['siblings', 'Ang magkapatid? Hindi bumitaw ng kamay, buong biyahe!', 'And the siblings? They held hands the whole way!']] },
+  { tl: 'Unang Gabi', en: 'First Night',
+    a: [['night', 'Unang gabi sa burol. Pagod ang lahat, pero masaya.', 'The first night on the hill. Everyone is tired but happy.'], ['asleep', 'May mga nakatulog na sa plaza. Dahan-dahan lang, Kap!', 'Some fell asleep right in the plaza. Tread softly, Kap!']],
+    b: [['morning', 'Umaga na! Amoy pandesal ang buong burol.', 'Good morning! The whole hill smells of fresh bread.'], ['more', 'Dalawampung bahay na ang nakalipat.', 'Twenty houses have made the move.']] },
+  { tl: 'Tag-ulan', en: 'Rainy Season',
+    a: [['rain', 'Dumating ang ulan, at bumukas ang mga payong.', 'The rain has come, and the umbrellas are open.'], ['flood', 'May mga pamilya pa sa tabi ng ilog. Kailangan nila tayo!', 'Some families are still by the river. They need us!']],
+    b: [['rescue', 'Nabuhat ang mga bahay bago umapaw ang ilog.', 'The houses were carried off before the river spilled over.'], ['rainbow', 'Ligtas na sila! Si Lola Ising na lang ang ayaw umalis.', 'They’re safe! Only Lola Ising still refuses to leave.']] },
+  { tl: 'Bagong Bukid', en: 'New Fields',
+    a: [['farmers', 'Dumating ang mga magsasaka, kasama ang mga kalabaw nila.', 'The farmers arrive with their carabaos.'], ['field', 'Malawak ang lupa sa burol. Panahon na para magtanim!', 'There’s plenty of land on the hill. Time to plant!']],
+    b: [['rice', 'Naitanim na ang unang palay ng bagong barrio.', 'The new barrio’s first rice is in the ground.'], ['buffalo', 'Pahinga muna, kalabaw. Ang galing mo!', 'Rest now, carabao. You did great!']] },
+  { tl: 'Mga Bata', en: 'The Children',
+    a: [['school', 'Bukas na ang eskwela sa burol!', 'The school on the hill is open!'], ['restless', 'May isang batang ayaw pumirmi. Habulin ninyo!', 'One playful kid just won’t stay still. After them!']],
+    b: [['class', 'Tapos na ang unang klase. Walang umiyak, pati si Teacher Grace.', 'The first class is over. Nobody cried, not even Teacher Grace.'], ['tired', 'At ang makulit? Nakatulog din sa wakas.', 'And the restless kid? Asleep at last.']] },
+  { tl: 'Unang Fiesta', en: 'First Fiesta',
+    a: [['lola', 'Sabi noon ni Lola Ising, hindi siya aalis kailanman.', 'Lola Ising always said she would never leave.'], ['asks', '“Sige na nga. Pero bahay ko ang pinakahuling buhatin!”', '“Oh, all right. But carry my house last of all!”']],
+    b: [['last', 'Nakalipat na ang huling bahay. Walang naiwan.', 'The last house has moved. Nobody was left behind.'], ['home', '“Nandito pala kayong lahat. Ito na ang tahanan ko.”', '“So this is where you all are. Then this is my home.”'], ['fiesta', 'Unang fiesta ng bagong barrio. Mabuhay ang bayanihan!', 'The new barrio’s first fiesta. Long live bayanihan!']] },
+];
+const Story = (() => {
+  const sc = new THREE.Scene(), hemi = new THREE.HemisphereLight('#FFF1DC', '#D49A72', 2), lampS = new THREE.DirectionalLight('#FFD39A', 2.5); sc.add(hemi, lampS, lampS.target);
+  lampS.position.set(-7, 12, 9); lampS.castShadow = true; lampS.shadow.mapSize.set(1024, 1024); Object.assign(lampS.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); lampS.shadow.bias = -.001; lampS.shadow.normalBias = .04;
+  const glow = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }), lit = p => new THREE.Mesh(merge([p]), glow);
+  let world = null, cast = [], moves = [], queue = [], i = 0, then = null, age = 0, view0 = {}, on = false;
+
+  // ---------- The set ----------
+  const SKY = { day: ['#A9DBE6', '#FFF1DC', '#D49A72', 2, '#FFD39A', 2.5], dusk: ['#FFC98A', '#FFE3C0', '#C98860', 1.8, '#FFB56A', 2.6], night: ['#2F3F6B', '#8FA3DC', '#4A4A78', 1.35, '#FFC27A', 1.5], rain: ['#9DB4C0', '#DCE8EE', '#8E9A94', 1.9, '#DCE8F0', 1.3], dawn: ['#FFE0B0', '#FFF1DC', '#D9A078', 2, '#FFCB85', 2.7] };
+  const put = (parts, x = 0, y = 0, z = 0, r = 0, s = 1, shadow = true) => { const m = mesh(parts, shadow); m.position.set(x, y, z); m.rotation.y = r; m.scale.setScalar(s); world.add(m); return m; };
+  const kubo = (n, x, z, r = 0, s = .85, y = 0) => put(miniHouse(LEVELS[n]), x, y, z, r, s);
+  const who = (c, v, x, z, pose = 'idle', face = 0, o = {}) => { const q = c === 'K' ? makeKap() : makeChibi(c, v, o.lola); q.g.traverse(m => m.userData.shared = true); q.g.position.set(x, o.y || 0, z); q.g.scale.setScalar(o.s || 1); q.face = q.g.rotation.y = face; q.pose = pose; q.marching = !!o.march; if (pose === 'sleep') q.nap(true); poseChibi(q, clock, 9); cast.push(q); world.add(q.g); return q; };
+  const ise = (x, z, pose, face, o) => who('p', 0, x, z, pose, face, { lola: true, ...o }); // Lola Ising
+  function land(sky, kind = 'hill') {
+    const [bg, h1, h2, hi, sun, si] = SKY[sky]; sc.background = new THREE.Color(bg); hemi.color.set(h1); hemi.groundColor.set(h2); hemi.intensity = hi; lampS.color.set(sun); lampS.intensity = si;
+    const wet = kind === 'river', g = sky === 'night' ? '#6F9A6A' : sky === 'rain' ? '#8FB074' : '#A9C77A', p = [part(CY(1, 1, .1, 48), g, 0, -.05, 0, 0, 0, 0, 34, 1, wet ? 8 : 16)], far = sky === 'night' ? ['#3F5A63', '#4C6C68'] : sky === 'rain' ? ['#8CA79A', '#7F9C88'] : ['#C2D08A', '#8FBE6E'];
+    p.push(part(S(1, 32, 14), far[0], -9, -1, -19, 0, 0, 0, 13, 5.5, 4), part(S(1, 32, 14), far[1], 9, -1, -17, 0, 0, 0, 12, 4, 4));
+    if (!wet) for (let k = 0; k < 14; k++) p.push(part(CIR(1), k % 2 ? '#EBC48F' : '#E6BB84', Math.sin(k * 1.3) * .5, -.01 + (k % 3) * .004, 5 - k * .75, 0, 0, 0, 1.9, 1, .9));
+    for (let k = 0; k < 22; k++) p.push(part(CIR(1), k % 2 ? '#B6D188' : '#9DBD70', Math.sin(k * 7.7) * 6, .004, 5 - (k * 1.7 % 11), 0, 0, 0, .5, 1, .3)); put(p, 0, 0, 0, 0, 1, false);
+    if (wet) water(kind === 'river' && sky === 'rain' ? .1 : 0);
+    if (sky === 'night') { const s = [part(CIR(1), '#FFF3DC', 4.2, 9.6, -26, Math.PI / 2, 0, 0, 1.3, 1, 1.3)]; for (let k = 0; k < 40; k++) s.push(part(S(.07, 6, 4), '#FFF3DC', Math.sin(k * 5.1) * 11, 4.5 + (k * 1.37 % 9), -27, 0, 0, 0, .7 + k % 3 * .4)); world.add(lit(s)); }
+    else if (sky !== 'rain') world.add(lit([part(CIR(1), '#FFF0C2', -4, sky === 'day' ? 10 : 6.5, -30, Math.PI / 2, 0, 0, 2, 1, 2)]));
+    const t = []; for (const [x, z, s] of [[-3.9, -5.2, .95], [4, -5.6, 1.05], [-6.5, -8, 1.1], [6.8, -9, 1]]) t.push(move(palmParts(3.9, x > 0 ? -.4 : .4), at(x, 0, z, x, s))); for (const [x, z] of [[-3.7, -2.6], [3.8, -3], [-3.3, 2.2], [3.5, 1.7]]) t.push(move(bushParts(), at(x, 0, z, x, .75))); put(t);
+  }
+  function water(up) { const g = put([part(BOX(40, .06, 5.4, .01), '#4FA9CB', 0, 0, 0), [0, 1, 2, 3, 4, 5, 6, 7].map(k => part(BOX(2.2, .02, .09, .005), '#BFE6F2', -8 + k * 2.3, .045, Math.sin(k * 2.7) * 1.9))], 0, .05 + up, 3.1, 0, 1, false); moves.push(t => { g.position.x = Math.sin(t * .5) * .6; g.position.y = .05 + up + Math.sin(t * 1.4) * .035; }); }
+  function rain() { const p = []; for (let k = 0; k < 130; k++) p.push(part(BOX(.022, .42, .022, .003), '#E8F4FA', Math.sin(k * 12.9) * 6.5, k * .077 % 10, Math.cos(k * 7.3) * 5.5)); const a = lit(p), b = a.clone(); world.add(a, b); moves.push(t => { a.position.y = -(t * 9 % 10); b.position.y = a.position.y + 10; }); }
+  function brolly(q) { const u = makePayong().g; u.position.copy(q.g.position); u.position.y += .06; u.scale.setScalar(q.g.scale.x); q.pose = 'payong'; world.add(u); return u; }
+  function carried(n, y = .95) { const g = new THREE.Group(), h = mesh(miniHouse(LEVELS[n])); h.scale.setScalar(.95); h.position.y = y; const pole = mesh([-1, 1].map(s => part(CY(.09, .09, 4.3, 10), BAMBOO, 0, y - .02, s * .72, 0, 0, Math.PI / 2))); g.add(h, pole); world.add(g); // people walk below, two rows of four
+    const team = [-1.65, -.55, .55, 1.65].flatMap((x, k) => [who('yrgb'[k], k + 1, x, .72, 'carry', Math.PI / 2, { march: true }), who('gbpy'[k], k + 4, x, -.72, 'carry', Math.PI / 2, { march: true })]);
+    moves.push(t => { const x = -1 + Math.min(1.3, t * .28); g.position.x = x; g.position.y = Math.abs(Math.sin(t * 4)) * .05; g.rotation.z = Math.sin(t * 4) * .025; team.forEach((q, k) => { q.g.position.x = x + [-1.65, -.55, .55, 1.65][k >> 1]; }); if (Math.random() < .08) dust(x + R(-2, 1), .9, 1, .35); }); return g; }
+  const fire = () => { put([0, 1, 2].map(k => part(CY(.09, .09, .9, 8), '#8A5A34', 0, .1, 0, Math.PI / 2, 0, k * 1.05)), 0, 0, .3); const f = lit([part(new THREE.ConeGeometry(.3, .8, 10), '#FF9A3D', 0, .5, 0), part(new THREE.ConeGeometry(.18, .5, 10), '#FFE08A', 0, .42, .16)]); f.position.z = .3; world.add(f); moves.push(t => f.scale.set(1 + Math.sin(t * 11) * .08, 1 + Math.sin(t * 8.3) * .14, 1)); };
+  const lamps = (y = 2.7, z = -.4) => { for (let k = 0; k < 4; k++) { const m = put(parolParts(PARTYC[k]), -2.4 + k * 1.6, y + (k % 3 ? -.12 : 0), z, 0, 1.1, false); moves.push(t => m.rotation.z = Math.sin(t * 1.4 + k) * .1); } put([part(CY(.015, .015, 6.4, 4), DARK, 0, y + .75, z, 0, 0, Math.PI / 2)], 0, 0, 0, 0, 1, false); };
+  const ox = (x, z, r, s = 1.1) => { const m = put(kalabawParts(), x, 0, z, r, s); moves.push(t => m.scale.y = s * (1 + Math.sin(t * 2 + x) * .015)); return m; };
+  const paddy = grown => { const p = [part(BOX(9, .05, 5, .02), '#8A6B45', 0, .02, 1.4), part(BOX(8.7, .05, 4.7, .02), '#8FC9C6', 0, .04, 1.4)]; if (grown) for (let a = 0; a < 13; a++) for (let b = 0; b < 6; b++) p.push([-.3, 0, .3].map(r => part(new THREE.ConeGeometry(.045, .5, 4), r ? '#5DA271' : '#7CC48F', -3.9 + a * .65 + r * .25, .26, -.6 + b * .8, 0, 0, -r))); put(p, 0, 0, 0, 0, 1, false); };
+  const pairUp = (a, b) => { const l = makeLink(), x = (a.g.position.x + b.g.position.x) / 2, z = a.g.position.z; l.arm.position.set(x, .34, z + .1); l.arm.scale.x = Math.abs(a.g.position.x - b.g.position.x) - .42; l.heart.position.set(x, 1.65, z); world.add(l.arm, l.heart); moves.push(t => l.heart.position.y = 1.65 + Math.sin(t * 3) * .06); };
+  const kid = (x, z, pose = 'kid') => { const q = who('r', 5, x, z, pose, 0, { s: .88 }), w = makePinwheel(); w.g.position.set(x - .5, 1.2, z + .12); world.add(w.g); moves.push((t, dt) => { w.top.rotation.z += dt * 8; w.g.position.set(q.g.position.x - .5, 1.2 + q.rig.position.y, q.g.position.z + .12); }); return q; };
+  const doze = q => { const z = zzz(); world.add(z); moves.push(t => { const k = (t * .45 + q.ph) % 1; z.position.set(q.g.position.x + .3, 1.3 + k * .4, q.g.position.z); z.scale.setScalar(.62 + k * .2); z.material.opacity = Math.min(1, k * 6, (1 - k) * 4 + .2); }); return q; };
+  const crowd = (z = .6, pose = 'cheer') => [[-2, 'y', 1], [-1.2, 'g', 2], [1.2, 'b', 3], [2, 'r', 4]].map(([x, c, v]) => who(c, v, x, z, pose, -x * .15));
+
+  const PICS = {
+    river() { land('rain', 'river'); rain(); kubo(1, -1.7, -1.4, .2); kubo(4, 1.8, -2.1, -.25); kubo(8, -.1, -4.4, 0, .75); who('y', 2, -.5, -.05, 'idle', .1); who('p', 1, .35, 0, 'idle', -.1); ise(2.1, -.15, 'idle', -.4); },
+    hill() { land('dawn'); put([part(S(1, 36, 18), '#A9C77A', 0, -.8, -8.5, 0, 0, 0, 5.4, 3.9, 4), [0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = .22 + k * .13, x = Math.sin(k * .8) * .5; return part(CIR(1), k % 2 ? '#EBC48F' : '#E6BB84', x, -.8 + 3.88 * Math.sin(a), -8.5 + 4 * Math.cos(a), Math.PI / 2 - a, 0, 0, .8 - k * .06, 1, .42); })]); kubo(2, .3, -8.2, -.2, .8, 3); const a = who('g', 2, -1.2, .8, 'idle', Math.PI - .2), b = who('r', 3, -.35, 1, 'idle', Math.PI); a.pose = 'cheer'; who('b', 1, .6, .9, 'idle', Math.PI + .2); who('y', 4, 1.4, .7, 'cheer', Math.PI + .3); },
+    chosen() { land('day'); kubo(1, -2.4, -3.3, .25, .8); kubo(6, 2.4, -3.3, -.25, .8); crowd(-.1); ise(-.75, -.75, 'cheer', .1); who('p', 7, .75, -.75, 'cheer', -.1); const k = who('K', 0, 0, .9, 'cheer'); k.g.scale.setScalar(1.25); moves.push(t => { if (Math.random() < .05) confetti(0, 3, 0, 5); }); },
+    first() { land('day'); kubo(0, -2.1, -1.8, .3); kubo(1, 2.1, -1.8, -.3); kubo(2, 0, -4.6, 0, .85); who('y', 2, -1.6, .5, 'cheer', .2); who('g', 5, 1.6, .5, 'cheer', -.2); who('K', 0, 0, 1, 'cheer'); },
+    siblings() { land('dusk'); kubo(5, 0, -3, 0, .9); const a = who('r', 1, -.5, .9, 'idle', .15), b = who('b', 2, .5, .9, 'idle', -.15); pairUp(a, b); who('K', 0, 2, .1, 'cheer', -.5); ise(-2, .1, 'cheer', .5); },
+    night() { land('night'); kubo(3, -2.3, -3.2, .3, .8); kubo(7, 2.3, -3.2, -.3, .8); fire(); lamps(); who('y', 2, -1.5, .6, 'sit', 1); who('g', 1, 1.5, .6, 'sit', -1); who('b', 4, -.9, -.8, 'cheer', .5); who('r', 3, .9, -.8, 'idle', -.5); who('K', 0, 1.9, 1.7, 'idle', -.7); },
+    asleep() { land('night'); lamps(); kubo(3, 0, -3.8, 0, .85); for (const [c, v, x, z] of [['y', 0, -1.5, .3], ['g', 1, 0, -.3], ['b', 2, 1.5, .3]]) { const m = napMat(); m.position.set(x, 0, z); world.add(m); doze(who(c, v, x, z, 'sleep')); } who('K', 0, 0, 1.6, 'walk', Math.PI / 2 - .4); },
+    morning() { land('dawn'); put(panaderyaParts(), 0, 0, -1.6, 0, 1.15); const h = HOSTS.panaderya; who(h[1], h[2], -.9, .7, 'cheer', .3); who('K', 0, .7, .9, 'cheer', -.3); for (let k = 0; k < 5; k++) put([part(S(.16), '#D9954A', 0, 0, 0, 0, 0, 0, 1.25, .8, 1)], -.5 + k * .25, .16 + (k % 2) * .16, 1.5); who('r', 4, 2.1, .3, 'run', -Math.PI / 2 + .4); },
+    more() { land('day'); [[-2.2, -.9], [2.2, -.9], [-1.1, -3.6], [1.3, -3.7], [-2.9, -5.8], [2.9, -5.9], [0, -7.2]].forEach(([x, z], k) => kubo(k + 10, x, z, -x * .1, .72)); who('K', 0, 0, 1, 'cheer'); who('p', 3, -.9, .7, 'cheer'); who('y', 6, .9, .7, 'cheer'); },
+    rain() { land('rain'); rain(); kubo(22, 0, -3.2, 0, .9); [['y', 1, -1.7, .6], ['g', 2, -.6, .1], ['b', 3, .6, .1]].forEach(([c, v, x, z]) => brolly(who(c, v, x, z))); brolly(who('K', 0, 1.7, .8)); },
+    flood() { land('rain', 'river'); rain(); const m = put([part(BOX(40, .06, 2.4, .01), '#4FA9CB', 0, 0, 0)], 0, .1, -.1, 0, 1, false); moves.push(t => m.position.y = .1 + Math.sin(t * 1.4) * .03); kubo(24, -1.5, -1, .15, .95); kubo(27, 1.6, -1.6, -.2, .95); for (const [c, v, x, z] of [['r', 1, -1.9, -2.7], ['g', 2, -.1, -2.4]]) who(c, v, x, z, 'cheer', 0); who('y', 3, -1.5, .4, 'cheer', 0, { y: .74, s: .8 }); who('p', 4, 1.6, -.25, 'cheer', 0, { y: .74, s: .8 }); },
+    rescue() { land('rain'); rain(); carried(28); who('K', 0, 0, 2, 'run', Math.PI / 2); },
+    rainbow() { land('day'); const c = ['#D9694A', '#FFB627', '#FFE08A', '#5DA271', '#6FC3EA', '#A77BD6'], r = lit(c.map((q, k) => part(new THREE.TorusGeometry(7.2 - k * .34, .18, 6, 60, Math.PI), q, 0, 0, 0))); r.position.set(0, 1, -15); world.add(r); kubo(25, -2.2, -2, .3, .8); kubo(29, 2.2, -2, -.3, .8); crowd(.4); who('K', 0, 0, .9, 'cheer'); },
+    farmers() { land('day'); kubo(31, 0, -4.6, 0, .85); ox(-1.2, .1, .5); ox(1.4, -.7, .3); who('y', 2, 0, .9, 'cheer', 0); who('y', 4, 2.3, .6, 'idle', -.3); who('g', 6, -2.3, 1.2, 'cheer', .4); who('K', 0, .9, 1.7, 'cheer', -.6); },
+    field() { land('day'); paddy(false); const b = ox(-1.4, .6, Math.PI / 2), q = who('y', 2, -2.7, .6, 'walk', Math.PI / 2); moves.push(t => { const x = -1.3 + Math.sin(t * .35) * .9; b.position.x = x; q.g.position.x = x - 1.4; }); who('K', 0, 1.9, 2.6, 'cheer', -.4); who('g', 5, .4, 2.8, 'idle', .2); },
+    rice() { land('dawn'); paddy(true); who('y', 2, -1.3, -1.6, 'cheer', .2); who('g', 3, 0, -1.8, 'cheer'); who('K', 0, 1.3, -1.6, 'cheer', -.2); kubo(35, 0, -5, 0, .85); },
+    buffalo() { land('dusk'); put([move(mangoParts(), at(-1.6, 0, -2, 0, 1.2))]); const b = ox(.1, .2, .7, 1.35); b.position.y = -.12; who('K', 0, -1.6, 1, 'cheer', .7); who('y', 4, 1.9, .5, 'sit', -.5); const z = zzz(); world.add(z); moves.push(t => { const k = t * .4 % 1; z.position.set(1.1, 1.8 + k * .5, 1); z.material.opacity = Math.min(1, k * 6, (1 - k) * 4 + .2); z.scale.setScalar(.7 + k * .2); }); },
+    school() { land('day'); put(eskwelaParts(), 0, 0, -1.9, 0, 1.2); const h = HOSTS.eskwela; who(h[1], h[2], 0, .3, 'cheer'); [['y', 1, -1.9], ['g', 2, -1], ['r', 3, 1], ['p', 4, 1.9]].forEach(([c, v, x]) => who(c, v, x, 1.1, 'cheer', 0, { s: .82 })); },
+    restless() { land('day'); put(eskwelaParts(), 0, 0, -2.6, 0, 1.1); const k = kid(0, .9, 'run'), h = HOSTS.eskwela, a = who(h[1], h[2], 0, .9, 'run'), b = who('K', 0, 0, .9, 'run'); moves.push(t => [k, a, b].forEach((q, n) => { const w = t * 1.5 - n * .85; q.g.position.set(Math.cos(w) * 1.75, 0, .75 + Math.sin(w) * .95); q.face = Math.atan2(-Math.sin(w) * 1.75, Math.cos(w) * .95); })); },
+    class() { land('dusk'); put(eskwelaParts(), 0, 0, -2.2, 0, 1.15); const h = HOSTS.eskwela; who(h[1], h[2], 0, .1, 'cheer'); [['y', 1, -1.8], ['b', 2, -.9], ['g', 3, 0], ['p', 4, .9]].forEach(([c, v, x]) => who(c, v, x, 1.2, 'sit', 0, { s: .82, y: -.02 })); who('K', 0, 2.1, .9, 'cheer', -.4); },
+    tired() { land('night'); lamps(); kubo(44, 0, -3.4, 0, .9); const m = napMat(); m.position.set(0, 0, .8); m.scale.setScalar(1.15); world.add(m); doze(who('r', 5, 0, .8, 'sleep', 0, { s: .95 })); who('K', 0, -1.5, .9, 'idle', .8); who('b', 3, 1.5, .9, 'idle', -.8); },
+    lola() { land('dusk', 'river'); kubo(59, 0, -1.7, 0, 1.15); const l = ise(-.9, .05, 'idle', .1); moves.push(t => { l.shake = Math.max(0, Math.sin(t * .9)) * Math.sin(t * 7) * .35; }); put(chickenParts('#FFFFFF'), 1.2, 0, .1, -.5, 1.2); },
+    asks() { land('dawn', 'river'); kubo(59, .9, -2.2, -.15, 1.05); ise(.6, .05, 'cheer', -.6); who('K', 0, -.6, .1, 'idle', .6); who('g', 2, -1.7, -.4, 'cheer', .5); },
+    last() { land('dusk'); carried(59); who('K', 0, 1.9, 2, 'cheer', -.4); ise(-1.6, 2.1, 'cheer', .3); },
+    home() { land('dusk'); kubo(59, 0, -2.2, 0, 1.1); crowd(-.2, 'idle'); ise(-.45, .9, 'cheer', .2); who('K', 0, .55, .95, 'cheer', -.2); const h = put(heartParts(2.4), .05, 1.9, .9, 0, 1, false); moves.push(t => { h.position.y = 1.95 + Math.sin(t * 2.6) * .08; h.rotation.y = Math.sin(t * 1.3) * .4; }); },
+    fiesta() { land('dusk'); put(fiestaParts(), 0, 0, -1.6, 0, 1.15); put([banderitas(-4, 4, 4.7, -.6, 16, .7), banderitas(-4, 4, 5.4, -3, 16, .6), [-1, 1].map(s => part(CY(.06, .07, 5.5, 6), BAMBOO, s * 4, 2.7, -.6))]); crowd(.5); ise(-.55, 1.1, 'cheer', .1); who('K', 0, .55, 1.2, 'cheer', -.1); kubo(1, -3.2, -4, .3, .8); kubo(2, 3.2, -4, -.3, .8); moves.push(() => { if (Math.random() < .12) confetti(0, 3.4, .4, 5); }); },
+  };
+
+  // ---------- Showing it ----------
+  function clear() { if (!world) return; sc.remove(world); world.traverse(o => { if (o.isMesh && !o.userData.shared) o.geometry.dispose(); if (o.isSprite) o.material.dispose(); }); world = null; }
+  function picture() {
+    clear(); cast = []; moves = []; bits.forEach(b => b.life = 0); world = new THREE.Group(); sc.add(world, bitMesh); age = 0; const q = queue[i], [id, tl, en] = q.line; PICS[id](); lampS.castShadow = sun.castShadow;
+    $('stH').textContent = `${T('chap')} ${q.c + 1}: ${CHAPTERS[q.c][save.lang]}`; $('stP').textContent = save.lang === 'tl' ? tl : en; const mine = queue.filter(x => x.id === q.id), n = mine.indexOf(q); $('stD').innerHTML = mine.map((x, k) => `<i class="${k === n ? 'on' : ''}"></i>`).join(''); flash(); tick(0);
+  }
+  const markSeen = id => { if (!save.story.includes(id)) { save.story.push(id); keep(); } };
+  function play(ids, fn) { queue = ids.flatMap(id => CHAPTERS[+id[0]][id[1]].map(line => ({ id, c: +id[0], line }))); i = 0; then = fn || null; on = true; document.body.classList.add('telling'); show('story'); picture(); }
+  function next() { if (!on || age < .35) return; Sound.fx('seat'); go(i + 1); }
+  function skip() { let n = i; while (n < queue.length && queue[n].id === queue[i].id) n++; go(n); }
+  function go(n) { if (n >= queue.length || queue[n].id !== queue[i].id) markSeen(queue[i].id); i = n; if (n < queue.length) return picture(); finish(); }
+  function finish() { on = false; clear(); (mode === 'barrio' ? Town.sc : scene).add(bitMesh); bits.forEach(b => b.life = 0); hide('story'); document.body.classList.remove('telling'); flash(); const f = then; then = null; if (!save.kap && f) return Kap.pick(f); f?.(); }
+  function tick(dt) { if (!world) return; age += dt; for (const f of moves) f(age, dt); for (const c of cast) poseChibi(c, clock, dt); runBits(dt);
+    const cap = $('story').querySelector('.card').offsetHeight + 24, half = Math.tan(15 * Math.PI / 180), k = calm ? 0 : Math.min(1, age / 9); place({ x: 0, y: 1.35, z: -.4, th: calm ? 0 : (k - .5) * .16, el: .2, d: Math.max(15, 2.75 / (half * Math.min(W / Hh, 1.15))) * (1 - k * .05), fov: 30, off: cap / 2 }); }
+  // What still has to be told before this house. Whoever is new to the story hears the beginning first.
+  const due = lv => lv < 0 ? [] : [...new Set(['0a', (lv / 10 | 0) + 'a'])].filter(id => !save.story.includes(id));
+  function after(fn) { const c = save.lv / 10 | 0, id = c + 'b'; save.lv >= 0 && !save.story.includes(id) && Array.from({ length: 10 }, (x, k) => c * 10 + k).every(k => save.done.includes(k)) ? play([id], fn) : fn(); } // all ten houses of the chapter are home
+  function begin() { if (save.story.includes('0a')) return; const fresh = !save.done.length && !save.taps.length && save.lv === 0; play(['0a'], fresh ? carryOn : () => {}); } // the very first time the game opens
+  const wire = () => { $('story').addEventListener('click', e => { Sound.start(); if (!e.target.closest('button')) next(); }); click('stSkip', skip); };
+  return { sc, play, tick, due, after, begin, wire, get on() { return on; }, get id() { return queue[i]?.line[0]; }, PICS };
 })();
 
 // ===== TEXT =====
@@ -5703,9 +6006,10 @@ const TXT = {
     two: 'There’s two of us!', asleep: 'Zzz...', barrio: 'Barrio', newF: 'New neighbor', ok: 'Got it!', builtA: 'built', heartsA: 'hearts', need: n => `${n} more ${n > 1 ? 'hearts' : 'heart'} needed!`, kapatid: ['Siblings', 'They hold hands. Tap one and both leave together. They need two places!'], tulog: ['Sleepyhead', 'Fast asleep. They wake up when someone right beside them leaves.'],
     payong: ['Under an umbrella', 'Their color is hidden. You’ll see it when someone right beside them leaves!'], hid: 'Guess who!', head: 'I go head first!', makulit: ['Restless kid', 'Can’t stand still! Each time you send someone out, they run one tile. Footprints show you where.'], kalabaw: ['Carabao', 'It fills two tiles and walks head first. It can only leave when the way in front of it is open!'], hint: 'Hint', me: 'Pick me!', undoN: n => n > 1 ? `Undo ${n} steps, then we go on!` : 'Undo one step, then we go on!' },
 };
+for (const l in TXT) Object.assign(TXT[l], KTXT[l]);
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#F0637C"/></svg>';
 const $ = id => document.getElementById(id);
-const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], peek: [], daily: { n: 0, last: 0 }, lit: 0, dayNo: 0, home: null, music: true, sfx: true, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
+const save = Object.assign({ lv: 0, taps: [], done: [], built: [], seen: [], met: [], peek: [], daily: { n: 0, last: 0 }, lit: 0, dayNo: 0, home: null, kap: null, day: { n: 0 }, extra: 0, vis: {}, story: [], music: true, sfx: true, lang: 'tl' }, (() => { try { return JSON.parse(localStorage.getItem('bayanihan1')) || {}; } catch { return {}; } })(), window.claude?.hot?.data || {});
 const LEVELSET = 4; // raise this whenever the puzzles change, so half-played old ones are not replayed on new grids
 if (save.set === 2 || save.set === 3) Object.assign(save, { set: LEVELSET, taps: [], peek: [], home: save.home && { ...save.home, taps: [], peek: [] } }); // same houses, gentler puzzles: keep houses, hearts and buildings
 if (save.set !== LEVELSET) Object.assign(save, { set: LEVELSET, lv: 0, taps: [], done: [], built: [], seen: [] });
@@ -5743,6 +6047,7 @@ sunAt(0);
   const u = makeChibi('g', 3), um = makePayong(); u.cover(true); u.pose = 'payong'; poseChibi(u, 1, 9); um.mark.position.set(.1, 1.72, .3); meetPic.kalabaw = (() => { const r = doll('b', 1, 0, 'ride'), k = mesh(kalabawParts()), g = new THREE.Group(); r.position.set(0, RIDE - .2, -.1); g.add(r, k); g.rotation.y = .75; return photo(420, 300, 4.3, .85, g); })();
   meetPic.makulit = (() => { const k = doll('r', 5, -.1, 'kid'), w = makePinwheel(), f = footprints(); k.scale.setScalar(.95); w.g.position.set(-.55, 1.32, .2); f.position.set(.85, -.04, .35); f.rotation.y = 1.2; return photo(420, 300, 4.1, .74, k, w.g, f); })();
   meetPic.payong = photo(420, 300, 4.1, .92, u.g, um.g, um.mark);
+  var snap = (w, h, d, y, ...o) => { renderer.setPixelRatio(1); const u = photo(w, h, d, y, ...o); renderer.setPixelRatio(dpr); renderer.setSize(W, Hh, false); return u; }; // a small picture taken later, such as the Kapitan's face
   renderer.setPixelRatio(dpr);
 }
 
@@ -5969,7 +6274,7 @@ async function askHint() {
 const shoutEl = $('shout'), sayEl = $('say'), handEl = $('hand');
 function shout(txt, last) { shoutEl.textContent = txt; tw(last ? 1.1 : .6, (e, k) => { shoutEl.style.opacity = k < .75 ? 1 : (1 - k) * 4; shoutEl.style.transform = `scale(${.6 + .4 * ease.back(Math.min(1, k * 3.5))}) rotate(${last ? -4 : 0}deg)`; }, ease.lin); }
 async function win() {
-  mode = 'win'; noHint(); fails.n = 0; hud(); refreshFree(); const day = save.lv === DAY, first = day ? save.daily.last !== save.dayNo : !save.done.includes(save.lv); if (first) { if (day) save.daily = { n: save.daily.n + 1, last: save.dayNo }; else save.done.push(save.lv); } save.taps = []; keep();
+  mode = 'win'; noHint(); fails.n = 0; hud(); refreshFree(); const day = save.lv === DAY, first = day ? save.daily.last !== save.dayNo : !save.done.includes(save.lv); if (first) { if (day) save.daily = { n: save.daily.n + 1, last: save.dayNo }; else save.done.push(save.lv); } const helped = granted(); save.taps = []; keep();
   const all = Object.values(people), H = house.position; aim('win', 1.3); ladder.visible = false; await wait(1.15);
   all.forEach(c => { c.pose = 'carry'; }); let last = 0;
   for (const [i, t] of [[0, .08], [1, .8], [2, 1.6]]) { if (t > last) await wait(t - last); shout(T('shout')[i]); tw(.45, (e, k) => { const b = Math.sin(k * Math.PI); all.forEach(c => c.sq = b * .7); H.y = -b * .03; poles.forEach(p => p.bar.position.y = .46 - b * .1); }, ease.lin); Sound.fx('creak'); last = t; }
@@ -5984,7 +6289,7 @@ async function win() {
   all.forEach(c => { c.marching = false; }); const y = H.y; await tw(.4, k => { H.y = y * (1 - k); house.rotation.z *= 1 - k; house.rotation.x *= 1 - k; poles.forEach(p => p.bar.position.y = .66 - .2 * k); });
   Sound.fx('thud'); for (let i = 0; i < 9; i++) dust(LOT - 2.4 + i * .6, HZ + 1.6, 3, .55); ladder.position.x = LOT; ladder.visible = true; fast = 1;
   all.forEach(c => { c.pose = 'cheer'; c.face = 0; }); owner.pose = 'cheer'; owner.face = 0; Sound.fx('win'); confetti(LOT, 4, HZ + 1, 60);
-  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonN').textContent = day ? '+1' : '+3'; $('wonP').textContent = day ? T(first ? 'dailyW' : 'dailyA') : lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first ? '' : 'none'; $('wNext').textContent = T(day ? 'on' : lastLv ? 'first' : 'nextB'); show('won');
+  await wait(1.3); confetti(LOT, 4.5, HZ + 1, 50); const lastLv = save.lv === LEVELS.length - 1; $('wonN').textContent = '+' + ((first ? day ? 1 : HEARTS : 0) + (helped ? 1 : 0)); $('wonK').classList.toggle('off', !helped); if (helped) { $('wonK').firstElementChild.src = Kap.hostFace(save.day.ask); $('wonK').lastElementChild.textContent = T('helped')(helped); } $('wonP').textContent = day ? T(first ? 'dailyW' : 'dailyA') : lastLv && save.done.length === LEVELS.length ? T('allP') : T('wonP')(level.owner); $('wonH3').style.display = first || helped ? '' : 'none'; $('wNext').textContent = T(day ? 'on' : lastLv ? 'first' : 'nextB'); show('won');
 }
 
 // ===== CAMERA =====
@@ -6004,7 +6309,7 @@ function aim(k, d = 1) { shot = k; from = { ...view }; shotT = 0; shotD = calm ?
 function moveCam(dt) {
   const P = plan[shot]; if (!P) return; shotT = Math.min(1, shotT + dt / shotD); const k = ease.io(shotT); for (const q in P) view[q] = from[q] + (P[q] - from[q]) * k;
   if (shot === 'win') { view.x = marchX * k + from.x * (1 - k); if (!calm) view.th = view.th - k * .5 * (marchX / LOT); } if (shot === 'home' && !calm) view.th += Math.sin(clock * .25) * .08;
-  place(view); if (shot !== 'barrio') sunAt(shot === 'win' ? marchX : 0);
+  place(view); if (mode !== 'barrio') sunAt(shot === 'win' ? marchX : 0);
 }
 function resize() { W = innerWidth; Hh = innerHeight; renderer.setSize(W, Hh, false); fit(); if (mode === 'barrio') Town.fitTown(); }
 
@@ -6019,29 +6324,29 @@ function hud() {
 }
 function words() {
   document.documentElement.lang = save.lang === 'tl' ? 'fil' : 'en'; document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t)); $('menuB').setAttribute('aria-label', T('menuL'));
-  document.querySelectorAll('.lv').forEach(e => { e.innerHTML = LEVELS.map((l, i) => `<button data-lv="${i}" aria-label="Level ${i + 1}" class="${save.done.includes(i) ? 'done' : ''} ${i === save.lv ? 'on' : ''}">${i + 1}</button>`).join(''); });
-  for (const [i, v] of [['swMusic', save.music], ['swSfx', save.sfx], ['swLang', save.lang === 'en']]) $(i).setAttribute('aria-checked', v); if (state) hud(); if (mode === 'barrio') Town.tray();
+  document.querySelectorAll('.lv').forEach(e => { e.innerHTML = LEVELS.map((l, i) => (i % 10 ? '' : `<button class="ch" data-ch="${i / 10}" aria-label="${T('again')}: ${CHAPTERS[i / 10][save.lang]}"><span>${i / 10 + 1}. ${CHAPTERS[i / 10][save.lang]}</span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#D9694A" stroke="#D9694A" stroke-width="3" stroke-linejoin="round"/></svg></button>`) + `<button data-lv="${i}" aria-label="Level ${i + 1}" class="${save.done.includes(i) ? 'done' : ''} ${i === save.lv ? 'on' : ''}">${i + 1}</button>`).join(''); });
+  for (const [i, v] of [['swMusic', save.music], ['swSfx', save.sfx], ['swLang', save.lang === 'en']]) $(i).setAttribute('aria-checked', v); if (state) hud(); if (mode === 'barrio') { Town.tray(); Town.asks(); } $('hTown').classList.toggle('new', !today().said);
 }
-let sayTo = null, sayEnd = 0; function bubble(ch, t) { sayEl.textContent = t; sayTo = ch; sayEnd = clock + 1.1; }
+let sayTo = null, sayEnd = 0, sayD = 1.1; function bubble(ch, t, d = 1.1) { sayEl.textContent = t; sayTo = ch; sayD = d; sayEnd = clock + d; }
 const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
 function meet(k) { $('meetPic').src = meetPic[k]; $('meetH').textContent = T(k)[0]; $('meetP').textContent = T(k)[1]; show('meet'); }
-const carryOn = () => { if (save.lv === DAY) backHome(); const d = save.done.includes(save.lv) && !save.taps.length, n = LEVELS.findIndex((l, i) => !save.done.includes(i)); play(d && n >= 0 ? n : save.lv, d ? [] : save.taps.slice()); };
+const carryOn = () => { if (save.lv === DAY) backHome(); const n = nextUp(); play(n, n === save.lv ? save.taps.slice() : []); };
 function playDaily() { const n = dayNow(); if (save.lv === DAY && save.dayNo === n) return play(DAY, save.taps.slice()); // today's puzzle, half done
   if (save.lv !== DAY) save.home = { lv: save.lv, taps: save.taps.slice(), peek: save.peek.slice() }; save.dayNo = n; play(DAY); }
 // Introduce each new kind of neighbor once, the first time they show up
 const strangers = () => Object.keys(TWIST_CARD).filter(k => level[k]?.length).map(k => TWIST_CARD[k]).filter(k => !save.met.includes(k));
 let meeting = null; function meetNext() { meeting = strangers()[0]; meeting ? meet(meeting) : hide('meet'); }
-function play(i, taps) { if (mode === 'barrio') { Town.leave(); shot = 'play'; } hide('home', 'won', 'stuck', 'menu', 'meet'); build(i, taps); aim('play', 1.1); words(); if (won(state)) return void win(); if (stuck(state)) { mode = 'stuck'; show('stuck'); }
+function play(i, taps) { const due = Story.due(i); if (due.length) return Story.play(due, () => play(i, taps)); if (mode === 'barrio') { Town.leave(); shot = 'play'; } hide('home', 'won', 'stuck', 'menu', 'meet'); build(i, taps); aim('play', 1.1); words(); if (won(state)) return void win(); if (stuck(state)) { mode = 'stuck'; show('stuck'); }
   meetNext(); }
 function goHome() { build(save.lv, save.taps.slice()); if (won(state)) { const t = save.taps.slice(); build(save.lv); save.taps = t; keep(); } mode = 'home'; hud(); refreshFree(); words(); }
 
 const click = (id, fn) => $(id).addEventListener('click', () => { Sound.start(); Sound.fx('click'); fn(); });
-click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'wTown', 'mTown']) click(b, () => Town.enter()); click('meetX', () => { if (meeting) save.met.push(meeting); keep(); meetNext(); }); for (const b of ['hDay', 'tDay']) click(b, playDaily); click('tMenu', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); });
-$('tray').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { Sound.start(); Town.tapBuild(b.dataset.b); } }); click('undoB', undo); click('hintB', askHint); click('sUndo', undo); click('againB', restart); click('sAgain', restart); click('wNext', () => save.lv === DAY ? carryOn() : play((save.lv + 1) % LEVELS.length));
+click('play', carryOn); click('tPlay', carryOn); for (const b of ['hTown', 'mTown']) click(b, () => Town.enter()); click('wTown', () => Story.after(() => Town.enter())); Kap.wire(); Story.wire(); click('kapB', () => Kap.pick()); click('askB', () => Town.visit(today().ask, true)); click('askNo', () => Town.endScene()); click('askGo', carryOn); $('talk').addEventListener('click', e => { Sound.start(); if (!e.target.closest('button')) Town.next(); }); click('meetX', () => { if (meeting) save.met.push(meeting); keep(); meetNext(); }); for (const b of ['hDay', 'tDay']) click(b, playDaily); click('tMenu', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); });
+$('tray').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { Sound.start(); Town.tapBuild(b.dataset.b); } }); click('undoB', undo); click('hintB', askHint); click('sUndo', undo); click('againB', restart); click('sAgain', restart); click('wNext', () => Story.after(() => save.lv === DAY ? carryOn() : play((save.lv + 1) % LEVELS.length)));
 click('menuB', () => { words(); show('menu'); document.querySelector('.lv .on')?.scrollIntoView({ block: 'nearest' }); }); click('menuX', () => hide('menu'));
 click('swMusic', () => { save.music = !save.music; Sound.set('music', save.music); keep(); words(); }); click('swSfx', () => { save.sfx = !save.sfx; Sound.set('sfx', save.sfx); keep(); words(); }); click('swLang', () => { save.lang = save.lang === 'tl' ? 'en' : 'tl'; keep(); words(); });
 $('menu').addEventListener('click', e => { if (e.target.id === 'menu') hide('menu'); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; Sound.start(); Sound.fx('click'); if (save.lv === DAY) backHome(); play(+b.dataset.lv); });
+document.addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if (c) { Sound.start(); Sound.fx('click'); return Story.play([c.dataset.ch + 'a', c.dataset.ch + 'b']); } const b = e.target.closest('[data-lv]'); if (!b) return; Sound.start(); Sound.fx('click'); if (save.lv === DAY) backHome(); play(+b.dataset.lv); });
 function pick(px, py) { // nearest neighbor to the finger, so small screens stay easy
   let best = null, bd = 1e9; const unit = (() => { V.set(0, .5, 1).project(cam); const a = V.x; V.set(1, .5, 1).project(cam); return Math.abs(V.x - a) * W / 2; })();
   for (const id in people) if (isIn(id)) { V.copy(people[id].g.position); V.y += .55; V.project(cam); let d = Math.hypot((V.x + 1) / 2 * W - px, (1 - V.y) / 2 * Hh - py);
@@ -6058,6 +6363,7 @@ addEventListener('keydown', e => { if (e.key === 'z' && mode === 'play') undo();
 
 // ===== EVERY FRAME =====
 function step(dt) {
+  if (Story.on) { clock += dt; return Story.tick(dt); }
   idle = mode === 'play' && state && won(state) && !tweens.length ? idle + dt : 0; if (idle > 1) { idle = 0; window.rescues = (window.rescues || 0) + 1; layout(); win(); } // safety net: a solved puzzle always lifts
   dt *= fast; clock += dt; runTweens(dt); if (mode === 'barrio') Town.tick(dt); moveCam(dt); runBits(dt); if (mode === 'barrio') return speak();
   for (const id in people) { const c = people[id]; if (c.on) { const p = c.on.p; c.g.position.set(p.g.position.x + marchOf(p) + (c.on.k - 1) * .95, 0, p.g.position.z - .12); } poseChibi(c, clock, dt); }
@@ -6078,7 +6384,7 @@ function step(dt) {
   speak();
 }
 function speak() {
-  if (sayTo && clock < sayEnd) { V.copy(sayTo.g.position); V.y += 1.6; V.project(cam); const w = sayEl.offsetWidth, x = Math.max(8, Math.min(W - w - 8, (V.x + 1) / 2 * W - w / 2)), k = Math.min(1, (1.1 - (sayEnd - clock)) * 9); sayEl.style.transform = `translate(${x}px,${(1 - V.y) / 2 * Hh - 34}px) scale(${.5 + ease.back(k) * .5})`; sayEl.style.opacity = Math.min(1, (sayEnd - clock) * 6); } else if (sayTo) { sayEl.style.opacity = 0; sayTo = null; }
+  if (sayTo && clock < sayEnd) { V.copy(sayTo.g.position); V.y += 1.6; V.project(cam); const w = sayEl.offsetWidth, x = Math.max(8, Math.min(W - w - 8, (V.x + 1) / 2 * W - w / 2)), k = Math.min(1, (sayD - (sayEnd - clock)) * 9); sayEl.style.transform = `translate(${x}px,${(1 - V.y) / 2 * Hh - 34}px) scale(${.5 + ease.back(k) * .5})`; sayEl.style.opacity = Math.min(1, (sayEnd - clock) * 6); } else if (sayTo) { sayEl.style.opacity = 0; sayTo = null; }
 }
 const marchOf = p => mode === 'win' ? marchX : 0;
 // Slower phones: draw fewer pixels first, then drop shadows, so it stays smooth
@@ -6086,11 +6392,11 @@ let slow = 0, frames = 0, lastT = 0;
 function frame(t) {
   if (!window.__still) requestAnimationFrame(frame); const raw = (t - lastT) / 1000; lastT = t; if (document.hidden) return;
   if (raw > 0 && raw < .25 && ++frames > 40) { slow += ((raw > .037 ? 1 : 0) - slow) * .02; if (slow > .6) { slow = 0; frames = 0; if (dpr > 1.1) { dpr = Math.max(1, dpr * .78); renderer.setPixelRatio(dpr); resize(); } else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; sun.castShadow = false; Town.dim(); toyMat.needsUpdate = true; } } }
-  step(Math.min(.05, Math.max(0, raw))); renderer.render(mode === 'barrio' ? Town.sc : scene, cam);
+  step(Math.min(.05, Math.max(0, raw))); renderer.render(Story.on ? Story.sc : mode === 'barrio' ? Town.sc : scene, cam);
 }
 Sound.on.music = save.music; Sound.on.sfx = save.sfx;
 window.claude?.hot?.snapshot?.(() => save);
-goHome(); resize(); shotT = 1; from = { ...view, ...plan.home }; words(); requestAnimationFrame(frame);
+goHome(); resize(); shotT = 1; from = { ...view, ...plan.home }; words(); Story.begin(); requestAnimationFrame(frame);
 
 </script>
 </body>
