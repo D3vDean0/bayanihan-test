@@ -86,6 +86,18 @@ h1{font-weight:800;font-size:clamp(58px,10.5vw,132px);line-height:.92;color:var(
 .road b span{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
 @media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.try img{max-height:none;width:min(100%,320px)}.road li{grid-template-columns:82px minmax(0,1fr);gap:12px;padding-inline:12px}.road b{font-size:23px}}
 
+/* the video: nothing but the picture loads until someone taps play */
+#video{background:#8CC79C}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(24px,6vw,96px);align-items:center}
+.show .btn{margin-top:24px}
+.film{position:relative;width:340px;max-width:100%;aspect-ratio:9/16;border-radius:34px;overflow:hidden;box-shadow:0 7px 0 #3F7F53;background:#F9D9A6;justify-self:center}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film button{position:absolute;inset:0;width:100%;padding:0 0 12%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.film button[hidden]{display:none}.film button:focus-visible{outline-offset:-8px;border-radius:34px}
+.film svg{width:92px;height:92px;padding:24px 20px 24px 26px;border-radius:50%;background:var(--mango);color:var(--ink);box-shadow:0 6px 0 #D08405,0 12px 20px #4a2c2055}
+.film button:active svg{transform:translateY(4px);box-shadow:0 2px 0 #D08405}
+@media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}.show .btn{display:none}.film{width:min(100%,320px)}}
+
 /* join the test */
 .app{align-items:center}.get b{display:block;font-weight:800;font-size:19px;line-height:1.2}
 .get .btn{margin:10px 0 9px;min-height:48px;font-size:18px;padding-inline:20px}#sali .get .btn{background-color:var(--mango);box-shadow:0 5px 0 #D08405}
@@ -168,6 +180,15 @@ footer h2{margin-bottom:22px}
 </header>
 
 <main>
+<!-- To change the video, replace video/promo.mp4 and video/promo.jpg, then raise the number after ?v= in both. Portrait, 9:16. -->
+<section class="band" id="video"><div class="in show">
+ <div><h2 data-en="Lola is moving house. Help!">Lilipat ng bahay si Lola. Tulong!</h2>
+ <p class="lead" data-en="Watch the 50-second video and meet the game. It uses about 8 MB of data.">Panoorin ang 50 segundong video at silipin ang laro. Mga 8 MB na data ito.</p>
+ <a class="btn pale" href="#sali" data-en="Be a tester">Maging tester</a></div>
+ <div class="film"><video id="promo" src="video/promo.mp4?v=1" poster="video/promo.jpg?v=1" preload="none" playsinline width="720" height="1280" aria-label="Bayanihan video"></video>
+  <button type="button" id="watch" aria-label="Play the video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500c0-1.600 1.700-2.500 3-1.700l11 7.400c1.300.8 1.300 2.700 0 3.500L9 21.200c-1.300.8-3-.1-3-1.700z"/></svg></button></div>
+</div></section>
+
 <section class="band" id="sali"><div class="in app">
  <img src="img/app-icon.png" alt="Bayanihan app icon: a smiling neighbor in a yellow salakot">
  <div><h2 data-en="How to join the test">Paano sumali sa test</h2>
@@ -274,6 +295,13 @@ footer h2{margin-bottom:22px}
 // The closed test's join link from Play Console (Closed testing > Testers > Copy link). While empty, step 3 says it is coming soon.
 // Never put the internal test link here: people in the internal test cannot join the closed one.
 const JOIN_LINK = '';
+// The video: our big button starts it, then the browser's own controls take over. It stops when the game opens.
+{
+  const v = document.getElementById('promo'), b = document.getElementById('watch');
+  b.onclick = () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
+  v.onended = () => { v.controls = false; b.hidden = false; v.load(); if (document.fullscreenElement) document.exitFullscreen(); };
+  addEventListener('hashchange', () => { if (location.hash === '#laro') v.pause(); });
+}
 const MAIL = 'deveapp.support@gmail.com';
 const $ = id => document.getElementById(id), KEY = 'bayanihan-tester', GAME = 'bayanihan1', LEVELS = 60;
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
