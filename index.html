@@ -2,12 +2,12 @@
 <html lang="fil">
 <head>
 <meta charset="utf-8">
-<title>Bayanihan game test</title>
-<meta name="description" content="Tulungan nating lumipat ang bahay! Subukan ang Bayanihan, isang cozy 3D puzzle game, at sabihin kung ano’ng tingin mo.">
+<title>Bayanihan testers</title>
+<meta name="description" content="Maging tester ng Bayanihan, isang cozy 3D puzzle game. Android phone, Gmail at 14 days lang ang kailangan.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bayanihan: subukan ang laro!">
-<meta property="og:description" content="Tulungan nating lumipat ang bahay! 60 levels, may kuwento, walang timer.">
+<meta property="og:title" content="Maging tester ng Bayanihan!">
+<meta property="og:description" content="Kailangan namin ng Android testers sa loob ng 14 days. Libre at walang ads.">
 <meta property="og:url" content="https://d3vdean0.github.io/bayanihan-test/">
 <meta property="og:image" content="https://d3vdean0.github.io/bayanihan-test/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -86,15 +86,31 @@ h1{font-weight:800;font-size:clamp(58px,10.5vw,132px);line-height:.92;color:var(
 .road b span{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
 @media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.try img{max-height:none;width:min(100%,320px)}.road li{grid-template-columns:82px minmax(0,1fr);gap:12px;padding-inline:12px}.road b{font-size:23px}}
 
-/* android app */
-#android{background:var(--mango)}
+/* join the test */
+.app{align-items:center}.get b{display:block;font-weight:800;font-size:19px;line-height:1.2}
+.get .btn{margin:10px 0 9px;min-height:48px;font-size:18px;padding-inline:20px}#sali .get .btn{background-color:var(--mango);box-shadow:0 5px 0 #D08405}
+.soon{display:inline-block;background:var(--sky);border-radius:12px;padding:4px 12px 2px;margin-top:7px;font-weight:700;font-size:15px}
+.addr{overflow-wrap:anywhere;font-weight:700}
+.need{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;font-weight:700}
+.need li{background:var(--cream);border-radius:14px;padding:6px 16px 4px}
+/* the 14 days, as plaza tiles */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.6vw,7px);margin:52px 0 0;padding:clamp(6px,1vw,12px);list-style:none;background:#D9A268;border-radius:22px;box-shadow:0 6px 0 #A9682A}
+.days li{position:relative;aspect-ratio:1/.8;border-radius:clamp(8px,1vw,14px);background:#FFE9C4;display:flex;align-items:flex-end;justify-content:flex-end;padding:2px 7px;font-weight:800;font-size:clamp(15px,2vw,24px)}
+.days li:nth-child(even){background:#F6CF97}
+.days img{position:absolute;left:50%;bottom:16%;width:min(74%,96px);transform:translateX(-56%)}
+.todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:34px}
+.todo p{margin-top:4px}
+@media(max-width:760px){.days{margin-top:26px}.days li{aspect-ratio:1/1.55;justify-content:center;padding:0 0 1px}.days img{bottom:36%;width:auto;height:60%;max-width:none;transform:translateX(-50%)}.todo{grid-template-columns:minmax(0,1fr);gap:20px}}
+#paano{background:var(--sky)}#paano .steps img{box-shadow:0 6px 0 #4FA9CB}
+.pair{display:grid;gap:14px}
+#sali{background:var(--mango)}
 .app{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
 .app>img{width:clamp(96px,17vw,190px);border-radius:24%;box-shadow:0 7px 0 #D08405}
 .get{list-style:none;counter-reset:n;margin:24px 0 26px;padding:0;display:grid;gap:12px;max-width:640px}
 .get li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--cream);border-radius:22px;padding:12px 18px 10px 14px}
 .get li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;padding-top:3px;border-radius:50%;background:var(--sky);font-weight:800;font-size:22px}
-#android .btn{background-color:var(--cream);box-shadow:0 5px 0 #A9682A}
-#android .hint{color:var(--ink);max-width:56ch;margin-top:20px}
+#sali .btn{background-color:var(--cream);box-shadow:0 5px 0 #A9682A}
+#sali .hint{color:var(--ink);max-width:56ch;margin-top:20px}
 @media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}}
 
 /* feedback */
@@ -145,13 +161,40 @@ footer h2{margin-bottom:22px}
   <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tl">Taglish</button><button type="button" data-l="en">English</button></div></nav>
  <div class="hero">
   <h1>Bayanihan</h1>
-  <p data-en="Help move the house! Play our puzzle game early and tell us what you think.">Tulungan nating lumipat ang bahay! Subukan ang aming puzzle game at sabihin kung ano’ng tingin mo.</p>
-  <div class="go"><a class="btn big" href="#laro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500c0-1.600 1.700-2.500 3-1.700l11 7.400c1.300.8 1.300 2.700 0 3.500L9 21.200c-1.300.8-3-.1-3-1.700z"/></svg><span data-en="Play">Laro na!</span></a> <a class="btn pale" href="#android">Android app</a></div>
-  <small data-en="60 levels, no timer. Play here or on Android.">60 levels, walang timer. Dito o sa Android.</small>
+  <p data-en="We need testers for our puzzle game! Do you have an Android phone and a little time each day for 14 days?">Kailangan namin ng testers para sa aming puzzle game! May Android phone ka ba at kaunting oras araw-araw sa loob ng 14 days?</p>
+  <div class="go"><a class="btn big" href="#sali" data-en="Be a tester">Maging tester</a> <a class="btn pale" href="#laro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500c0-1.600 1.700-2.500 3-1.700l11 7.400c1.300.8 1.300 2.700 0 3.500L9 21.200c-1.300.8-3-.1-3-1.700z"/></svg><span data-en="Try it first">Subukan muna</span></a></div>
+  <small data-en="Free, no ads, works offline">Libre, walang ads, puwedeng offline</small>
  </div>
 </header>
 
 <main>
+<section class="band" id="sali"><div class="in app">
+ <img src="img/app-icon.png" alt="Bayanihan app icon: a smiling neighbor in a yellow salakot">
+ <div><h2 data-en="How to join the test">Paano sumali sa test</h2>
+ <p class="lead" data-en="The test runs on Google Play, before the game opens to everyone.">Sa Google Play gagawin ang test, bago buksan ang laro para sa lahat.</p>
+ <ul class="need"><li data-en="Android 8 or newer">Android 8 pataas</li><li data-en="The Gmail you use on Google Play">Gmail na gamit mo sa Google Play</li><li data-en="14 days in a row">14 days na tuloy-tuloy</li></ul>
+ <ol class="get">
+  <li><div><b data-en="Send us your Gmail">Ipadala ang Gmail mo</b><span data-en="Email us from the Gmail you use on Google Play, or send that address to the person who gave you this link.">Mag-email gamit ang Gmail na nasa Google Play mo, o ipadala ang address nito sa nagbigay sa ’yo ng link.</span>
+   <br><a class="btn" id="join" href="mailto:deveapp.support@gmail.com" data-en="Email to join">Mag-email para sumali</a><br><span class="addr">deveapp.support@gmail.com</span></div></li>
+  <li><div><b data-en="Wait for our reply">Hintayin ang sagot namin</b><span data-en="We add your Gmail to the tester list. The join link works only for people on the list.">Idadagdag namin ang Gmail mo sa listahan ng testers. Gagana lang ang link para sa mga nasa listahan.</span></div></li>
+  <li><div><b data-en="Accept the invite on Google Play">Tanggapin ang imbitasyon sa Google Play</b><span data-en="Open the join link with the same Gmail, then tap to become a tester.">Buksan ang join link gamit ang parehong Gmail, tapos pindutin ang button para maging tester.</span>
+   <br><span class="soon" id="soon" data-en="Coming soon. Google is still reviewing the test.">Malapit na. Nire-review pa ng Google ang test.</span><a class="btn" id="open" hidden data-en="Open the join link">Buksan ang join link</a></div></li>
+  <li><div><b data-en="Install and play">I-install at maglaro</b><span data-en="Install Bayanihan from Google Play and open it. If you see a blank screen, tell us right away which phone you use.">I-install ang Bayanihan mula sa Google Play at buksan ito. Kung blangko ang screen, sabihin agad sa amin kung anong phone ang gamit mo.</span></div></li>
+ </ol>
+ <p class="hint" data-en="We use your Gmail only for the tester list on Google Play. It is never shown on this page.">Para lang sa listahan ng testers sa Google Play ang Gmail mo. Hindi ito ipapakita sa page na ito.</p></div>
+</div></section>
+
+<section class="band" id="araw"><div class="in">
+ <h2 data-en="Stay with us for 14 days">Samahan mo kami ng 14 days</h2>
+ <p class="lead" data-en="We need at least 12 testers who stay in the test for 14 days in a row. If you leave early, your days no longer count.">Kailangan namin ng hindi bababa sa 12 testers na mananatili sa test nang 14 days na tuloy-tuloy. Kung aalis ka nang maaga, hindi na mabibilang ang mga araw mo.</p>
+ <ol class="days" id="days" aria-hidden="true"></ol>
+ <div class="todo">
+  <div><h3 data-en="Day 1">Unang araw</h3><p data-en="Install the game, open it and finish level 1. Tell us if anything looks wrong.">I-install ang laro, buksan at tapusin ang level 1. Sabihin sa amin kung may mali.</p></div>
+  <div><h3 data-en="Every day after">Araw-araw pagkatapos</h3><p data-en="Play a little when you can. The daily puzzle is a good start. Around day 7, send us your first feedback.">Maglaro nang kaunti kapag kaya. Magandang simula ang daily puzzle. Sa bandang ika-7 araw, ipadala ang una mong feedback.</p></div>
+  <div><h3 data-en="Day 14">Ika-14 na araw</h3><p data-en="Send your last feedback. Please keep the game and stay in the test until we say it is done.">Ipadala ang huli mong feedback. Huwag munang mag-uninstall o umalis sa test hanggang sabihin naming tapos na.</p></div>
+ </div>
+</div></section>
+
 <section class="band" id="paano"><div class="in">
  <h2 data-en="How to play">Paano laruin</h2>
  <ol class="steps">
@@ -184,24 +227,12 @@ footer h2{margin-bottom:22px}
  <img src="img/kalabaw.jpg" alt="Level 34 with neighbors riding carabaos">
 </div></section>
 
-<section class="band" id="android"><div class="in app">
- <img src="img/app-icon.png" alt="Bayanihan app icon: a smiling neighbor in a yellow salakot">
- <div><h2 data-en="Get the Android app">I-install sa Android</h2>
- <p class="lead" data-en="Download the file, then follow these steps. Already have the app? Install the new file over it and your progress stays.">I-download ang file, tapos sundin ang mga hakbang. May app ka na? I-install lang ang bago sa ibabaw nito, at mananatili ang progress mo.</p>
- <ol class="get">
-  <li><span data-en="Tap the button below. If Chrome warns you about the file, choose to download it anyway.">Pindutin ang button sa ibaba. Kung magbabala ang Chrome tungkol sa file, piliin pa ring i-download.</span></li>
-  <li><span data-en="Open the file. If your phone asks, allow installs from your browser, then go back.">Buksan ang file. Kung magtanong ang phone, payagan ang pag-install mula sa browser, tapos bumalik.</span></li>
-  <li><span data-en="Tap Install, then open Bayanihan Test.">Pindutin ang Install, tapos buksan ang Bayanihan Test.</span></li>
- </ol>
- <a class="btn" href="bayanihan-test.apk" download data-en="Download for Android (1 MB)">I-download sa Android (1 MB)</a>
- <p class="hint" data-en="For Android 8 or newer. On iPhone, play on this page instead. The app asks for no permissions and works offline. Its progress is separate from the game on this page. If it shows a blank screen, tell us which phone you use.">Para sa Android 8 pataas. Kung iPhone ang gamit mo, dito na lang sa page maglaro. Walang hinihinging permission ang app at gumagana ito kahit offline. Hiwalay ang progress nito sa larong nasa page na ito. Kung blangko ang screen, sabihin sa amin kung anong phone ang gamit mo.</p></div>
-</div></section>
-
 <section class="band" id="feedback"><div class="in">
  <h2 data-en="How was it?">Kumusta ang laro?</h2>
- <p class="lead" data-en="Answer what you can. Your message is written for you. Copy it and send it to the person who gave you this link.">Sagutin lang ang kaya mo. Kami na ang bubuo ng mensahe. Kopyahin ito at ipadala sa nagbigay sa ’yo ng link.</p>
+ <p class="lead" data-en="Answer what you can and your message is written for you. Email it to us, or copy it and send it to the person who gave you this link.">Sagutin lang ang kaya mo at kusang mabubuo ang mensahe. I-email ito sa amin, o kopyahin at ipadala sa nagbigay sa ’yo ng link.</p>
  <div class="fb">
  <form id="form" autocomplete="off">
+  <fieldset><legend data-en="Where did you play?">Saan ka naglaro?</legend><div class="opts" id="o-where"></div></fieldset>
   <div class="two">
    <div><label class="q" for="reached" data-en="How many levels did you finish?">Ilang level ang natapos mo?</label><select id="reached"></select></div>
    <div><label class="q" for="hard" data-en="Which level first felt frustrating?">Saang level ka unang nainis?</label><select id="hard"></select></div>
@@ -212,41 +243,46 @@ footer h2{margin-bottom:22px}
   <fieldset><legend data-en="How were the story and the barrio scenes?">Kumusta ang kuwento at mga eksena sa barrio?</legend><div class="opts" id="o-story"></div></fieldset>
   <div><label class="q" for="more" data-en="What confused you, or what would you change?">Ano ang nakalito, o ano ang babaguhin mo?</label><textarea id="more" maxlength="1500"></textarea></div>
   <div><label class="q" for="phone" data-en="What phone do you use?">Ano ang phone mo?</label><input type="text" id="phone" maxlength="80"></div>
-  <fieldset><legend data-en="Want to join the Google Play test later?">Gusto mo bang sumali sa Google Play test pagdating nito?</legend><div class="opts" id="o-play"></div>
-   <p class="hint" data-en="You need an Android phone and the Gmail you use on Google Play.">Kailangan ng Android phone at ang Gmail na gamit mo sa Google Play.</p>
-   <div id="mailBox" hidden style="margin-top:14px"><label class="q" for="mail" data-en="Gmail you use on Google Play">Gmail na gamit mo sa Google Play</label><input type="email" id="mail" maxlength="120"><p class="hint" data-en="This only goes into the message you send. This page does not send it anywhere.">Sa mensahe mo lang ito mapupunta. Hindi ito ipinapadala ng page na ito.</p></div></fieldset>
  </form>
  <div class="note"><h3 data-en="Your message">Ang mensahe mo</h3>
   <textarea id="msg" readonly aria-label="Feedback message"></textarea>
-  <button class="btn" type="button" id="copy" data-en="Copy message">Kopyahin ang mensahe</button><p role="status" id="said"></p></div>
+  <div class="pair"><a class="btn" id="send" href="#feedback" data-en="Email it to us">I-email sa amin</a><button class="btn pale" type="button" id="copy" data-en="Copy message">Kopyahin ang mensahe</button></div><p role="status" id="said"></p></div>
  </div>
 </div></section>
 
 <section class="band" id="alamin"><div class="in">
  <h2 data-en="Good to know">Mabuting malaman</h2>
  <div class="faq">
+  <div><h3 data-en="On iPhone?">iPhone ang gamit mo?</h3><p data-en="You can’t join the Google Play test, but you can play on this page and send feedback. That still helps a lot.">Hindi ka makakasali sa Google Play test, pero puwede kang maglaro sa page na ito at mag-feedback. Malaking tulong pa rin iyon.</p></div>
+  <div><h3 data-en="Have the old Bayanihan Test app?">May lumang Bayanihan Test app ka?</h3><p data-en="That was an earlier app, separate from the one on Google Play. Its days don’t count for this test and its progress doesn’t carry over. You can uninstall it once you have the new one.">Mas naunang app iyon at hiwalay sa nasa Google Play. Hindi bilang sa test ang mga araw doon, at hindi malilipat ang progress. Puwede mo na itong i-uninstall kapag may bago ka na.</p></div>
+  <div><h3 data-en="Join link not working?">Ayaw gumana ng join link?</h3><p data-en="Check that Google Play is using the same Gmail you sent us. If it is, wait a while and try again, or email us.">Tingnan kung ang Gmail na ipinadala mo ang gamit sa Google Play. Kung oo, maghintay sandali at subukan ulit, o mag-email sa amin.</p></div>
+  <div><h3 data-en="What does the game collect?">May kinukuha bang data ang laro?</h3><p><span data-en="No. It has no ads and no accounts.">Wala. Walang ads at walang account.</span> <a href="privacy.html" data-en="Read the privacy policy">Basahin ang privacy policy</a></p></div>
   <div><h3 data-en="No sound on iPhone?">Walang tunog sa iPhone?</h3><p data-en="Turn off silent mode, then check the Music and Sounds switches in the game menu.">I-off ang silent mode, tapos tingnan ang Musika at Tunog sa menu ng laro.</p></div>
   <div><h3 data-en="Stuck?">Na-stuck ka?</h3><p data-en="Tap Hint and the game shows a safe next move. Hints and undo are free and have no limit.">Pindutin ang Hint at ituturo ng laro ang susunod na galaw. Libre at walang limit ang hint at undo.</p></div>
-  <div><h3 data-en="Is my progress saved?">Nase-save ba ang laro ko?</h3><p data-en="Yes, usually, but only in the browser you used. Changing phones or clearing browser data starts you over.">Oo, kadalasan, pero sa browser na ginamit mo lang. Magsisimula ulit kapag nagpalit ng phone o nag-clear ng browser data.</p></div>
+  <div><h3 data-en="Is my progress saved?">Nase-save ba ang laro ko?</h3><p data-en="Yes, on the phone you play on. The game on this page and the Google Play app keep separate progress, so start fresh in the app.">Oo, sa phone na gamit mo. Magkahiwalay ang progress ng larong nasa page na ito at ng Google Play app, kaya magsisimula ka ulit sa app.</p></div>
   <div><h3 data-en="Is this the final game?">Ito na ba ang final na laro?</h3><p data-en="Not yet. This is an early test version, so things will still change. Please point out anything strange.">Hindi pa. Maagang test version ito, kaya magbabago pa. Sabihin mo lang kung may kakaiba.</p></div>
  </div>
 </div></section>
 </main>
 
-<footer><h2 data-en="The neighbors are waiting!">Naghihintay na ang mga kapitbahay!</h2><a class="btn big" href="#laro" data-en="Play">Laro na!</a><p data-en="Thank you for helping build Bayanihan.">Salamat sa pagtulong sa paggawa ng Bayanihan.</p></footer>
+<footer><h2 data-en="Know someone with an Android phone?">May kilala ka bang naka-Android?</h2><button class="btn big" type="button" id="share" data-en="Share this page">I-share ang page</button><p role="status" id="shared"></p><p data-en="Thank you for helping build Bayanihan.">Salamat sa pagtulong sa paggawa ng Bayanihan.</p></footer>
 
 <div id="game" role="dialog" aria-modal="true" aria-label="Bayanihan"><div><a href="#top" id="exit" data-en="‹ Back">‹ Balik</a><a href="#feedback" data-en="Give feedback">Mag-feedback</a></div></div>
 
 <script>
 {
+// The closed test's join link from Play Console (Closed testing > Testers > Copy link). While empty, step 3 says it is coming soon.
+// Never put the internal test link here: people in the internal test cannot join the closed one.
+const JOIN_LINK = '';
+const MAIL = 'deveapp.support@gmail.com';
 const $ = id => document.getElementById(id), KEY = 'bayanihan-tester', GAME = 'bayanihan1', LEVELS = 60;
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 // Everything the tester has typed. Saved in this browser only.
-const FIELDS = ['reached', 'hard', 'more', 'phone', 'mail'];
-const f = Object.assign({ lang: 'tl' }, read(KEY), window.claude?.hot?.data || {});
-window.claude?.hot?.snapshot?.(() => f);
+const FIELDS = ['reached', 'hard', 'more', 'phone'];
+const f = Object.assign({ lang: 'tl' }, read(KEY));
+delete f.mail; delete f.play; // asked by an older version of this page
 
 // Choices: [saved value, Taglish, English]
 const OPTS = {
@@ -254,23 +290,25 @@ const OPTS = {
   sound: [['yes', 'Oo', 'Yes'], ['no', 'Wala', 'No sound'], ['muted', 'Naka-mute ako', 'I was on mute']],
   story: [['fun', 'Nakakatuwa', 'Fun'], ['okay', 'Okay lang', 'Okay'], ['long', 'Masyadong mahaba', 'Too long'], ['unseen', 'Hindi ko nakita', 'Did not see them']],
   again: [['yes', 'Oo', 'Yes'], ['maybe', 'Siguro', 'Maybe'], ['no', 'Hindi', 'No']],
-  play: [['yes', 'Sige, sali ako', 'Yes, count me in'], ['no', 'Hindi muna', 'Not now']],
+  where: [['app', 'App mula sa Google Play', 'Google Play app'], ['web', 'Sa page na ito', 'On this page']],
 };
 const SAY = {
-  tl: { pick: 'Pumili', none: 'Wala naman', copied: 'Nakopya na! I-paste at i-send mo na.', hold: 'Hindi makopya. Pindutin nang matagal ang mensahe para kopyahin.', empty: 'Sagutin muna ang kahit isang tanong.', blank: 'Lalabas dito ang mga sagot mo.' },
-  en: { pick: 'Choose', none: 'None did', copied: 'Copied! Now paste and send it.', hold: 'Could not copy. Press and hold the message to copy it.', empty: 'Please answer at least one question first.', blank: 'Your answers will show here.' },
+  tl: { ask: 'Hi! Gusto kong maging tester ng Bayanihan.\n\nGmail ko sa Google Play: \nPhone ko: ', link: 'Nakopya na ang link! I-paste at i-send mo na.', invite: 'Naghahanap ng Android testers ang Bayanihan, isang cozy puzzle game. Libre at walang ads. Sali ka!', pick: 'Pumili', none: 'Wala naman', copied: 'Nakopya na! I-paste at i-send mo na.', hold: 'Hindi makopya. Pindutin nang matagal ang mensahe para kopyahin.', empty: 'Sagutin muna ang kahit isang tanong.', blank: 'Lalabas dito ang mga sagot mo.' },
+  en: { ask: 'Hi! I want to be a Bayanihan tester.\n\nMy Google Play Gmail: \nMy phone: ', link: 'Link copied! Now paste and send it.', invite: 'Bayanihan, a cozy puzzle game, is looking for Android testers. It is free with no ads. Join in!', pick: 'Choose', none: 'None did', copied: 'Copied! Now paste and send it.', hold: 'Could not copy. Press and hold the message to copy it.', empty: 'Please answer at least one question first.', blank: 'Your answers will show here.' },
 };
-const LINES = [['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['story', 'Story and scenes'], ['more', 'Comments'], ['phone', 'Phone'], ['play', 'Google Play test'], ['mail', 'Google Play Gmail']];
+const LINES = [['where', 'Played on'], ['reached', 'Levels finished'], ['hard', 'First frustrating level'], ['run', 'Runs smoothly'], ['sound', 'Sound'], ['again', 'Would play again'], ['story', 'Story and scenes'], ['more', 'Comments'], ['phone', 'Phone']];
 
 const texts = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
 
+const mail = (subject, body) => 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+
 function message() {
   // Always in English labels, so every tester's message is easy to compare.
-  const out = LINES.filter(([k]) => f[k] && (k !== 'mail' || f.play === 'yes')).map(([k, label]) => {
+  const out = LINES.filter(([k]) => f[k]).map(([k, label]) => {
     const o = OPTS[k]?.find(o => o[0] === f[k]); return label + ': ' + (o ? o[2] : k === 'hard' && f[k] === 'none' ? 'None' : k === 'reached' ? f[k] + ' of ' + LEVELS : f[k]); });
   return out.length ? ['Bayanihan feedback', ...out, 'Screen: ' + innerWidth + ' x ' + innerHeight].join('\n') : '';
 }
-function show() { $('msg').value = message() || SAY[f.lang].blank; $('mailBox').hidden = f.play !== 'yes'; }
+function show() { $('msg').value = message() || SAY[f.lang].blank; $('send').href = message() ? mail('Bayanihan feedback', message()) : '#feedback'; }
 
 function words() {
   const en = f.lang === 'en', s = SAY[f.lang];
@@ -282,12 +320,21 @@ function words() {
   $('hard').innerHTML = `<option value="">${s.pick}</option><option value="none">${s.none}</option>` + nums(1);
   for (const k in OPTS) $('o-' + k).innerHTML = OPTS[k].map(o => `<label><input type="radio" name="${k}" id="${k}-${o[0]}" value="${o[0]}"${f[k] === o[0] ? ' checked' : ''}><span>${o[en ? 2 : 1]}</span></label>`).join('');
   for (const k of FIELDS) $(k).value = f[k] || '';
-  $('said').textContent = ''; show();
+  $('join').href = mail('Bayanihan tester', s.ask); $('shared').textContent = ''; $('said').textContent = ''; show();
 }
 
 $('form').addEventListener('submit', e => e.preventDefault());
 $('form').addEventListener('input', e => { f[e.target.name || e.target.id] = e.target.value; $('said').textContent = ''; write(KEY, f); show(); });
 document.querySelector('.lang').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; f.lang = l; write(KEY, f); write(GAME, Object.assign(read(GAME), { lang: l })); words(); });
+$('send').addEventListener('click', e => { if (!message()) { e.preventDefault(); $('said').textContent = SAY[f.lang].empty; } });
+$('share').addEventListener('click', async () => {
+  const s = SAY[f.lang], url = location.origin + location.pathname;
+  if (navigator.share) { try { await navigator.share({ title: 'Bayanihan', text: s.invite, url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); $('shared').textContent = s.link; } catch { $('shared').textContent = url; }
+});
+if (JOIN_LINK) { $('open').href = JOIN_LINK; $('open').hidden = false; $('soon').hidden = true; }
+const WHO = { 1: 'y', 7: 'g', 14: 'b' };
+$('days').innerHTML = Array.from({ length: 14 }, (_, i) => `<li>${WHO[i + 1] ? `<img src="img/n-${WHO[i + 1]}.webp" alt="">` : ''}${i + 1}</li>`).join('');
 $('copy').addEventListener('click', async () => {
   const m = message(), s = SAY[f.lang]; if (!m) { $('said').textContent = s.empty; return; }
   try { await navigator.clipboard.writeText(m); $('said').textContent = s.copied; }
