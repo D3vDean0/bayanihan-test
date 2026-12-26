@@ -101,7 +101,6 @@ h1{font-weight:800;font-size:clamp(58px,10.5vw,132px);line-height:.92;color:var(
 /* join the test */
 .app{align-items:center}.get b{display:block;font-weight:800;font-size:19px;line-height:1.2}
 .get .btn{margin:10px 0 9px;min-height:48px;font-size:18px;padding-inline:20px}#sali .get .btn{background-color:var(--mango);box-shadow:0 5px 0 #D08405}
-.soon{display:inline-block;background:var(--sky);border-radius:12px;padding:4px 12px 2px;margin-top:7px;font-weight:700;font-size:15px}
 .addr{overflow-wrap:anywhere;font-weight:700}
 .need{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;font-weight:700}
 .need li{background:var(--cream);border-radius:14px;padding:6px 16px 4px}
@@ -195,13 +194,15 @@ footer h2{margin-bottom:22px}
  <div><h2 data-en="How to join the test">Paano sumali sa test</h2>
  <p class="lead" data-en="The test runs on Google Play, before the game opens to everyone.">Sa Google Play gagawin ang test, bago buksan ang laro para sa lahat.</p>
  <ul class="need"><li data-en="Android 8 or newer">Android 8 pataas</li><li data-en="The Gmail you use on Google Play">Gmail na gamit mo sa Google Play</li><li data-en="14 days in a row">14 days na tuloy-tuloy</li></ul>
+ <!-- Step 3 holds the closed test's join link. Never use the internal test link: people in the internal test cannot join the closed one. -->
  <ol class="get">
   <li><div><b data-en="Send us your Gmail">Ipadala ang Gmail mo</b><span data-en="Email us from the Gmail you use on Google Play, or send that address to the person who gave you this link.">Mag-email gamit ang Gmail na nasa Google Play mo, o ipadala ang address nito sa nagbigay sa ’yo ng link.</span>
    <br><a class="btn" id="join" href="mailto:deveapp.support@gmail.com" data-en="Email to join">Mag-email para sumali</a><br><span class="addr">deveapp.support@gmail.com</span></div></li>
   <li><div><b data-en="Wait for our reply">Hintayin ang sagot namin</b><span data-en="We add your Gmail to the tester list. The join link works only for people on the list.">Idadagdag namin ang Gmail mo sa listahan ng testers. Gagana lang ang link para sa mga nasa listahan.</span></div></li>
-  <li><div><b data-en="Accept the invite on Google Play">Tanggapin ang imbitasyon sa Google Play</b><span data-en="Open the join link with the same Gmail, then tap to become a tester.">Buksan ang join link gamit ang parehong Gmail, tapos pindutin ang button para maging tester.</span>
-   <br><span class="soon" id="soon" data-en="Coming soon. Google is still reviewing the test.">Malapit na. Nire-review pa ng Google ang test.</span><a class="btn" id="open" hidden data-en="Open the join link">Buksan ang join link</a></div></li>
-  <li><div><b data-en="Install and play">I-install at maglaro</b><span data-en="Install Bayanihan from Google Play and open it. If you see a blank screen, tell us right away which phone you use.">I-install ang Bayanihan mula sa Google Play at buksan ito. Kung blangko ang screen, sabihin agad sa amin kung anong phone ang gamit mo.</span></div></li>
+  <li><div><b data-en="Accept the invite on Google Play">Tanggapin ang imbitasyon sa Google Play</b><span data-en="Do this only after we reply that your Gmail is on the list. Open the link with that same Gmail, then tap to become a tester.">Gawin lang ito kapag sinabi na naming nasa listahan ang Gmail mo. Buksan ang link gamit ang Gmail na iyon, tapos pindutin ang button para maging tester.</span>
+   <br><a class="btn" id="open" href="https://play.google.com/apps/testing/com.d3vdean.bayanihan" data-en="Open the join link">Buksan ang join link</a></div></li>
+  <li><div><b data-en="Install and play">I-install at maglaro</b><span data-en="Install Bayanihan from Google Play and open it. If you see a blank screen, tell us right away which phone you use.">I-install ang Bayanihan mula sa Google Play at buksan ito. Kung blangko ang screen, sabihin agad sa amin kung anong phone ang gamit mo.</span>
+   <br><a class="btn" id="store" href="https://play.google.com/store/apps/details?id=com.d3vdean.bayanihan" data-en="Open in Google Play">Buksan sa Google Play</a><br><span data-en="If Google says the app isn’t available, try again later. A new test can take a while to open.">Kung sabihin ng Google na hindi available ang app, subukan ulit mamaya. Minsan matagal bago mabuksan ang bagong test.</span></div></li>
  </ol>
  <p class="hint" data-en="We use your Gmail only for the tester list on Google Play. It is never shown on this page.">Para lang sa listahan ng testers sa Google Play ang Gmail mo. Hindi ito ipapakita sa page na ito.</p></div>
 </div></section>
@@ -277,7 +278,7 @@ footer h2{margin-bottom:22px}
  <div class="faq">
   <div><h3 data-en="On iPhone?">iPhone ang gamit mo?</h3><p data-en="You can’t join the Google Play test, but you can play on this page and send feedback. That still helps a lot.">Hindi ka makakasali sa Google Play test, pero puwede kang maglaro sa page na ito at mag-feedback. Malaking tulong pa rin iyon.</p></div>
   <div><h3 data-en="Have the old Bayanihan Test app?">May lumang Bayanihan Test app ka?</h3><p data-en="That was an earlier app, separate from the one on Google Play. Its days don’t count for this test and its progress doesn’t carry over. You can uninstall it once you have the new one.">Mas naunang app iyon at hiwalay sa nasa Google Play. Hindi bilang sa test ang mga araw doon, at hindi malilipat ang progress. Puwede mo na itong i-uninstall kapag may bago ka na.</p></div>
-  <div><h3 data-en="Join link not working?">Ayaw gumana ng join link?</h3><p data-en="Check that Google Play is using the same Gmail you sent us. If it is, wait a while and try again, or email us.">Tingnan kung ang Gmail na ipinadala mo ang gamit sa Google Play. Kung oo, maghintay sandali at subukan ulit, o mag-email sa amin.</p></div>
+  <div><h3 data-en="Join link not working?">Ayaw gumana ng join link?</h3><p data-en="First, wait for our reply that your Gmail is on the list. Then check that Google Play is using that same Gmail. If it still fails, try again later or email us.">Hintayin muna ang sagot namin na nasa listahan na ang Gmail mo. Tapos tingnan kung iyon din ang Gmail na gamit sa Google Play. Kung ayaw pa rin, subukan ulit mamaya o mag-email sa amin.</p></div>
   <div><h3 data-en="What does the game collect?">May kinukuha bang data ang laro?</h3><p><span data-en="No. It has no ads and no accounts.">Wala. Walang ads at walang account.</span> <a href="privacy.html" data-en="Read the privacy policy">Basahin ang privacy policy</a></p></div>
   <div><h3 data-en="No sound on iPhone?">Walang tunog sa iPhone?</h3><p data-en="Turn off silent mode, then check the Music and Sounds switches in the game menu.">I-off ang silent mode, tapos tingnan ang Musika at Tunog sa menu ng laro.</p></div>
   <div><h3 data-en="Stuck?">Na-stuck ka?</h3><p data-en="Tap Hint and the game shows a safe next move. Hints and undo are free and have no limit.">Pindutin ang Hint at ituturo ng laro ang susunod na galaw. Libre at walang limit ang hint at undo.</p></div>
@@ -293,9 +294,6 @@ footer h2{margin-bottom:22px}
 
 <script>
 {
-// The closed test's join link from Play Console (Closed testing > Testers > Copy link). While empty, step 3 says it is coming soon.
-// Never put the internal test link here: people in the internal test cannot join the closed one.
-const JOIN_LINK = '';
 // The video: our big button starts it, then the browser's own controls take over. It stops when the game opens.
 {
   const v = document.getElementById('promo'), b = document.getElementById('watch');
@@ -361,7 +359,6 @@ $('share').addEventListener('click', async () => {
   if (navigator.share) { try { await navigator.share({ title: 'Bayanihan', text: s.invite, url }); } catch {} return; }
   try { await navigator.clipboard.writeText(url); $('shared').textContent = s.link; } catch { $('shared').textContent = url; }
 });
-if (JOIN_LINK) { $('open').href = JOIN_LINK; $('open').hidden = false; $('soon').hidden = true; }
 const WHO = { 1: 'y', 7: 'g', 14: 'b' };
 $('days').innerHTML = Array.from({ length: 14 }, (_, i) => `<li>${WHO[i + 1] ? `<img src="img/n-${WHO[i + 1]}.webp" alt="">` : ''}${i + 1}</li>`).join('');
 $('copy').addEventListener('click', async () => {
