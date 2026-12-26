@@ -36,5 +36,7 @@
   const fullWords = words; words = () => { fullWords(); document.querySelectorAll('.lv').forEach(e => { e.querySelectorAll('[data-lv],[data-ch]').forEach(b => { if (+b.dataset.lv >= DEMO || +b.dataset.ch > 0) b.remove(); }); e.insertAdjacentHTML('beforeend', `<button class="full">${SAY[save.lang].more}</button>`); }); };
   // The daily puzzle is part of the full game too.
   document.addEventListener('click', e => { if (!e.target.closest('#hDay,#tDay,.lv .full')) return; e.stopImmediatePropagation(); Sound.start(); Sound.fx('click'); invite(); }, true);
+  // Replaying the first story shows its beginning only. The ending belongs to the full chapter.
+  document.addEventListener('click', e => { if (!e.target.closest('[data-ch="0"]')) return; e.stopImmediatePropagation(); Sound.start(); Sound.fx('click'); Story.play(['0a']); }, true);
   words();
 }
