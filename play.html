@@ -5797,7 +5797,7 @@ function storeParts() {
 function courtParts() {
   const p = [part(BOX(3.5, .1, 4.9, .04), '#D9694A', 0, .02, 0)], L = (w, d, x, z) => p.push(part(BOX(w, .02, d), CREAM, x, .08, z)); L(3.2, .06, 0, 0); for (const s of [-1, 1]) { L(3.2, .06, 0, s * 2.25); L(.06, 4.5, s * 1.58, 0); L(1.2, .06, 0, s * 1.2); L(.06, 1.05, -.6, s * 1.72); L(.06, 1.05, .6, s * 1.72); p.push(part(BOX(1.14, .02, 1, .005), '#5DA271', 0, .075, s * 1.73)); }
   p.push(part(new THREE.TorusGeometry(.5, .03, 5, 24), CREAM, 0, .08, 0, Math.PI / 2, 0, 0, 1, 1, .4));
-  for (const s of [-1, 1]) p.push(part(CY(.07, .08, 2, 8), BAMBOO2, 0, 1, s * 2.4), part(BOX(1.15, .78, .08, .03), '#FFFFFF', 0, 2, s * 2.3), part(BOX(.42, .32, .1, .02), '#8ED1E8', 0, 1.9, s * 2.29), part(new THREE.TorusGeometry(.21, .035, 6, 16), '#FFB627', 0, 1.7, s * 2.03, Math.PI / 2), part(CY(.2, .13, .28, 10), CREAM, 0, 1.55, s * 2.03));
+  for (const s of [-1, 1]) p.push(part(CY(.07, .08, 2, 8), BAMBOO2, 0, 1, s * 2.4), part(BOX(1.15, .78, .08, .03), '#FFFFFF', 0, 2, s * 2.3), part(BOX(.42, .32, .1, .02), '#8ED1E8', 0, 1.9, s * 2.27), part(new THREE.TorusGeometry(.21, .035, 6, 16), '#FFB627', 0, 1.7, s * 2.03, Math.PI / 2), part(CY(.2, .13, .28, 10), CREAM, 0, 1.55, s * 2.03));
   p.push(part(S(.17), '#FF9A3D', .9, .24, .6)); return p;
 }
 function kapilyaParts() {
@@ -5847,7 +5847,7 @@ function panaderyaParts() { // warm bakery with pandesal in the window
   for (const x of [-.55, 0, .55]) p.push(part(S(.17, 10, 8), '#D9954A', x, 2.07, .4, 0, 0, 0, 1.25, .85, .5)); p.push(part(CY(.13, .16, .6, 10), '#A8683B', .8, 2.05, -.8), [0, 1, 2].map(i => part(S(.1 + i * .05, 8, 6), '#FFF6E6', .82 + i * .09, 2.45 + i * .23, -.8)), move(benchParts(), at(-.6, .06, 1.15, 0, .8)), move(potParts(), at(1.15, .06, 1, 0, .6))); return p;
 }
 function palaisdaanParts() { // fishpond with a little pier, a hut and a banca
-  const p = [part(CIR(1), '#C9B07C', 0, .015, 0, 0, 0, 0, 1.95, 1, 2.1), part(CIR(1), '#4FA9CB', 0, .035, 0, 0, 0, 0, 1.72, 1, 1.87), part(CIR(1), '#7CC8E2', .1, .045, .1, 0, 0, 0, 1.4, 1, 1.5)];
+  const p = [part(CIR(1), '#C9B07C', 0, .003, 0, 0, 0, 0, 1.95, 1, 2.1), part(CIR(1), '#4FA9CB', 0, .023, 0, 0, 0, 0, 1.72, 1, 1.87), part(CIR(1), '#7CC8E2', .1, .045, .1, 0, 0, 0, 1.4, 1, 1.5)];
   for (let i = 0; i < 5; i++) p.push(part(BOX(.5, .07, .2, .02), i % 2 ? '#C98F52' : '#B98F3E', -.95, .2, 1.55 - i * .23)); for (const [x, z] of [[-1.15, .7], [-.75, .7], [-1.15, 1.4], [-.75, 1.4]]) p.push(part(CY(.035, .035, .4, 6), BAMBOO2, x, .15, z));
   p.push(part(S(.3, 14, 8), '#D9694A', .62, .13, .65, 0, .5, 0, .75, .5, 2.2), part(S(.26, 14, 8), '#8A5A34', .62, .2, .65, 0, .5, 0, .7, .3, 2), [-1, 1].map(s => part(CAP(.022, 1.1), BAMBOO, .62 + s * .42 * Math.cos(.5), .15, .65 - s * .42 * Math.sin(.5), Math.PI / 2, 0, -.5)));
   for (const [x, z, a, c] of [[-.3, -.4, .4, '#FFB627'], [.5, -.75, 2.2, '#F28FA0'], [.05, .25, 1.2, '#FFFFFF'], [-.75, -.95, -.7, '#D9694A']]) p.push(move([part(S(.13, 10, 6), c, 0, .09, 0, 0, 0, 0, .7, .5, 1.4), part(new THREE.ConeGeometry(.1, .16, 6), c, 0, .09, -.22, Math.PI / 2, 0, 0, 1, 1, .4)], at(x, 0, z, a)));
@@ -5903,7 +5903,8 @@ function skyTex([a, b]) { const c = document.createElement('canvas'); c.width = 
 
 // ---------- The scene ----------
 const Town = (() => {
-  const sc = new THREE.Scene(); sc.background = skyTex(['#8FD0EA', '#FFE9BE']); sc.fog = new THREE.Fog('#F6E8BE', 46, 125); sc.add(new THREE.HemisphereLight('#FFF6E0', '#BFA870', 2)); const clouds = [], yk = k => k * HILL, lift = (m, z = m.position.z) => { m.position.y = hillY(z); return m; };
+  const sc = new THREE.Scene(); sc.background = skyTex(['#8FD0EA', '#FFE9BE']); sc.fog = new THREE.Fog('#F6E8BE', 46, 125); sc.add(new THREE.HemisphereLight('#FFF6E0', '#BFA870', 2)); const clouds = [], yk = k => k * HILL, RAISE = .02, // lots and buildings stand this much above the path: at the same height the two flicker
+     lift = (m, z = m.position.z) => { m.position.y = hillY(z); return m; };
   const lamp = new THREE.DirectionalLight('#FFD79A', 2.4); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); Object.assign(lamp.shadow.camera, { left: -13, right: 13, top: 19, bottom: -19, near: 1, far: 70 }); lamp.shadow.bias = -.001; lamp.shadow.normalBias = .05; sc.add(lamp, lamp.target);
   const houses = [], lots = [], built = {}, folk = [], parols = []; let ready = false, strings, z = 0, vz = 0, drag = null, z0 = 0, z1 = 0;
   // The Kapitan and the neighbors who look after the buildings
@@ -5916,7 +5917,7 @@ const Town = (() => {
   }
   function init() { ready = true; ground();
     LEVELS.forEach((l, i) => { const [x, zz, r] = lotAt(i), m = mesh(miniHouse(l)), e = mesh(lotParts(1.35, 1.05), false); m.position.set(x, yk(i >> 2), zz); m.rotation.y = r; e.position.copy(m.position); houses.push(m); lots.push(e); sc.add(m, e); });
-    BUILDS.forEach((b, k) => { const m = mesh(b.parts()), e = mesh(lotParts(1.6, 1.7), false); m.position.set(0, yk(k), blockZ(k)); e.position.copy(m.position); built[b.id] = { m, e }; sc.add(m, e); });
+    BUILDS.forEach((b, k) => { const m = mesh(b.parts()), e = mesh(lotParts(1.6, 1.7), false); m.position.set(0, yk(k) + RAISE, blockZ(k)); e.position.copy(m.position); built[b.id] = { m, e }; sc.add(m, e); });
     for (let k = 0; k < BLOCKS; k++) for (const s of [-1, 1]) { const m = new THREE.Group(), lamp = mesh(parolParts(PARTYC[(k * 2 + (s > 0)) % 5]), false); lamp.scale.setScalar(1.3); lamp.position.set(-s * .55, 2.55, .05); m.add(lamp, mesh([part(CY(.05, .06, 3.3, 8), BAMBOO2, 0, 1.65, 0), part(CY(.03, .03, .75, 6), BAMBOO2, -s * .3, 3.2, 0, 0, 0, Math.PI / 2)], false)); m.lamp = lamp; m.position.set(s * 2.45, yk(k), blockZ(k) + 3.25); parols.push(m); sc.add(m); }
     for (let k = 0; k < 8; k++) { const c = makeChibi('yrgbp'[k % 5], k * 5 + 1); c.g.scale.setScalar(.82); c.k = k; folk.push(c); sc.add(c.g); }
     BUILDS.forEach((b, k) => { const [, c, v, lola] = HOSTS[b.id], h = makeChibi(c, v, lola); Object.assign(h, { id: b.id, want: 'idle', home: [1.55, blockZ(k) + ZF] }); h.g.position.set(h.home[0], 0, h.home[1]); hosts[b.id] = h; sc.add(h.g); });
@@ -5938,7 +5939,7 @@ const Town = (() => {
     if (scn) return; const d = today(), h = hosts[id], z = blockZ(kOf(id)) + ZF + .25; let lines, ask = false;
     if (id === d.ask && !d.done && asked) { lines = [askLine()]; ask = true; d.said = true; } else if (id === d.ask && !d.thx) { lines = THANKS; d.thx = true; }
     else { const v = save.vis[id] || 0; lines = SCENES[id][v % SCENES[id].length].slice(); save.vis[id] = v + 1; if (d.heart === id && !d.got) lines.push(GIFT); } keep();
-    scn = { id, h, k: kOf(id), z, lines, i: -1, ask, t: -9 }; $('town').classList.add('busy'); sayTo = null; sayEl.style.opacity = 0; if (Math.abs(kap.g.position.z - z) > 4) kap.g.position.set(-.7, 0, z + 3.2);
+    scn = { id, h, k: kOf(id), z, lines, i: -1, ask, t: -9 }; $('town').classList.add('busy'); sayTo = null; sayEl.style.opacity = 0; if (Math.abs(kap.g.position.z - z) > 4) kap.g.position.set(-.7, hillY(z + 3.2), z + 3.2);
     kap.to = [-.8, z]; h.to = [.8, z]; kap.want = h.want = 'idle'; kap.aim = .5; h.aim = -.5; goal = null; vz = 0; clearView(); frameScene(); aim('scene', .8); show('talk'); next();
   }
   function clearView() { BUILDS.forEach((b, k) => { if (k < scn.k) { built[b.id].m.visible = hosts[b.id].g.visible = false; } }); strings.children.forEach((m, k) => { m.visible = k > scn.k; }); parols.forEach((m, i) => { if (i >> 1 < scn.k) m.visible = false; }); } // nothing between the camera and the talk
@@ -5959,9 +5960,9 @@ const Town = (() => {
     else if (n === 'hen') { const z = scn.z + .75, kk = scn.k; hen.visible = true; Sound.fx('cluck'); let q = 0; tw(1.5, (e, k) => { hen.position.set(-3.2 + 6.4 * k, yk(kk) + Math.abs(Math.sin(k * 26)) * .25, z); hen.rotation.set(0, Math.PI / 2, Math.sin(k * 34) * .22); if (k * 5 > q) { q++; dust(hen.position.x, z, 2, .25, yk(kk)); if (q === 3) Sound.fx('cluck'); } }, ease.lin).then(() => { hen.visible = false; }); }
     else if (n === 'toss') toss(what, me, you); else if (n === 'heart') { save.day.got = true; save.extra++; keep(); me.want = you.want = 'cheer'; Sound.fx('full'); const g = gift; g.visible = true; const x0 = p.x; tw(.9, (e, k) => { g.position.set(x0 + (you.g.position.x - x0) * e, p.y + 1.5 + Math.sin(k * Math.PI) * .8, scn ? scn.z : p.z); }, ease.lin).then(() => { g.visible = false; sparkle(you.g.position.x, you.g.position.y + 1.6, you.g.position.z, 20); Sound.fx('win'); }); } }
   const THINGS = { ball: () => [part(S(.2), '#FF9A3D', 0, 0, 0), part(new THREE.TorusGeometry(.2, .012, 5, 22), DARK, 0, 0, 0)], mango: () => [part(S(.17), '#FFB627', 0, 0, 0, 0, 0, 0, .85, 1.25, .85), part(S(.07, 8, 6), '#5DA271', .05, .22, 0, 0, 0, .5, 1.4, .3, .8)], pandesal: () => [part(S(.18), '#D9954A', 0, 0, 0, 0, 0, 0, 1.25, .8, 1)], fish: () => [part(S(.18), '#8ED1E8', 0, 0, 0, 0, 0, 0, 1.5, .8, .5), part(new THREE.ConeGeometry(.13, .2, 4), '#4FA9CB', -.32, 0, 0, 0, 0, -Math.PI / 2, 1, 1, .4), part(S(.03, 6, 5), DARK, .17, .04, .08)] };
-  async function toss(what, me, you) { if (item) { sc.remove(item); item.geometry.dispose(); } const m = item = mesh(THINGS[what]()), top = what === 'mango' ? 3.4 : 1, x0 = me.g.position.x; sc.add(m); me.want = 'cheer';
+  async function toss(what, me, you) { if (item) { sc.remove(item); item.geometry.dispose(); } const m = item = mesh(THINGS[what]()), top = what === 'mango' ? 3.4 : 1, x0 = me.g.position.x, zm = me.g.position.z; sc.add(m); me.want = 'cheer';
     const go = (d, f) => tw(d, (e, k) => { m.position.z = you.g.position.z + .05; m.rotation.z = k * 7; f(k); m.position.y += you.g.position.y; }, ease.lin), head = 1.42;
-    m.position.set(x0, you.g.position.y + top, you.g.position.z); await wait(.45); await go(.6, k => { const x = you.g.position.x; m.position.x = x0 + (x - x0) * k; m.position.y = top + (head - top) * k + Math.sin(k * Math.PI) * (what === 'mango' ? 0 : 1.5); if (what === 'mango') m.position.x = x; if (what === 'mango') m.position.y = top - (top - head) * k * k; });
+    m.position.set(x0, me.g.position.y + top, zm); m.visible = what !== 'mango'; await wait(.45); while (you.to) await wait(.05); if (item !== m || !scn) return; m.visible = true; await go(.6, k => { if (what !== 'mango') m.position.z = zm + (you.g.position.z + .05 - zm) * k; const x = you.g.position.x; m.position.x = x0 + (x - x0) * k; m.position.y = top + (head - top) * k + Math.sin(k * Math.PI) * (what === 'mango' ? 0 : 1.5); if (what === 'mango') m.position.x = x; if (what === 'mango') m.position.y = top - (top - head) * k * k; });
     Sound.fx('thud'); sparkle(you.g.position.x, you.g.position.y + 1.5, you.g.position.z, 10); tw(.3, (e, k) => { you.sq = Math.sin(k * Math.PI) * .7; }, ease.lin).then(() => { you.sq = 0; }); await go(.7, k => { m.position.x = you.g.position.x - Math.sign(x0) * -k * .7; m.position.y = head * (1 - k) + Math.sin(k * Math.PI) * .7 + .18 * k; }); }
   function moveActor(c, dt) { const p = c.g.position; if (c.to) { const dx = c.to[0] - p.x, dz = c.to[1] - p.z, d = Math.hypot(dx, dz), s = 4.6 * dt; if (d <= s) { p.x = c.to[0]; p.z = c.to[1]; c.to = null; c.face = c.aim || 0; } else { p.x += dx / d * s; p.z += dz / d * s; c.face = Math.atan2(dx, dz); c.pose = 'run'; } } if (!c.to) { if (c.until && clock > c.until) { c.until = 0; c.want = 'idle'; } c.pose = c.want; } lift(c.g); poseChibi(c, clock, dt); }
 
@@ -5994,13 +5995,16 @@ const Town = (() => {
     up = e => { if (drag && !drag.moved && e.type === 'pointerup') tapAt(drag.x, drag.y); drag = null; };
   function tick(dt) {
     if (goal !== null) { z += (goal - z) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - z) < .02) goal = null; } else if (!drag && Math.abs(vz) > .05) { z = clampZ(z + vz * dt); vz *= Math.exp(-dt * 4); }
-    if (scn) z = clampZ(blockZ(scn.k)); const gy = plan.barrio.y = slopeY(z); plan.barrio.z = z; lamp.position.set(-9, gy + 16, z + 8); lamp.target.position.set(0, gy, z - 1); for (const [m, f] of clouds) f(m, clock);
+    if (scn) z = clampZ(blockZ(scn.k)); const gy = plan.barrio.y = slopeY(z); plan.barrio.z = z; sunAt(gy, z); for (const [m, f] of clouds) f(m, clock);
     parols.forEach((m, i) => { m.lamp.rotation.z = Math.sin(clock * 1.3 + i) * .08; });
     for (const c of folk) if (c.g.visible) { const k = c.k, lane = blockZ(k % 5) + 2.75 + (k > 4 ? .45 : 0), w = clock * (.22 + (k % 3) * .05) + k * 1.7, s = Math.sin(w), v = Math.cos(w), still = Math.abs(v) < .3 || c.party > clock; const aside = scn && scn.k === k % 5; c.side = Math.min(1, Math.max(0, (c.side || 0) + (aside ? dt * 3 : -dt * 3))); c.g.position.set(s * 2.9 * (1 - c.side) + (k > 4 ? 2.7 : -2.7) * c.side, yk(k % 5), lane - c.side * .6); c.pose = still ? 'cheer' : 'walk'; c.face = still ? 0 : v > 0 ? Math.PI / 2 : -Math.PI / 2; poseChibi(c, clock, dt); }
     moveActor(kap, dt); for (const id in hosts) if (hosts[id].g.visible) moveActor(hosts[id], dt);
     const m = marked(), d = save.day, bob = Math.sin(clock * 3) * .12; mark.visible = !!m && !scn; if (m) mark.position.set(hosts[m].g.position.x, hosts[m].g.position.y + 2.05 + bob, hosts[m].g.position.z);
     if (!scn) { gift.visible = !!d.heart && !d.got && save.built.includes(d.heart); if (gift.visible) { const h = hosts[d.heart].g.position; gift.position.set(h.x, h.y + 1.9 + bob, h.z); gift.rotation.y = Math.sin(clock * 1.5) * .5; } } else if (d.heart && !d.got && scn.lines[scn.i]?.[3] !== 'heart') gift.visible = false;
   }
+  // The light follows the player in whole shadow pixels, so the shadows stay still while the barrio scrolls
+  const TO_SUN = new Vector3(-9, 16, 9), RIGHT = new Vector3(0, 1, 0).cross(TO_SUN).normalize(), UP = TO_SUN.clone().cross(RIGHT).normalize();
+  function sunAt(y, z) { const c = lamp.shadow.camera, t = lamp.target.position.set(0, y, z - 1), snap = (axis, size) => t.addScaledVector(axis, -(t.dot(axis) % size)); snap(RIGHT, (c.right - c.left) / lamp.shadow.mapSize.x); snap(UP, (c.top - c.bottom) / lamp.shadow.mapSize.y); lamp.position.copy(t).add(TO_SUN); }
   const endScene = () => done();
   return { visit, next, newKap, asks, endScene, get scn() { return scn; }, get kap() { return kap; }, hosts, sc, dim: () => lamp.castShadow = false, enter, leave, tick, tray, tapBuild, down, mv, up, fitTown, unit: 20, get z() { return z; } };
 })();
@@ -6240,10 +6244,11 @@ const HZ = -6.6, LOT = 17; // house row, and how far down the road the new home 
 }
 { // the barrio: ground, road, rice fields, trees and other homes
   const grass = '#A9C77A', p = [part(new THREE.PlaneGeometry(320, 240), grass, 0, -.06, -60, -Math.PI / 2)];
+  // Flat pieces of different colors stay at least .006 apart in height, or they flicker when the camera moves
   const road = []; for (let i = 0; i < 26; i++) road.push(part(CIR(1), i % 3 ? '#EBC48F' : '#E6BB84', -14 + i * 1.7, -.052 + (i % 3) * .004, HZ + (rnd() - .5) * .4, 0, 0, 0, 1.7, 1, 2.5 + rnd() * .3));
-  p.push(road, part(BOX(60, .02, 4.4, .005), '#EBC48F', 10, -.045, HZ));
+  p.push(road, part(BOX(60, .02, 4.4, .005), '#EBC48F', 10, -.039, HZ));
   for (const s of [-.75, .75]) p.push(part(BOX(60, .02, .28, .005), '#DDB07A', 10, -.028, HZ + s));
-  for (let i = 0; i < 70; i++) { const x = -22 + rnd() * 60, z = rnd() < .5 ? HZ - 3.2 - rnd() * 5 : HZ + 3 + rnd() * 14; if (Math.abs(x) < 4.6 && z > HZ + 2) continue; p.push(part(CIR(1), rnd() < .5 ? '#B6D188' : '#9DBD70', x, -.055, z, 0, 0, 0, .5 + rnd(), 1, .4 + rnd() * .6)); }
+  for (let i = 0; i < 70; i++) { let light; const x = -22 + rnd() * 60, z = rnd() < .5 ? HZ - 3.2 - rnd() * 5 : HZ + 3 + rnd() * 14; if (Math.abs(x) < 4.6 && z > HZ + 2) continue; p.push(part(CIR(1), (light = rnd() < .5) ? '#B6D188' : '#9DBD70', x, light ? -.059 : -.067, z, 0, 0, 0, .5 + rnd(), 1, .4 + rnd() * .6)); }
   for (let i = 0; i < 12; i++) p.push(part(BOX(16, .05, 2.1, .02), i % 2 ? '#D9CB6C' : '#8FBE6E', -30 + (i % 4) * 17, -.02, -24 - (i / 4 | 0) * 3 - (i % 2)));
   const ground = mesh(p, false); scene.add(ground);
 
@@ -6251,7 +6256,7 @@ const HZ = -6.6, LOT = 17; // house row, and how far down the road the new home 
   [[-7.6, -10.6, 1.25], [-4.6, -12.4, 1.4], [5.4, -10.8, 1.2], [9.4, -12.6, 1.45], [13.2, -10.7, 1.1], [23, -10.6, 1.3], [27, -12, 1.4], [31, -10.5, 1.2], [-13, -11, 1.3], [-12, -1, 1.2]].forEach(([x, z, s], i) => t.push(move(i % 2 ? palm2 : palm, at(x, 0, z, i * 1.7, s))));
   [[-3.6, -9.9], [3.4, -10], [7.2, -9.7], [11, -9.9], [21, -9.8], [25, -9.7], [-9.8, -9.7], [-5.2, -2.2], [5.4, -1.8], [-5.6, 6.4], [6, 2.6], [8.6, -3.6], [13.2, -3.4], [22, -3.5], [-9, -3.6], [-8.4, 4.6], [9, 6]].forEach(([x, z], i) => t.push(move(bush, at(x, -.05, z, i * 2.3, .9 + (i % 3) * .2))));
   [[-10.5, -14.6, .35], [1, -15.5, -.1], [11.2, -15, -.3], [30, -15, .2]].forEach(([x, z, r]) => t.push(move(hb, at(x, -.05, z, r, .92))));
-  t.push(move(mangoParts(), at(LOT + 4.3, 0, HZ - 3.2, 0, 1.15)), fenceParts(LOT - 3.4, LOT + 3.4, HZ - 2.7), part(CIR(1), '#E2B27C', LOT, -.035, HZ, 0, 0, 0, 3.5, 1, 2.6));
+  t.push(move(mangoParts(), at(LOT + 4.3, 0, HZ - 3.2, 0, 1.15)), fenceParts(LOT - 3.4, LOT + 3.4, HZ - 2.7), part(CIR(1), '#E2B27C', LOT, -.025, HZ, 0, 0, 0, 3.5, 1, 2.6));
   for (const x of [LOT - 3.7, LOT + 3.7]) t.push(part(CY(.07, .09, 6.2, 8), BAMBOO, x, 3.1, HZ - 2.6)); t.push(banderitas(LOT - 3.7, LOT + 3.7, 6.1, HZ - 2.6, 15, .6));
   for (const [x, z] of [[LOT - 2.9, HZ + 2.1], [LOT + 2.9, HZ + 2.1]]) t.push(move(potParts(), at(x, 0, z)));
   for (let i = 0; i < 60; i++) { const x = -10 + rnd() * 36, z = HZ + 2.7 + rnd() * 1.1; if (Math.abs(x) < 3.6) continue; t.push(part(S(.07, 7, 5), ['#FFFFFF', '#FFD35C', '#FF9B86', '#C9A4EA'][i % 4], x, .16, z), part(CY(.012, .012, .2, 4), '#5DA271', x, .06, z)); }
@@ -6473,7 +6478,7 @@ async function win() {
 // ===== CAMERA =====
 const view = { x: 0, y: 0, z: 0, th: 0, el: .9, d: 20, fov: 26, off: 0 }, V = new Vector3(); let W = 1, Hh = 1, shot = 'home', shotT = 1, shotD = 1, from = { ...view };
 function safe() { const q = $('top').getBoundingClientRect(); return { top: Math.max(10, q.top || 10), bot: Math.max(12, Hh - ($('bot').getBoundingClientRect().bottom || Hh - 12)) }; }
-function place(v) { cam.fov = v.fov; cam.aspect = W / Hh; cam.position.set(v.x + Math.sin(v.th) * Math.cos(v.el) * v.d, v.y + Math.sin(v.el) * v.d, v.z + Math.cos(v.th) * Math.cos(v.el) * v.d); cam.lookAt(v.x, v.y, v.z); cam.setViewOffset(W, Hh, 0, v.off, W, Hh); cam.updateMatrixWorld(); }
+function place(v) { cam.near = Math.max(1, v.d * .2); cam.fov = v.fov; cam.aspect = W / Hh; cam.position.set(v.x + Math.sin(v.th) * Math.cos(v.el) * v.d, v.y + Math.sin(v.el) * v.d, v.z + Math.cos(v.th) * Math.cos(v.el) * v.d); cam.lookAt(v.x, v.y, v.z); cam.setViewOffset(W, Hh, 0, v.off, W, Hh); cam.updateMatrixWorld(); }
 const plan = {};
 function fit() { // find the closest camera that shows the whole puzzle between the buttons
   if (!state) return; const s = safe(), hx = Math.max(state.w / 2 + .35, 2.65), top = s.top + 6, bot = s.bot + 112, w = Math.min(W, 1100), v = { x: 0, y: 0, z: -1.2, th: 0, el: .93, fov: 26, off: 0 };
